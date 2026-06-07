@@ -1,0 +1,3098 @@
+                             NBER WORKING PAPER SERIES
+
+
+
+
+    INTERMEDIATION AND VOLUNTARY EXPOSURE TO COUNTERPARTY RISK
+
+                                      Maryam Farboodi
+
+                                     Working Paper 29467
+                             http://www.nber.org/papers/w29467
+
+
+                    NATIONAL BUREAU OF ECONOMIC RESEARCH
+                             1050 Massachusetts Avenue
+                               Cambridge, MA 02138
+                                  November 2021
+
+
+
+
+I am indefinitely grateful to Amin Jafarian who made this paper possible, and to Doteck for
+always being there. I also thank Fernando Alvarez, Ana Babus, Simcha Barkai, Thomas Chaney,
+Rui Cui, Douglas Diamond, Rebekah Dix, Alex Frankel, Micheal Gofman, Lars Hansen, Zhigou
+He, Matthew Jackson, Gregor Jarosch, Amir Kermani, Roger Myerson, Laura Pilossoph,
+Raghuram Rajan, Adriano Rampini, Roberto Robatto, Amit Seru, Ali Shourideh, Fabrice Tourre,
+Harald Uhlig, Wei Xiong, Rasool Zandvakil and Luigi Zingales.¸˛Research support from the
+Deutsche Bank, Bradley Foundation, the Stevanovich Center and MFM group is gratefully
+acknowledged; any opinions expressed herein are the author's. The views expressed herein are
+those of the author and do not necessarily reflect the views of the National Bureau of Economic
+Research.
+
+NBER working papers are circulated for discussion and comment purposes. They have not been
+peer-reviewed or been subject to the review by the NBER Board of Directors that accompanies
+official NBER publications.
+
+© 2021 by Maryam Farboodi. All rights reserved. Short sections of text, not to exceed two
+paragraphs, may be quoted without explicit permission provided that full credit, including ©
+notice, is given to the source.
+Intermediation and Voluntary Exposure to Counterparty Risk
+Maryam Farboodi
+NBER Working Paper No. 29467
+November 2021
+JEL No. D85,G20,G21
+
+                                          ABSTRACT
+
+I study a model of the financial sector in which intermediation among debt financed banks gives
+rise to an endogenous core-periphery network – few highly interconnected and many sparsely
+connected banks. Endogenous intermediation generates excessive systemic risk in the financial
+network. Financial institutions have incentives to capture intermediation spreads through strategic
+borrowing and lending decisions. By doing so, they tilt the division of surplus along an
+intermediation chain in their favor, while at the same time reducing aggregate surplus. The
+network is inefficient relative to a constrained efficient benchmark since banks who make risky
+investments “overconnect”, exposing themselves to excessive counterparty risk, while banks who
+mainly provide funding end up with too few connections.
+
+
+Maryam Farboodi
+MIT Sloan School of Management
+100 Main Street, E62-627
+Cambridge, MA 02142
+and NBER
+m.farboodi@gmail.com
+1       Introduction
+The years following the financial crisis resulted in an intense scrutiny of the architecture
+of financial markets. Many prominent economists have argued that the existing financial
+structure was socially suboptimal due to high systemic risk that emerged from excessive in-
+terconnectedness between financial intermediaries.1 A relatively new, but fast growing, body
+of work tries to understand the optimal regulatory response to such financial structure. This
+literature mostly takes the financial structure as given, and assesses appropriate policy re-
+sponses which minimize the systemic risk.2 However, any policy which is implemented to
+mitigate the risk in the current financial architecture could feed back into bank decisions
+and influence the choice of inter-linkages. Alternative policy should account for endogenous
+changes to the financial structure. In this paper, I develop a new model where the bilateral
+exposures of financial institutions emerge endogenously from their profit maximizing deci-
+sions. In doing so, I generate the underpinnings of interconnectedness in the financial sector,
+which allows me to evaluate formally the efficiency of the current financial architecture.
+    I develop a model of the financial sector in which endogenous intermediation among debt
+financed banks gives rise to a core-periphery network – few highly interconnected and many
+sparsely connected banks. In other words, my model predicts that there is a small number
+of very interconnected banks that trade with many other banks and a large number of banks
+that trade with a small number of counterparties. Moreover, endogenous intermediation
+generates excessive systemic risk, which is measured as the distribution of total value lost
+due to bank failures. Financial institutions have incentives to capture intermediation spreads
+through strategic borrowing and lending decisions. By so doing, they tilt the division of sur-
+plus along an intermediation chain in their favor, while at the same time reducing aggregate
+surplus.
+    There is overwhelming recent evidence that interbank markets exhibit a core-periphery
+structure.3 Moreover, banks at the core have high gross exposures and low net exposures
+among themselves. My model not only provides a theoretical framework that jointly explains
+these empirical stylized facts, but its main contribution is to do so by explicit modeling of
+    1
+      A high degree of interconnectedness among financial institutions has been frequently recognized by policy
+makers. Federal Reserve chairman Ben Bernanke and undersecretary of finance Robert Steel, in their senate
+testimony on April 3, 2008, alluded to a potential risk of system wide failure due to mutual interconnections
+of financial institutions in defending Bear Stearns bailout.
+    2
+      Notable examples are stress tests designed by the Fed. See Fed (2012), Fed (2013) for more detail.
+    3
+      See Bech and Atalay (2010), Allen and Saunders (1986), Afonso and Lagos (2015) and Afonso et al.
+(2013) for evidence on the federal funds market, Boss et al. (2004), Chang et al. (2008), Craig and Von Peter
+(2014) and van Lelyveld and in ‘t Veld (2014) for interbank markets in other countries, Hollifield et al.
+(2017) and Peltonen et al. (2014) for OTC derivatives, and Di Maggio et al. (2017) for the corporate bond
+inter-dealer market.
+
+
+
+                                                      1
+intermediation among banks and its frictions.
+     In the model, the financial network consists of banks and their interconnections. Banks
+need to raise resources for investment either from households or from other banks, via debt
+contracts. My model endogenously generates indirect lending and borrowing in the interbank
+market, which is a prominent feature of both the federal funds market and over-the-counter
+market for derivatives.4 If the investment fails and the borrowing bank does not have suffi-
+cient funds to pay back her lender(s), it fails and potentially triggers a cascade of failures to
+the lenders, lenders of lenders and so on.
+     Banks are profit maximizers. There are two groups of banks in the model: those who
+have access to a risky investment opportunity, and those who do not. Each bank chooses its
+lending and borrowing relationships to get the highest expected possible rate on the funding
+it lends out and the investment it undertakes, net of cost of failure. When there are positive
+intermediation rents in the system, profit maximization creates private incentives to provide
+intermediation, which in turn leads to a particular structure for the equilibrium financial
+network. Since intermediation is profitable per-se, in equilibrium, competition implies that
+the banks who are able to offer the highest expected returns become intermediaries. These
+banks are exactly the ones who have access to the risky investment technology. On the other
+hand, a bank who is not an intermediary still wants to earn the highest possible returns,
+thus opting for the shortest connecting path to investing banks to avoid paying intermedia-
+tion spread as often as possible. These two forces give rise to a core-periphery equilibrium
+network in which (a subset of) banks with risky investment opportunities constitute the core
+(Proposition 2).
+     The interbank network generated by the model is socially inefficient. Banks who make
+risky investments “overconnect”, exposing themselves to excessive counterparty risk, while
+banks who mainly provide funding end up with too few connections. In other words, when
+default is costly, efficiency requires reaching the optimal scale of investment while minimizing
+the loss of failure, which leads to a different structure from the one which arises in equilibrium
+(Proposition 3). Figure 1 depicts the equilibrium and efficient interbank networks. This
+finding is in contrast to Gale and Kariv (2007) and Blume et al. (2009) who suggest that
+the financial architecture does not matter for efficiency. The main driving force behind this
+difference is the presence of intermediation rents which prevent social and private incentives
+from being aligned.
+  4
+      Bech and Atalay (2010), Hollifield et al. (2017), and Di Maggio et al. (2017).
+
+
+
+
+                                                       2
+                      NI
+
+
+
+                NI    I                I                       I         I         I         I         I          I
+
+       NI
+
+
+            I                                I
+                                                                                        NI
+
+       NI
+
+                NI    I                I
+                                                                   NI                   NI                   NI
+
+
+
+                      NI
+
+
+                     (a) Equilibrium                                              (b) Efficient
+
+                           Figure 1: Equilibrium and efficient interbank networks 6
+
+
+1.1         Model Implications
+The model predicts that multiple banks can be at the core of the financial system, with high
+gross and low net exposures among core banks. Consistent with this prediction, there is direct
+evidence from the financial crisis on substantial exposure among large financial institutions,
+which entailed runs and subsequent failure of one entity following its counterparty’s failure.5
+    Equilibrium intermediaries are exposed to excessive risk since they do not contribute to
+the investment except through intermediation. The social planner prefers leaving such inter-
+mediaries out of the chain, replacing them with intermediaries who take minimal extra risk
+by intermediating. This minimizes the systemic risk without hurting the scale of investment.
+Thus social planner balances the net gain from investment with the expected loss of default.
+In contrast, private incentives compare rents, partially in the form of intermediation spreads,
+with the cost of default. The cost of default is a real cost while intermediation spreads are
+a mere redistribution of surplus. Consequently, I illustrate that the social and private in-
+centives for intermediation diverge in several situations. The intuition can be obtained by
+focusing on Figure 1 that compares the equilibrium interbank network with the efficient one.
+Banks who intermediate are hatched in red in each structure.
+    One can also interpret the implications of the model in terms of contagion. In the model,
+   5
+     A prominent example, as reported in the FCIC report on the financial crisis, is the immediate run
+on holders of Lehman unsecured Commercial Paper (CP) and lenders to Lehman in tri-party repo, such
+as Wachovia’s Evergreens Investment and Reserve Management Company’s Reserve Primary Fund, after
+Lehman failed on September 15, 2008. The first wave of runs was followed by a second wave of withdrawal
+from Lehman OTC counterparties, most notably UBS and Deutche Bank. Fore more details see FCIC
+(2011).
+   6
+     The labels I and N I refer to banks with and without potential risky investment, the latter solely raising
+funds from households and intermediating them to investing banks. See the model for the detail. The dots
+represent more N I banks.
+
+
+                                                      3
+investment and funding opportunities arise at different banks, which requires funding to be
+channeled from banks with liquidity surplus to the ones with investment opportunities. This
+decentralized distribution of resources and investment opportunities gives rise to endogenous
+interbank intermediation. Moreover, the return to risky investment is not contractible, so all
+the bank liabilities are in the form of debt, which leads to failure if obligations are not met.
+As a result, lenders and intermediaries are exposed to counterparty risk. Because investment
+is positive NPV, there is an optimal level of contagion, due to counterparty risk exposure,
+in order to provide funding for the projects. In other words, even the financial structure
+chosen by a social planner involves a certain level of contagion when risky investment fails.
+The important prediction of the model is that the equilibrium interbank network involves
+excessive contagion, more than what is necessary to support the optimal level of investment.
+    The core-periphery structure implies that many banks are connected to each other only
+indirectly, a similar notion to weak ties as defined in Granovetter (1973). In the context
+of the model, the weak ties are intermediary’s borrowing and lending relationships. As
+these relationships are associated with rents, every bank prefers to have many weak ties. In
+equilibrium, banks who are able to pledge the highest return to their creditors have many
+weak ties and are in the core.
+    The model not only provides predictions on the global structure of the interbank net-
+work, but also has implications about the bilateral interbank rates. My model predicts that
+core dealers charge higher average prices to the peripheral dealers than to other core ones,
+consistent with the empirical findings of Di Maggio et al. (2017) in the inter-dealer market
+for corporate bonds.
+    Finally, I use the model to shed light on several policies related to the architecture of
+the financial networks. The model provides a framework to assess bailouts, as well as policy
+proposals to impose a cap on the number of counterparties and swaps. Moreover, it provides
+a new rationale for introduction of a Central Clearing Party (CCP).
+
+
+1.2    Literature Review
+As a model of interbank networks, my paper is closely related to application of networks
+in economics (three early seminal papers are Jackson and Wolinsky (1996), Bala and Goyal
+(2000) and Aumann and Myerson (1988)). Jackson (2005), Jackson (2010) and Allen and
+Babus (2009) provide excellent reviews of the existing work.
+    There is also a fast growing literature on contagion and systemic risk in financial networks,
+started by the seminal work of Allen and Gale (2000) who studies the propagation of negative
+shocks in simple financial networks. A large part of this literature either focuses on properties
+
+
+                                               4
+of large networks, or take the structure of the network as given.7 More recent work in this area
+focuses on strategic link formation among financial institutions.8 Acemoglu et al. (2015a),
+by locating banks on a ring, predicts that the equilibrium network can exhibit both under
+and over connection. Zawadowski (2013) uses the same ring network to provide a rational
+for under-insurance due to the high market price of insurance. Related to this literature
+is Kiyotaki and Moore (1997), who is one of the first papers that look at the formation of
+credit networks. Although the modeling assumptions of this paper are more closely related to
+supply chain networks, the implications for contagion and under-insurance can be interpreted
+in the context of financial networks.
+    Also related to this paper are Hojman and Szeidl (2006), Hojman and Szeidl (2008)
+and Babus and Hu (2017), which predict minimally connected star equilibrium structures,
+based on costly link formation.9 Moreover, unlike mine, these papers focus on undirected
+networks which is less suitable to model interbank, often asymmetric, relationships. My
+model contributes to this literature by providing rich predictions consistent with stylized
+facts about global structure of interbank networks missing from the previous work, and
+does that by underpinning a microfoundation for endogenous cost and benefit of interbank
+relationships.
+    Another strand of work on financial market structure uses a search framework to ap-
+proximate the interbank network. Among these paper, Üslü (2019) take the approximate
+interbank network as given , while Farboodi et al. (2021), Farboodi et al. (2019) and Chang
+and Zhang (2019) endogenize the market structure. These papers are different from the
+current paper as by construction, they can not represent the interbank interconnections as
+persistent linkages.
+    There is also an emerging literature on bargaining and intermediation in (financial) net-
+works (Gale and Kariv (2007), Manea (2018), Gofman (2011) and Babus and Hu (2017)). In
+all of these models except Babus and Hu (2017) intermediaries are determined exogenously.
+In my model, certain banks endogenously assume the role of intermediaries, which can lead
+to welfare losses in equilibrium.
+    Finally, my paper is also related to the extensive literature that studies the role of banks
+as intermediaries, their balance sheet structure and issues related to insolvency.10 In this
+  7
+    See Acemoglu et al. (2015b), Eisenberg and Noe (2001), Elliott et al. (2014), Gofman (2011), Gai and
+Kapadia (2010) and Caballero and Simsek (2013).
+  8
+    See Acemoglu et al. (2015a), Blume et al. (2011), Babus (2016), Allen et al. (2012), Moore (2011),
+Rotemberg (2008), Zawadowski (2013),Bluhm et al. (2013) and Cabrales et al. (2017).
+  9
+    Babus and Hu (2017) can have an equilibrium which is an interlinked star network as well.
+ 10
+    An incomplete list includes Diamond (1984), Rochet and Tirole (1996), Kiyotaki and Moore (1997),
+Moore (2011), Lagunoff and Schreft (2001), Leitner (2005), Cifuentes et al. (2005), Dang et al. (2010),
+Dasgupta (2004), Acharya et al. (2012), Acharya and Yorulmazer (2008) Bhattacharya and Gale (1987),
+
+
+
+                                                   5
+literature, banks are intermediaries between investors and entrepreneurs. I add to this lit-
+erature by specifically modeling the role of banks as intermediaries among each other, and
+study the corresponding implications for the structure and efficiency of financial sector, as
+well as systemic risk.
+    The rest of the paper is organized as follows. Section 2 lays out the environment. Section
+3 provides a simplified version of the economy with four banks and solves for the equilibrium
+and constrained efficient structure. Section 4 specifies further detailed required to address
+general network structures. Section 5 provides the general results. Section 6 discusses policy
+implications of the model. Section 7 concludes.
+
+
+2     Model
+There are three dates, t = 0, 1, 2, and one good which I refer to as funding. There are
+two types of agents, banks and households, who are both risk neutral and do not discount
+the future. There are K banks in the economy, kI banks of type I who randomly get
+risky investment opportunities, and kN I banks of type N I who do not, with kN I ≥ kI and
+kI +kN I = K. Let I and NI denote the set of I and N I banks, respectively, and let N = I∪NI.
+Banks maximize their net expected profit.
+    The investment opportunity is risky and linearly scalable. Each I bank receives the
+opportunity to invest in a risky asset with probability q. Let ĨR denote the random vari-
+able corresponding to the subset of I that receives the opportunity, and let IR denote the
+corresponding realization.11
+    Let R̃i ∈ {0, R} denote the per-unit random return of bank i’s investment in the risky
+asset. Each investment succeeds with probability p and fails with probability 1 − p, i.i.d.
+across banks, so that
+
+                                            (
+                                                R with probability p
+                                    R̃i =
+                                                0 otherwise.
+
+   Let Vi denote the value of each bank i’s other businesses, assets, and services besides
+the risky investment opportunity. Bank i loses Vi if it defaults.12 For simplicity, I assume
+Bolton and Scharfstein (1996), Diamond and Rajan (2005), Farhi and Tirole (2013) and Gorton and Metrick
+(2012).
+  11
+     Throughout the paper, I will use the following convention: x̃ denotes a random variable, and x denotes
+the realization of that random variable.
+  12
+     This value accrues to the bank itself. James (1991) finds that losses due to bank failure are substantial,
+losses on assets and direct expenses averaging 30% and 10% of the failed bank’s assets, respectively. This
+
+
+                                                      6
+Vi = VI for every i ∈ I and Vi = VN I for every i ∈ NI.
+    Bankers do not have any wealth. They can raise financing from two sources in the form
+of debt. First, each bank N Ij raises funding from a unit measure of households, hhj , at
+t = 0. Each household is endowed with one unit of funding. Households are captive and
+behave competitively. Second, any bank, I or N I, can borrow from other banks at t = 1.
+In order to do so, the borrower and lender banks must establish an interbank agreement at
+t = 0. An interbank agreement is a bilateral contract. It is a commitment by the lender
+bank to deliver at least one unit of funding to the borrower bank at t = 1 if two conditions
+are satisfied: First, the lender bank does not have a realized investment opportunity itself.
+Second, the borrower bank either receives an investment opportunity or has committed via
+another interbank agreement to lend to a bank who has received an investment opportunity.
+    From the borrower bank’s perspective, it is eligible to draw (at least) one unit on its
+interbank agreement if it has a direct or indirect access to a realized investment opportunity,
+and its lender does not have a realized investment opportunity. With some abuse of language,
+I use eligible for interbank agreements as well. I assume that lender banks can commit to their
+interbank agreements credibly, thus for any realization of random investment opportunities,
+each lender must have sufficient funds to lend at least one unit to each eligible borrower.
+This implies an endogenous limit on the number of interbank agreements that a bank can
+participate in as a lender, and is equivalent to an opportunity cost of forming interbank
+agreements.13 As such, a bank can enter arbitrarily many interbank agreements as a lender,
+as long as it enters sufficiently many agreements as a borrower, to guarantee that it can
+satisfy its commitments to its own borrower banks even if all of them are simultaneously
+eligible to draw on their interbank agreements.
+    For a concrete example, consider Figure 2. In Panel 2a, N I1 has secured two units
+of funding, one from households and one through the interbank agreement N I2 → N I1 .
+Alternatively, in Panel 2b, N I1 has the one unit it has raised from households but no other
+source of funding. In particular, interbank agreement N I2 → N I1 does not exist. In both
+structures, N I1 has committed to lend to both I banks, i.e. both interbank agreements
+N I1 → I1 and N I1 → I2 exist. Now consider the state at t = 1 when both I banks receive
+investment opportunities. We say that the network structure depicted in Panel 2a is feasible,
+as N I1 can fulfill both of its commitments. However, the network structure in 2b is infeasible
+model is isomorphic to one in which (negative) bankruptcy costs are borne by the banks in the event of
+default.
+  13
+     Alternatively, the opportunity cost can be modeled with appropriately chosen upfront fixed or declining
+cost of link formation levied on the lender. The cost should be such that with j units of available funds, the
+expected marginal gains from j + 1th lending agreement is below the cost, while it covers the cost with j + 1
+units. However, the motivation for this assumption is not to capture a fixed cost.
+
+
+
+                                                      7
+             I1                                                 I1
+
+
+
+
+                          N I1            N I2                               N I1            N I2
+
+
+
+
+             I2                                                 I2
+
+            (a) Feasible set of relationships                 (b) Infeasible set of relationships
+
+                            Figure 2: Feasibility of interbank relationships
+
+
+as N I1 has to violate one of its commitments.
+    The financial system consists of banks and their interbank agreements. I model the
+financial system as a network. The financial network is a directed graph G = (N, E), where
+N = {1, 2, · · · , K} is the set of nodes and E = {eij } is the set of edges. Each node is a bank,
+and edge eij ∈ E is an interbank agreement between banks i and j. eij ∈ E if and only if at
+t = 1 funding is lent along this interbank agreement with strictly positive probability. An
+intermediation chain is the realization of a set of interbank agreements among consecutive
+banks. Let chain length denote the number of banks involved in the intermediation chain.
+    There is perfect information. Every bank knows the sets I and NI, the structure of the
+interbank agreements, the realization of the investment opportunities, and the realization of
+final returns. However, the realization of final returns is not contractible, while the network
+structure at t = 1 is. Thus, the bilateral contracts are contingent debt. Note that in the
+real world, the interbank exposures are quite complex and can be through multiple channels
+such as secured and unsecured debt, derivative contracts, and holdings of common assets.
+However, for the purpose of this paper, I restrict interbank exposures to debt contracts.
+Moreover, holding precautionary liquidity is ruled out at t = 1 and banks lend or invest as
+much resources as they are able to raise.
+
+Division of surplus L(.) There is imperfect competition among banks. To model the
+imperfect competition in a reduced form way, I assume an exogenous division of surplus
+among banks. For a given intermediation chain of length n and realization of investment
+opportunities IR , let L(n, IR ) and L(i; n, IR ) denote the rule for the division of surplus, and
+the share of expected surplus that accrues to bank i, respectively.
+    L(.) satisfies the following properties. The expected surplus from each unit of investment
+is divided only among the banks in the corresponding intermediation chain, as a function of
+the length of the chain and the bank position. For every unit of funding, every member of
+the corresponding intermediation chain receives strictly positive shares of expected surplus.
+Eliminating an intermediary from an intermediation chain weakly increases the share of every
+
+                                                   8
+other bank along the chain, and strictly increases the share of the initial lender. The rule is
+anonymous. Lastly, renegotiation and side payments are ruled out.14
+    In order to keep the exposition transparent, throughout the paper, I use a specific rule
+for division of surplus which I call α-rule. Proposition 6 shows that the key characterization
+results of the paper generalize to the broader class of rules specified above.
+
+α-rule Consider a chain of length n ≥ 2. Let ij denote the bank in position j of the inter-
+mediation chain, where i1 is the first lender and in is the final borrower bank. Furthermore,
+assume that the bank in is an I bank who has received an investment opportunity, in ∈ IR .
+For a unit of funding that originates at bank i1 and is intermediated to in through this
+intermediation chain, α-rule specifies the expected share of surplus that accrues to the bank
+in position j of the chain to be,
+
+                    Lα (ij ; n, in ∈ IR ) = αn−j (1 − α)(pR − 1),              j 6= 1                  (1)
+                    Lα (i1 ; n, in ∈ IR ) = αn−1 (pR − 1).
+
+It is most intuitive to consider this division of surplus as defined recursively from the end of
+the chain. Bank in who invests, receives (1 − α) fraction of the expected surplus, pR − 1.
+Moving from bank in towards the start of the chain where the unit funding is originated,
+bank ij receives (1 − α) fraction of the remaining surplus, αn−j , and the rest of the surplus
+accrues to banks {i1 , · · · , ij−1 }, recursively in the same fashion. This rule is motivated by a
+moral hazard friction that endogenously generates the same division of surplus, as explained
+in Online Appendix A.
+    The face value of debt is set such that given the network structure, each bank along each
+intermediation chain receives its pre-specified share, in expectation. In other words, the
+rule for division of surplus determines the return on debt contracts among banks, given the
+structure of the financial network. At time t = 0, each bank chooses its interbank agreements
+to maximize its expected profit net of cost of default.
+    Lastly, in order to highlight the role of intermediation, I make the following simplifying
+assumption to rule out diversification.
+
+Assumption 1 Assume more than one counterparty of bank i is eligible to borrow on their
+interbank agreement at t = 1. If i does not have a realized investment opportunity itself,
+  14
+    Investment happens at t = 1 and the non-contractible return is realized at t = 2, thus the borrower
+cannot commit to pay the lender a side payment above and beyond the face value of debt enforceable by
+the contract. Note that in the period during which actual lending happens, no extra funding is available to
+make an early side payment. As a result, ruling out side payments is a reasonable assumption.
+
+
+
+                                                    9
+all of its funding is allocated randomly, with equal probability, to a single one of the eligible
+counterparties. If i has a realized investment opportunity, it does not lend out any funding.
+
+I abstract away from diversification in order to keep the argument focused on the role of in-
+termediation in network formation, as diversification is a relatively well-studied phenomena.
+I relax this assumption later in Online Appendix B and show that the equilibrium structure
+remains the same when intermediation and diversification interact.
+    The equilibrium concept is group stability. A group stable interbank network is a network
+structure that is not blocked by any coalition of banks.15 Group stability is the appropriate
+equilibrium concept to study interbank intermediation chains, as these chains generically
+involve more than two banks and this equilibrium concept allows for group deviations. A
+group stable network is one where there is no coalition of banks who can jointly deviate to
+an alternative feasible financial network G0 where they all get strictly higher net profits.16
+Note that the resulting network G0 has to be feasible, i.e. the only viable group deviations
+are those in which every edge eij ∈ G0 is eligible and traversed with positive probability
+at t = 1. Finally, this equilibrium concept is different from β-core, in which the blocking
+coalition goes to autarky.
+    The timing of the model is as follows: At t = 0, banks raise funding from households
+and form interbank agreements with other banks. At t = 1, investment opportunities are
+realized and actual lending happens along (some of) the interbank agreements formed at
+t = 0. At t = 2, random returns are realized and banks repay their debt. The banks who
+are not able to pay back their creditors default.
+
+
+3      Economy with Four Banks
+I start by demonstrating the main mechanism of the model through a simplified version with
+four banks. I then generalize the results to an unrestricted economy.
+    Assume there are two I and two N I banks, I = {I1 , I2 } and NI = {N I1 , N I2 }. Each
+bank I needs to secure funding on the interbank market at t = 0 to be able to invest in its
+project at t = 1.
+    A direct lending from an N I to an I bank is socially desirable if and only if pR − 1 >
+(1 − p)(VI + VN I ). That is, net expected return of the project covers its expected cost of
+bank default. As both the lender and borrower banks fail if the project fails, the expected
+  15
+      Group stability is defined in Roth and Sotomayor (1990) and is commonly used in the matching literature.
+It is a generalization of pairwise stability defined in Jackson and Wolinsky (1996).
+   16
+      I use strict deviations so that the equilibrium structure is robust to introduction of small link formation
+costs.
+
+
+                                                       10
+cost is the expected sum of loss of outside value of the two banks.
+    Consider a set of parameters for which the following three inequalities are satisfied:
+participation constraint of a final borrower i ∈ I, (1−α)(pR−1) > (1−p)VI , and participation
+constraint of a first lender i ∈ NI in chains of length two and three, α(pR − 1) > (1 − p)VN I
+and α2 (pR − 1) > (1 − p)VN I , respectively. Note that the first and second inequality ensure
+that a direct lending relationship is socially efficient.
+    With only two banks, individual participation constraints are sufficient but not necessary
+for efficiency. As a result, an economy with only two banks can only be inefficient due to
+trade breakdown and under-exposure, leading to under-investment. In contrast, I show that
+with more banks, the equilibrium is often inefficient for the opposite reason, i.e. that a
+certain group of banks are over-exposed to each other.
+    .
+
+
+3.1    Equilibrium and Optimum
+I first characterize prices, i.e. the face value of debt contracts, in intermediation chains
+of length two and three. I will later show that in an economy with four banks, every
+intermediation chain has length either two or three. Thus, it is sufficient to determine the
+face values of debt along these chains.
+    In a chain of length two, bank i lends one unit at face value D, to bank j who invests
+the unit. In a chain of length three, bank i lends one unit at face value D1 to bank k, who
+in turn lends the unit at face value D2 to bank j, who invests the unit. The face values of
+debt are set to ensure that in expectation each party receives its share of expected surplus
+implied by α-rule,
+
+                            α2 (pR − 1) + 1            α(pR − 1) + 1
+                     D1 =                   < D2 = D =               .
+                                   p                        p
+
+D2 −D1 represents the intermediation spread. The intermediation spread is the rent captured
+by the intermediary bank k if the investment succeeds. However, if the investment fails,
+borrower bank j will not be able to pay back the intermediary bank k, who in turn will not
+be able to repay its lender bank i, and thus suffers the cost of default. As such, intermediation
+rents come at the cost of risk of default.
+   The first result of the paper characterizes all the equilibria in an economy with four
+banks.
+
+Proposition 1 Let κ = α(1−α)(pR−1)
+                         (1−p)VI
+                                   . There exist κ and κ̄ such that an equilibrium exits if
+κ ≥ κ. Furthermore,
+
+                                               11
+    I1          I2                                            I1           I2
+                             I1               I2                                            I1           I2    I1           I2
+
+         N I1
+                      N I1             N I2                                          N I1         N I2
+                                                             N I1         N I2                                N I1         N I2
+
+         N I2
+
+
+          (a)                (b)                                    (c)                     (d)                      (e)
+
+                                                       Structure of Equilibria
+
+                                                                                 e
+                                                   a
+
+                                                                                                         κ
+                      0      κ     1                     1   κ̄
+                                   2
+
+                              b,c                                         d
+
+                                                         Range of Euilibria
+
+Figure 3: The equilibria for an economy with two I and two N I banks as a function of
+parameters. κ = α(1−α)(pR−1)
+                    (1−p)VI
+                                         q
+                             , κ̄ = 1 + 2−1 , and κ = max{α, (1 − α) VVNII }. If κ > 12 , network
+structures b and c are never an equilibrium.
+
+
+(a) If min{κ, 21 } ≤ κ ≤ κ̄, an efficient equilibrium coexists with inefficient equilibria.
+
+(b) If κ > κ̄, every equilibrium is core-periphery and is inefficient.
+
+Finally, if κ < 12 and κ < 12 , all inefficient equilibria display under-exposure, while if κ ≥ 12
+all inefficient equilibria display over-exposure among banks.
+
+   The proof of the proposition provides a more detailed characterization of all the equilib-
+rium structures and the range of parameters for which each of them exists, as depicted in
+Figure 3.
+   To gain some intuition about the structure of the equilibria, consider Figure 3. The top
+row depicts all the equilibrium interbank networks, and the bottom row illustrates the range
+where each interbank network is an equilibrium. It is instructive to examine the deviation
+from interbank network 3a to 3e. This deviation involves the two I banks and the peripheral
+N I bank, {I1 , I2 , N I2 }, and is illustrated in Figure 4.
+   The key to this deviation is understanding the incentives of each bank in the coalition.
+The peripheral N I bank prefers to directly lend to an I bank and avoid paying intermediation
+rent as often as possible to maximize its expected return. On the other hand, I banks face a
+trade-off in being exposed to each other. Consider a given Iˆ ∈ I. Being connected to other I
+banks allows Iˆ to intermediate the funding it has secured on the interbank market to other I
+
+                                                                          12
+                        I1                  I2                             I1            I2
+
+
+
+
+                                  N I1
+                                                                          N I1          N I2
+
+
+
+
+                                  N I2
+
+                             (a) Unstable                                  (b) Stable
+
+                                 Figure 4: Joint deviation by {I1 , I2 , N I2 }
+
+
+banks with investment opportunities, and collect the intermediation rent. However, lending
+to other I banks exposes Iˆ to their counterparty risk: if the borrower I bank defaults and
+does not pay back, Iˆ cannot pay back its lenders and will suffer the cost of default itself. As
+such, I banks bear both the cost and benefit of intermediation. If the intermediation spreads
+are high enough to compensate them for their default risk, I banks form a coalition with
+the peripheral N I bank, voluntarily expose themselves to counterparty risk, and move to a
+core-periphery equilibrium. In this network, the banks who are able to pledge the highest
+expected return to their creditors, i.e. the I banks, constitute the core.
+     To be specific, consider Figure 4. In Panel 4a, N I1 serves as the intermediary for N I2
+when I1 and/or I2 receive(s) an investment opportunity. If the undertaken project succeeds,
+N I1 collects the intermediation spread from N I2 . If the project fails, both N I banks,
+as well as the I bank who has undertaken the project fail and suffer the cost of default.
+The other I bank remains intact. In Panel 4b instead, each bank Ii who has a realized
+investment opportunity, directly borrows from bank N Ii . In such states, N Ii avoids paying
+an intermediation spread since it lends directly to Ii . If the project fails in any state that a
+single I bank invests, all four banks default.
+     It follows that N I2 , the peripheral N I bank in 4a, prefers the interbank network 4b to
+    17
+4a. Alternatively, I banks face a trade-off. Consider the states of the world when only one of
+the I banks receives an investment opportunity. Without loss of generality assume it is bank
+I2 . In this state, I1 serves as the intermediary for N I1 and captures the intermediation rents.
+However, if I2 fails, besides N I1 and N I2 failing, I1 fails as well. It follows that if p(D2 −D1 ),
+the expected intermediation spread, covers (1 − p)VI , the expected cost of default contagion
+due to intermediation to an I bank, {I1 , I2 , N I2 } jointly perform the deviation depicted in
+Figure 4a and go to 4b.
+     To complete the discussion of equilibria, it is useful to briefly consider the rest of the
+  17
+    N I1 has the opposite preference. This is irrelevant for the deviation as N I1 is not part of the deviating
+coalition.
+
+
+                                                      13
+equilibrium interbank networks, depicted in Panels 3b, 3c, and 3d. In Panel 3d, only one of
+the I banks act as an intermediary, namely I1 . Thus, it collects more intermediation spreads,
+whereas its cost of default stays the same. As such, this interbank network is sustainable as
+an equilibrium at lower levels of intermediation spread compared to the interbank network
+3e. This is evident in the bottom panel of Figure 3, which illustrates the range of equilibria.
+Finally, in Panels 3b and 3c, intermediation cannot be sustained. Intermediation spreads
+are too low to cover the cost of default due to contagion, so that no bank is willing to
+intermediate. As a result, some positive NPV investment opportunities are not efficiently
+funded.
+    I now proceed to investigate the constrained efficiency of equilibrium interbank networks.
+The constrained efficient network structure maximizes the equally weighted sum of expected
+return net of expected cost of bank default, subject to feasibility of interbank agreements
+and banks’ participation constraints.
+    First, note that a project financed via direct lending is efficient and the investment
+opportunity exhibits constant return to scale, thus increasing the scale of projects is desirable.
+Second, as financing any project requires the investing bank to borrow on the interbank
+market, when a project fails, contagion also occurs: the I bank who has undertaken the
+investment cannot pay back its lender banks and fails, the lenders cannot pay back their
+own lenders and fail, and the chain of failures continues. As such, even the constrained
+efficient interbank network involves a certain level of contagion. However, the social planner
+wants to maximize the expected return to investment while minimizing the cost of contagion.
+    These observations imply that in the constrained efficient network, one of the N I banks
+serves as the sole intermediary. It borrows from the other N I bank and lends to both I
+banks, as illustrated in Figure 3a. This is quite intuitive. Consider one of investment oppor-
+tunities. It is efficient for both N I banks to fund that opportunity at the risk of potential
+failure. Furthermore, intermediation is necessary to fully finance both of the investment
+opportunities. Designating one of the N I banks as the intermediary enables fully financing
+both projects without increasing the overall expected default cost of the interbank network.
+It follows that the unique constrained efficient interbank network is the one depicted in
+Figure 3a.
+    Note that in the efficient interbank network 3a, three banks are at the risk of default
+for each investment opportunity. However, in equilibrium core-periphrey networks with I
+banks at the core, Panels 3d and 3e, four banks are at risk. As such, these equilibrium
+core-periphrey networks involve excessive systemic risk.
+    Next, I examine the range of parameters for which each network structure exists. Consider
+the bottom panel of Figure 3. Let κ = α(1−α)(pR−1)
+                                              (1−p)VI
+                                                        denote the ratio of the intermediation
+
+
+                                               14
+spread per unit of intermediated funding over the expected cost of default for an I bank. κ is
+the key determinant of whether an interbank structure is an equilibrium or not. The green,
+red, and black regions indicate the existence region for three types of equilibria: efficient,
+inefficient due to over-exposure, and inefficient due to under-exposure, respectively. The
+most important observation is that if the intermediation spreads are substantial, κ > κ̄, all
+the equilibria are inefficient due to over-exposure, as the I banks in the core choose to expose
+themselves to each others’ counterparty risk excessively (red ranges). On the other hand, an
+efficient equilibrium exists only if the intermediation spreads are not too high (green range).
+Finally, if intermediation spreads are so low that intermediaries are not able to cover the
+extra cost of default that they have to bear if they intermediate, there exist equilibria in
+which intermediation breaks down (black range).
+    Finally, note the role of α-rule. α-rule implies that the expected surplus accrued to any
+borrower bank, final or intermediate, does not depend on the source of the funding. As
+such, keeping constant a borrower’s surplus when it does not intermediate, its only gain to
+a change in the network structure is to become an intermediary and collect intermediation
+rents. This feature greatly clarifies the exposition, but it is not essential for the main results,
+as shown in Proposition 6.
+
+
+4     General Specification
+In a complex interbank network, for every realization of banks with investment opportunities,
+IR , a given bank i can be connected to each I ∈ IR through multiple intermediation chains
+of different lengths. As such, to characterize the equilibrium outcomes for an unrestricted
+number of banks, the terms of contracts have to specify how the funds flow in a general
+network. To this end, I introduce the following concept from graph theory, which is helpful
+in expressing the flow of funds in a network given a particular realization of investment
+opportunities.
+     .
+
+Definition 1 [Shortest Path] SP (i, j), the shortest path from bank i to bank j in financial
+network G = (N, E), is the sequence with the minimum number of banks {l1 , · · · , lm } ∈ N
+such that l1 = i, lm = j, and eld ld+1 ∈ E for ∀d = 1, · · · , m − 1.
+
+    Let S denote the set of banks {j1 , · · · , jk }. We use SP (i, S) to denote the collection of
+shortest paths of bank i to all the banks j ∈ S. The following definition formalizes concepts
+of feasibility and eligibility introduced in Section 3.
+
+
+
+                                                15
+Definition 2
+   [Eligibility] Consider (G, IR ), banks i, j ∈ N, and an interbank agreement eij ∈ E. For
+each I ∈ IR such that j ∈ SP (i, I), bank j is eligible to receive at least one unit of funding
+from bank i.
+   [Feasibility] An interbank network G is feasible if for any IR , every lender has sufficient
+funds to lend at least one unit to each eligible borrower along the corresponding interbank
+agreement.
+
+    Eligibility implies that if at t = 1, bank i can lend to bank I ∈ IR through multiple
+routes, its funding is intermediated to I through the shortest possible intermediation chain.
+This ensures that i pays out minimum intermediation spreads. The intuition is that at
+t = 1, when presented with the option to lend through multiple chains already established, i
+chooses the option that provides it with the highest possible rate of return. What the lender
+and borrower cannot do, however, is establishing a new interbank agreement at t = 1. After
+the realization of investment opportunities, for bank j to borrow from bank i, the interbank
+agreement eij has to be already established at t = 0, and j ∈ SP (i, IR ).
+    An intermediary j ∈ SP (i, IR ) who receives a unit of funding from bank i, has to lend
+the unit along (one of the) SP (i, IR ) paths with the shortest length on which it lies. Within
+SP (i, IR ) , j allocates i’s funding to satisfy its own commitments as a lender.
+    Lastly, note that eij ∈ E implies that there exists I ∈ I such that j ∈ SP (i, I). However,
+if there also exists Iˆ ∈ I such that j ∈                           ˆ bank j does not receive
+                                                    ˆ then if IR = {I},
+                                          / SP (i, I),
+any funding from bank i for this particular realization of investment opportunities.
+
+
+4.1    Bank Optimization Problem
+At t = 0, each bank i chooses its interbank agreement to maximize its expected profits net of
+expected cost of default. The collection of banks and their interbank agreements constitute
+the interbank network G. At t = 1, given G and the realization of investment opportunities,
+IR , the contracts determine the number of units lent along each interbank agreement, as well
+as the face value of debt corresponding to each debt contract. At t = 2, given any realization
+of project returns {Rk }k∈IR , each borrower bank pays back its lender banks if it has enough
+resources, and defaults otherwise.
+     In order to formally represent banks’ optimization problem, first consider date t = 1
+objects, taking the interbank network, G, and the realization of investment opportunities,
+IR , as given. Let mij (G, IR ) denote the size of the loan from bank i to j, and let Dji (G, IR )
+denote the per-unit face value corresponding to this loan, averaged over the different loan
+units. Lastly, let Djh (G, IR ) be the face value of debt from j to households hhj .
+
+                                               16
+    Next consider date t = 2 objects which depend on the realization of project returns
+{Rk }k∈IR as well as (G, IR ). Let dji (G, IR , {Rk }k∈IR ) and dhj (G, IR , {Rk }k∈IR ) denote the per-
+unit repayment of bank j to bank i, averaged over the different loan units, and households
+hhj , respectively. As a convention, Djh = dhj = 0 if j has not borrowed from households. By
+construction, dji ∈ [0, Dji ]. Finally, let Li (G, IR , {Rk }k∈IR ) and Ai (G, IR , {Rk }k∈IR ) denote
+the total liabilities and assets of bank i at date t = 2 after the realization of investment
+returns,
+                                                X
+                    Li (G, IR , {Rk }k∈IR ) =         mji dij + dhi
+                                                j∈N
+                                                         X     X
+                    Ai (G, IR , {Rk }k∈IR ) = 1[i ∈ IR ] Ri mji +  mij dji ,
+                                                                 j∈N       j∈N
+
+
+where 1[i ∈ IR ] is an indicator function that takes value one if i has a realized investment
+opportunity and zero otherwise. Considering limited liability, the expost profit of bank i can
+be written as
+                                      
+        Π(i; G, IR , {Rk }k∈IR ) = max 0, A(i; G, IR , {Rk }k∈IR ) − L(i; G, IR , {Rk }k∈IR ) .
+
+   If for a borrower bank, total assets does not cover total liabilities, each lender will be
+(partially) paid back pro-rata.18 As such, the per-unit (partial) repayment from bank j to
+bank i in each state of the world can be written as
+
+
+                                                                    A
+                      (                                 
+                          dji (G, IR , {Rk }k∈IR ) = min Dji , Dji Ljj        ∀i, j
+                                                                  A                                    (2)
+                          dhj (G, IR , {Rk }k∈IR ) = min Djh , Djh Ljj           ∀j
+
+    The face values of debt contracts at t = 1, Dji and Djh , are determined by backward
+induction to satisfy the division of surplus specified by L(G, IR ). In particular, given the
+solution to the system of (partial) debt repayments at t = 2 characterized by (2), the face
+value of each debt contract is set such that each bank i receives its share of surplus according
+to L(i; G, IR ), and each household breaks even, in expectation.
+    Let 1[i defaults; G, IR , {Rk }k∈IR ] be the indicator function that is equal to one if bank i
+defaults at t = 2 and zero otherwise. The exante probability that bank i defaults given the
+  18
+    This definition implies that all debt is pari passu. Junior household debt can be interpreted as capital
+and be used to study the effect of capital requirements.
+
+
+
+
+                                                       17
+financial network G formed at t = 0 is:
+                                                        h                                    i
+                      PD (i; G) =           E               1[i defaults; G, IR , {Rk }k∈IR ] ,
+                                      ĨR ,{R̃k }k∈IR
+
+
+where the expectation is taken over IR , date t = 1 realization of investment opportunities,
+and {Rk }k∈IR , date t = 2 realization of investment returns.
+   With this notation, bank i’s optimization problem at date t = 0 can be written as:
+                                                    h                        i               
+                  max                   E            Π(i; G, IR , {Rk }k∈IR ) + 1 − PD (i; G) Vi   (3)
+            {eim ,emi }m∈N,m6=i   ĨR ,{R̃k }k∈IR
+
+                    s.t.              Feasibility,
+                                      Participation Constraint.
+
+   Bank i’s interconnections allow it to participate in risky investment(s), and since the
+banking sector is non-competitive, it receives part of the surplus generated by the invest-
+ment(s) that it engages in. At the same time, taking part in the investment process exposes
+the bank to risk of default due to failure of the investment(s). Each bank chooses the struc-
+ture of its interconnections to balance the benefits and costs of exposure to risky investment.
+   As such, in equilibrium, banks choose their interbank agreements to maximize their
+expected profit net of expected cost of default, such that the resulting interbank is group
+stable. Definition 3 formalizes the notion of equilibrium in the interbank market.
+
+Definition 3 [Equilibrium] An equilibrium interbank network is a group stable feasible
+network. In the equilibrium network each bank maximizes its expected profit net of cost of
+default by choosing its interbank agreements, and there is no group of banks {i1 , · · · , ik }
+who can jointly deviate to an alternative feasible network in which all of them receive higher
+expected profit net of cost of default.
+
+
+5    Results
+I next demonstrate how the findings in the interbank network with a small number of banks,
+in Section 3, generalize to large interbank networks. In particular, I characterize the en-
+dogenous equilibrium and optimum interbank network structure with unrestricted number
+of banks in this section.
+    I start with a lemma that provides an endogenous bound on the length of the intermedi-
+ation chain in any equilibrium network.
+
+
+
+                                                               18
+Lemma 1 In any financial network where the participation constraint of all banks are sat-
+isfied, the length of any intermediation chain is bounded by a number nmax , such that Z <
+nmax ≤ Z + 1 for Z = | log1 α| log (1−p)V
+                                     pR−1
+                                          NI
+                                             .
+
+    This lemma uses the participation constraint of the initial lender in the longest interme-
+diation chain that is possible in an interbank network, to provide a bound on the length of
+any intermediation chain. Consider interbank network G. Let nmax denote the length of the
+longest intermediation chain in G, and let i1 denote the first bank in the chain. As i1 is the
+first lender, it only borrows one unit of funding from the households, and α-rule implies that
+it receives αnmax −1 (pR −1) in expectation. This expected profit has to cover its expected cost
+of default due to contagion, (1 − p)VN I , thus αnmax −1 (pR − 1) ≥ (1 − p)VN I . On the other
+hand, an intermediation chain of length nmax + 1 is not possible, and the lending benefit
+is decreasing geometrically in distance, which in turn requires αnmax (pR − 1) < (1 − p)VN I .
+Along with α < 1, these inequalities imply the upper and lower bounds provided in Lemma
+1, respectively. It is worth noting that this maximum length is non-binding, and the exact
+bound depends on the exact structure of the interbank network.
+    Before describing the main results of the paper, I state the definition of a core-periphery
+financial network used in this paper formally.
+
+Definition 4 [Core-Periphery Financial Network] A core-periphery financial network
+has the following structure. The “core” of the financial network consists of a subset of the
+I banks, C ∈ I. The core is a complete digraph. Each N I bank lends to exactly one bank
+I ∈ C, such that each I ∈ C has at least kI lenders among N I banks. Every I ∈ C lends to
+every other I bank, and every I 6∈ C does not lend to any bank.
+
+    Figure 1b depicts a representative core-periphery financial network where the “core” is
+represented by the hatched red banks. This network has a core of size 3, the I banks with
+hatched red shading. Every N I bank lends directly to a single bank in the core, thus the core
+banks collectively borrow from every N I bank. Each core bank lends to every other I bank,
+in and out of the core. As such, the core banks have a dual role in the interbank network:
+they invest when they receive an investment opportunity, and act as an intermediary and
+channel funding to other investment opportunities when they do not.
+    The next proposition uses Definition 4 to present the first characterization result of the
+paper. It describes the region where members of the core-periphery financial network family
+are an equilibrium.
+
+Proposition 2 [Core-Periphery Equilibrium] Assume kN I ≥ kI and surplus is divided
+via α-rule. There exists a sequence {Ms }s=1,··· ,kI such that for each s, if kkNII ≥ s and
+
+                                              19
+κ = α(1−α)(pR−1)
+         (1−p)VI
+                 ≥ Ms , every core-periphery financial network with core size g ≤ s is an
+equilibrium.
+
+    Why is this structure stable? Recall that intermediation is necessary to enable the flow
+of funds from where they are raised to where investment opportunities arise. However,
+intermediation is costly as well: it is costly for the lenders since they have to pay the
+intermediation spread, and it is costly for the intermediaries as they have to bear the cost
+of exposure to the default risk of their borrower counterparties.
+    From the perspective of lender banks, they would like to avoid paying intermediation
+spreads. This implies that lender banks prefer to lend to I banks through fewest possible
+intermediaries. An N I bank can best achieve this goal if it directly lends to an I bank who
+is connected to every other I bank itself. This structure allows each N I bank to refrain
+from paying any intermediation spread when its direct borrower receives an investment
+opportunity, and pay minimal spreads when the investment opportunity arises elsewhere in
+the financial network.
+    On the other hand, in order for this configuration to be sustainable, the I bank(s) must
+be able and willing to intermediate. In order to be able to intermediate to every I ∈ I, an
+individual I bank has to secure sufficient funding from its peripheral lenders on the interbank
+network, to credibly commit to lend to all of its borrowers. Thus the periphery has to be
+sufficiently dense, i.e. kkNII has to be sufficiently large. Furthermore, I banks have to be
+willing to intermediate. This requires sufficiently high intermediation spreads to cover I
+banks’ cost of default contagion, i.e. α(1−α)(pR−1)
+                                          (1−p)VI
+                                                     has to be sufficiently high.
+    Thus in a core-periphery equilibrium, I banks, i.e. the banks who are able to pledge the
+highest return to their creditors, constitute the core. Core banks not only obtain profits
+because they invest, but also because they act as an intermediary in the interbank market
+and collect intermediation spreads. As such, they choose to voluntarily expose themselves
+to default due to contagion from their borrowers who invest. As such, these networks are
+sustainable as an equilibrium when the intermediation rents are sufficiently high to justify
+the exposure to counterparty risk.
+    To formalize the above intuition, Proposition 2 proves that when the financial interbank
+network is core-periphery and the conditions of the proposition are satisfied, no blocking
+coalitions exist and thus the network is stable.
+    g and s denote the size and maximum size of the core in Proposition 2, respectively. The
+proposition argues that the maximum size of the core is b kkNII c. To understand how this is
+determined, consider the case where kN I ≥ kI2 . In this case, it is possible to have a network
+where kI distinct N I banks connect to each I ∈ I, in which case every I bank is able to
+commit to all other I ∈ I. Thus C = I, and the interbank network has the largest possible
+
+                                              20
+core. Alternatively, when there are fewer N I banks, it is only possible to guarantee fewer
+I banks to be able to raise sufficient funding on the interbank network, to credibly commit
+to lend to every I ∈ I. Thus the maximum sustainable size of the core will be lower. The
+next important observation is that when a core of size s is sustainable, cores of size g < s,
+consisting of I banks only, are also sustainable, as no coalition exists that blocks them. As
+a result there are multiple equilibria, all of them sharing the same principal properties.
+    An additional interesting implication of Proposition 2 is that financial networks with
+smaller core sizes are equilibria for a wider range of parameters. It is so because when the
+core is smaller, each I bank in the core collects intermediation spreads from more lender N I
+banks, which in turn cover a higher expected cost of default.
+    The next proposition characterizes the efficient interbank network structure in this frame-
+work.
+
+Proposition 3 [Efficient Interbank Network] Assume kN I > kI . Every efficient net-
+work has only N I bank(s) as intermediaries. The following interbank network is efficient:
+a single N I bank, N Ic , borrows from every other N I bank, directly or indirectly, and lends
+directly to every I bank. Furthermore, every core-periphery equilibrium is inefficient.
+
+    Let N I-star denote the constrained efficient interbank network in which one N I bank,
+N Ic , directly borrows from every other N I bank and lends to every I bank, depicted in
+Figure 1b. N Ic is shaded hatched red bank.
+    Recall that both the funding and the investment opportunities are dispersed throughout
+the financial network. As such, determining the constrained efficient network relies on the
+resolution of the intermediation trade-off. On the one hand, intermediation is necessary to
+channel all the funding from where they are raised to where the investment opportunities
+arise. On the other hand, every bank in an intermediation chain, including the interme-
+diary(ies), is exposed to risk of failure if the ivestment fails. Thus intermediation has its
+costs and benefits, and the constrained efficient network is the structure that most effectively
+settles this trade-off.
+    The interbank network that resolves the intermediation trade-off has two defining fea-
+tures. First, there is a path from every source of funding to every investment opportunity,
+i.e. every N I bank is connected to every I bank. Second, no I bank intermediates in the
+efficient network, to avoid excessive defaults that are unnecessary.
+    The first feature simply maximizes the scale of investment, noting that direct lending
+is efficient. That is, it is optimal for every N I bank to be exposed to every I bank. To
+understand the second feature, it is useful to first divide the aggregate welfare into two
+components: the expected surplus from investment, and the expected cost of bank default
+
+
+                                              21
+due to investment risk. Recall that the investment opportunities are identical and constant
+return to scale, and all banks are risk neutral. Thus, among the network structures that
+achieve the same aggregate scale of investment, total expected surplus from the projects is
+independent of the distribution of surplus, or alternatively from the structure of intermedia-
+tion. Put differently, keeping the scale of investment constant, who is an intermediary only
+translates into a change in the division of surplus in favor of intermediaries, without any
+aggregate implications for the total investment surplus. However, there is a cost associated
+with intermediation as well, namely the risk of default due to exposure to counterparty risk.
+Importantly, this cost is determined by who intermediates in the financial network. It fol-
+lows that efficiency requires organizing intermediation to minimize the cost of default due
+to contagion without hurting the scale of investment.
+    As such, designating any of the N I banks as the intermediary simultaneously serves
+two purposes. First, the designated N I intermediary borrows from all the other N I banks,
+which enables it to credibly commit to lending to all I banks. Moreover, there is a path
+from every unit of funding to every investment opportunity, as every N I bank is connected
+to every I bank through the intermediary N I bank. Thus, the maximum scale of investment
+is achieved. Second, no extra cost of default is imposed on the interbank network. Thus the
+intermediation trade-off is resolved optimally, and efficiency is achieved.
+    It is worth pointing out that N I-star structure is an equilibrium network only if interme-
+diation spreads are sufficiently low, a generalization of Proposition 1. Otherwise, all the I
+banks and and peripheral N I banks form a coalition together, and block N I-star structure
+from being an equilibrium. This observation is formalized in Proposition 5, which provides
+a set of sufficient conditions under which core-periphery equilibria are unique.
+    The analogous argument implies that every core-periphery network structure is inefficient,
+as it features I banks as intermediaries. It is efficient for an I bank to be exposed to default
+only if it undertakes the investment itself. However, in a core-periphery network structure,
+I banks intermediate only when they do not have an investment opportunity, and thus by
+intermediating expose themselves to excessive cost of default. In any such instance, replacing
+the intermediary I bank with any of its peripheral N I banks improves the welfare. This
+observation also implies that core-periphery equilibria with larger cores are more inefficient,
+as more I banks are exposed to the excessive cost of default.
+    Lastly, note that in the N I-star network, bank N Ic can be interpreted as a central
+clearing house, in that all of the lending goes through this particular bank. What makes
+the existence of the central clearing party (CCP) optimal is that it optimally channels all of
+the funding to all of the investment opportunities, while preventing the excessive exposure
+to counterparty risk in the core of the financial network simultaneously.
+
+
+                                              22
+    In the next two propositions I first provide a general existence result, and then character-
+ize the set of parameters for which the core-periphery equilibrium family is unique, implying
+that every equilibrium is inefficient. I start with the existence result.
+
+Proposition 4 [Existence] An equilibrium exists.
+
+The proof of existence proceeds in two steps. First I show that taking network structure
+as given, for any resolution of uncertainty, the interbank repayments, characterized by the
+system of equations (2), has a unique solution (à la Acemoglu et al. (2015b)). Then I provide
+a constructive proof of the equilibrium structure in the network formation stage.
+    More interestingly, one can show that when the periphery is sufficiently large and the
+intermediation rents are sufficiently high, all equilibria have a core-periphery structure. The
+next proposition formalizes this result.
+
+Proposition 5 [Uniqueness of Core-Periphery Equilibrium] There exist constants M̄
+and K̄ such that if κ = α(1−α)(pR−1)
+                           (1−p)VI
+                                     > M̄ and kN I > K̄ , every equilibrium is a core-periphery
+financial network.
+
+    To gain intuition, recall that for a given financial network, Lemma 1 bounds the length
+of any intermediation chain from above. If there are enough N I banks, this means that
+sufficiently many of them are in the extreme periphery, i.e. do not have any lenders them-
+selves. In other words, the network has numerous “leaf” nodes. These leaf N I banks do
+not intermediate for any other banks and so do not collect any intermediation spread. Thus
+on the one hand, if these extreme peripheral banks do not directly lend to an I bank, they
+prefer to do so, in order to pay a lower intermediation spread. On the other hand, when
+intermediation spreads are sufficiently high, the I banks are happy to intermediate these
+peripheral banks and collect intermediation rents. Consequently, all sustainable equilibrium
+financial networks have a core-periphery structure, which do not allow for such deviation.
+    Thus under these conditions, all equilibrium financial networks have the common feature
+that I banks intermediate in them. As such, there is excessive exposure to counterparty risk
+and the financial network is inefficient. The next corollary formally states this result.
+
+Corollary 1 There exist pair of constant M̄ and K̄ such that if κ = α(1−α)(pR−1)
+                                                                       (1−p)VI
+                                                                                 > M̄ and
+kN I > K̄, every equilibrium is inefficient.
+
+    To recapitulate, in this framework the equilibrium interbank network exhibits a core-
+periphery structure. The critical force behind this structure is intermediation. When the
+intermediation spreads are positive, banks’ incentives to maximize their return implies that
+on one hand, they prefer to lend through the shortest possible intermediation chain to avoid
+
+                                              23
+paying rents. On the other hand, they would like to be the intermediary if necessary to
+absorb the intermediation rents. When these spreads are substantial, resolution of this trade-
+off leads to the emergence of a core-periphery network in equilibrium. In this equilibrium,
+banks who are able to pledge the highest return to their lender banks are in the core, i.e.
+banks who have investment opportunities.
+     From a social perspective, financial intermediation is beneficial as it allocates funds from
+parts of the financial sector with excess liquidity to parts with profitable investment oppor-
+tunities. However, it can also be socially costly if banks expose themselves to counterparty
+risk excessively in order to capture intermediation spreads. I show that when intermediation
+spreads are high, the same rent-seeking behavior that leads to emergence of core-periphery
+equilibria, mis-aligns private and social incentives. It follows that the equilibrium is ineffi-
+cient and features excessive systemic risk. The main source of inefficiency is that the gains
+from intermediation are purely redistributional, whereas the loss is incremental.
+     I call this an upside externality. This is in contrast to the downside externality empha-
+sized in the existing literature on interbank interconnectedness, in which a bank does not
+internalize its negative impact on its counterparties when making its decisions. Furthermore,
+this explanation is distinct from the existing explanations such as bailouts and ignoring tail
+risk. These alternative forces amplify banks’ incentives to expose themselves to their coun-
+terparties, but neither is necessary to explain the excessive exposure to counterparty risk,
+prevelantly observed in the financial crisis of 2008.
+     The final proposition extends the previous results beyond the division of surplus de-
+termined by α-rule. Consider L(.), a general rule for division of surplus. Recall that
+L(ij ; n, in ∈ IR ) denotes the share of expected surplus accrued to the bank in position j
+of an intermediation chain of length n, where the surplus is generated by one unit of invest-
+ment, financed by a unit of funding intermediated from initial lender i1 to final borrower
+in . The following result generalizes Propositions 2-5 from α-rule to any general L(.) which
+satisfies the properties specified in Section 2.
+                               2 ;3,i3 ∈IR )
+Proposition 6 Redefine κ = L(i(1−p)V    I
+                                             . Then Propositions 2-5 hold for any L(.) satisfying
+the conditions of Section 2.
+   This generalization is intuitive. Among the rules for division of surplus that satisfy
+the conditions of Section 2, α-rule has two additional properties that make it analytically
+tractable. First, starting from the second bank in any intermediation chain, the bank’s
+surplus is exponentially decreasing along the chain. Second, the final borrower’s share is
+invariant to the length of the chain. Proposition 6 shows that none of these properties are
+crucial for Propositions 2-5. In particular, the invariance of the final borrower’s share to the
+length of the chain, implied by α-rule, requires the tighter conditions in Proposition 5.
+
+                                               24
+5.1     Robustness
+The most fundamental results in this paper are Propositions 2 and 3, the emergence of core-
+periphery equilibria, and the disparity between equilibrium and efficient financial networks.
+To underscore the generality of these results, I next offer some discussion on the robustness
+of these results to my modeling assumptions.
+
+Exogenous L(.) with positive intermediation spreads Strictly positive intermedia-
+tion spreads are consistently documented in numerous interbank markets, see Li and Schürhoff
+(2019) for the municipal bond market, Di Maggio et al. (2017) for the corporate bond mar-
+ket, and Bech and Atalay (2010) for the federal funds market. An exogenous rule for division
+of surplus implies that banks can affect their return only through strategically positioning
+themselves in the network, which keeps the discussion focused on the role of intermediation
+in the formation of the financial network. However, the predictions of the model are con-
+sistent with other empirical evidence about interbank rates of return as well. Di Maggio et
+al. (2017) document that in the inter-dealer market for corporate bonds, core dealers charge
+higher prices to the periphery than to other core dealers on average, consistent with the
+pricing implications of the current model. Furthermore, in Online Appendix A, I derive a
+rule for division of surplus from first principles, in a restricted version of the model. This
+microfoundation generates α-rule endogenously, and establishes the robustness of the main
+findings to endogenous determination of price in the interbank market.
+
+Diversification In order to focus on the role of intermediation on formation of financial
+networks, I have assumed diversification away, ensured by Assumption 1. I have made this
+choice because diversification is a well studied mechanism in the financial sector. In Online
+Appendix B, I allow for diversification in a restricted version of the model to establish the
+robustness of the main findings of the paper with respect to this assumption.
+
+Asymmetry between I and N I banks I have assumed that I banks raise no funding
+from the households. This assumption hints to an asymmetry between I and N I banks. It
+is straightforward to see that the structure of the core-periphery equilibrium is insensitive to
+this assumption. The efficiency result of the model is robust to weakening this assumption,
+in order to reduce the asymmetry between I and N I banks. In particular, allow each I bank
+to raise  funding from households, where  is such that α(pR − 1) < (1 − p)VI . This implies
+that a unit of investment at bank I 0 , financed by a unit of funding raised at I and lent
+directly to I 0 over the edge eII 0 , is not efficient. In other words, it is efficient for each I bank
+
+
+
+                                                  25
+to invest the funding that it raises from households only in its own investment opportunity.
+As such, the structure of efficient interbank networks remains intact as well.
+    There is an alternative assumption to make I and N I banks more symmetric, namely
+that N I banks probabilistically get access to household funding. Online Appendix C shows
+that the implications of the model are robust to this alternative assumption as well.
+
+Precautionary saving I have assumed that banks do not hold any precautionary saving.
+Note that in this paper banks are profit maximizers and they do not maximize household
+utility. They borrow from the households using debt contracts, at an interest rate for which
+households break even. Thus banks make positive profits only when the investment upside is
+realized. This naturally leads to under-insurance and inefficiently low precautionary saving,
+which makes this assumption natural. It is different from Allen and Gale (2000) as in that
+framework, banks maximize household utility. In Online Appendix D, I allow for precau-
+tionary saving in a restricted version of the model, to establish the robustness of the main
+findings of the paper with respect to this assumption.
+
+Exante lending commitment I have assumed that banks are restricted to borrow and
+lend over their exante interbank agreements and cannot spontaneously establish new inter-
+bank interconnections and reallocate their funding at t = 1. This assumption implies that
+intermediation is necessary to channel funding to investment opportunities. The persistent
+nature of interbank connections assumed here is consistent with the evidence suggesting that
+banks interacts through long term relationships. Afonso et al. (2013) document that in the
+federal funds market, approximately 60% of the funding an individual bank borrows in one
+month persistently comes from the same lender. Di Maggio et al. (2017) find that in the
+inter-dealer market, banks with longer term relationships get access to better terms.
+    If I allow banks to establish new interbank connections at no cost, a bank with funding can
+always lend directly to a bank with a realized investment opportunity and so the motive for
+intermediation disappears. Thus some irreversibility in interbank connections is important
+for my results. But as long as changing the interbank connections incurs an irreversible cost,
+the current connections are relevant for future lending opportunities and so some lending
+will involve intermediation. And because there is intermediation, a core-periphery network
+structure arises in equilibrium.
+
+Liquidity risk I have abstracted away from liquidity risk by assuming that lenders have
+commitment power and do not default on their funding promises. As a result, contagion
+spreads only from borrowers to lenders in my model. An interesting extension of the model
+
+
+                                              26
+is to allow lenders to commit liquidity to several borrowers and default on some of their
+commitments if many borrowers demand liquidity at once, at some cost. This extension
+enriches the model and opens the possibility of contagion from lenders to borrowers.
+
+
+6    Policy Implications
+In this section, I use the model to investigate a number of policies that target the financial
+sector. The following proposition provides a set of comparative statistics results that are
+useful to discuss the implications of different policies on the network structure.
+
+Proposition 7 An increase in the investment return and probability of success, as well as a
+decrease in the cost of default born by the I banks, weakly increases the size of the core and
+the expected number of defaults in the family of core-periphery equilibria. It can also make
+the equilibrium more inefficient.
+
+    Proposition 7 demonstrates that this framework is well-suited to study the welfare effects
+of bailouts. In the context of the model, bailout can be interpreted as a wedge between the
+true Vi , and the loss borne by the bank when it defaults. In other words, a bailout leaves the
+social cost of bank failure unchanged, at Vi , while the bank only bears βVi , for some β < 1,
+and the difference (1 − β)Vi is borne by the government.
+    Let C denote the core of the interbank network. First, note that the size of inefficiency
+in a core-periphery equilibrium is uniquely determined by the expected number of defaults
+by I banks, which is in turn determined by the size of the core. However, the commonly
+                                                 P
+used measure of bailout cost in the literature, i∈C (1 − β)Vi , overlooks the enodogeneity of
+the financial network. Proposition 7 shows that a bailout policy weakly enlarges the core of
+the financial sector, as banks optimally change their interconnections in expectation of being
+bailed out and expose themselves to more counterparty risk. The reason is that lower cost of
+default implies that less intermediation rent is required to justify the risky interconnections.
+This in turn implies that not only more banks with cost of default similar to Vi choose to take
+on the risk of intermediation, but also banks with larger default costs choose to excessively
+expose themselves to counterparty risk by intermediating, and join the core of the financial
+network. The crucial observation is that absent a bailout, these banks would not take this
+extra risk because their opportunity cost was too large. A bailout decreases the opportunity
+cost of default by shifting part of it to the government, inducing more risk-taking behavior
+by banks and elevating the level of systemic risk in the financial sector.
+    Put differently, taking banks’ endogenous choice of interconnections into account uncovers
+an important amplification effect associated with bailouts. Expectation of a bailout not only
+
+                                              27
+makes the highly interconnected core of the financial sector larger, but also encourage banks
+with larger default costs to join the core. As such, in a downturn more (and larger) financial
+institutions are at risk, which worsens the systemic risk and deepens the financial crisis.
+This implies that once the endogenous choice of bank interconnections is taken into account,
+a bailout policy always leads to emergence of equilibiria that are (weakly) more inefficient
+than the equilibria with the old interbank structure. Finally, a higher degree of correlation
+among risky investment opportunities further amplifies this effect.
+    Second, the model provides a new rationale for introduction of a Central Clearing Party
+(CCP), different from those identified by Duffie and Zhu (2011) and Bond (2004). Desig-
+nating a non-investing bank as the CCP and enforcing all the lendings to go through the
+CCP prevents excessive bilateral exposure among banks and enhances welfare particularly
+as investment returns become more correlated. The model predicts that such a structure is
+not an equilibrium when the intermediation spreads are sufficiently high, so intervention is
+necessary to implement it.
+    Third, consider Title VII of the Dodd-Frank Wall Street Reform and Consumer Pro-
+tection Act, a proposed cap on the number of counterparties and swaps, which was later
+eliminated from the finalized rules.19 The model suggests that this policy is likely ineffi-
+cient. It either leads to under-investment, or encourages financial networks with larger cores
+which involve higher systemic risk. In the context of the model, network structures that
+allow the optimal scale of investment without entailing an excessive risk of failure, require
+intermediaries with many connections, prohibited by this policy. On the other hand, a cap
+on the number of bank interconnections shifts the family of core-periphery equilibria toward
+the ones with larger cores, which in turn increases the aggregate cost in the event of failure,
+particularly when investment outcomes are highly correlated.
+    Finally, the model implies that higher probability of success of risky investment both
+increase the intermediation spread and decrease the expected cost of default, because in-
+vestments fail less frequently. Both channels give rise to financial networks with larger
+cores, which are more inefficient, and thus lead to arbitrarily large expost realized losses
+in a downturn. This mechanism is even more salient when the investment outcomes are
+more correlated. With this interpretation, during the run-up to the financial crisis of 2008,
+the large financial institutions did not ignore the tail risk. Alternatively, they voluntarily
+exposed themselves to the tail risk to capture intermediation spreads.
+ 19
+      See CFTC/SEC (2012) and Stroock Special Bulletin for more detail.
+
+
+
+
+                                                   28
+7    Conclusion
+I develop a model of the financial sector in which endogenous intermediation among debt
+financed banks gives rise to a core-periphery network – few highly interconnected and many
+sparsely connected banks. The central feature of the model is that financial institutions
+have incentives to capture intermediation spreads through strategic borrowing and lending
+decisions. By doing so, they tilt the division of surplus along an intermediation chain in their
+favor, while at the same time reducing aggregate surplus. As such, endogenous intermedi-
+ation generates excessive systemic risk. The network is inefficient relative to a constrained
+efficient benchmark since banks who make risky investments “overconnect”, exposing them-
+selves to excessive counterparty risk, while banks who mainly provide funding end up with
+too few connections.
+    The paper shows that explicitly modeling the interaction between banks’ rent seeking
+behavior and intermediation, which is necessary to allocate liquidity within the financial
+system, jointly explains multiple prominent stylized features of the financial networks: the
+global core-periphery structure of the interbank networks, interbank interconnectedness,
+and gross and net exposures among financial institutions. Moreover, by providing sharp
+predictions about the sources of inefficiency in the interbank network, the paper contributes
+to the heated policy debate on how to regulate financial markets.
+    Finally, the model can be extended to incorporate other interesting aspects of the financial
+system. A fruitful avenue of future research is to incorporate liquidity risk, and how it can
+lead to unraveling of the interbank network. Moreover, one can think of specialization by
+banks in the context of the model. Whether banks should specialize, and if so in which
+activities, has long been a topic of debate among economists. The current model cannot
+answer these questions because it takes the existence of different types of banks, and their
+numbers, as given. Assessing the changes in positive and normative trade-offs as a result of
+endogenous bank specialization is worth further investigation.
+
+
+
+
+                                              29
+References
+Abreu, Dilip and Mihai Manea, “Bargaining and efficiency in networks,” Journal of
+ Economic Theory, 2012, 147 (1), 43–70.
+
+  and , “Markov equilibria in a model of bargaining in networks,” Games and Economic
+  Behavior, 2012, 75 (1), 1–16.
+
+Acemoglu, Daron, Asuman E Ozdaglar, and Alireza Tahbaz-Salehi, “Systemic risk
+ in endogenous financial networks,” Columbia Business School Research Paper, 2015, (15-
+ 17).
+
+  , Asuman Ozdaglar, and Alireza Tahbaz-Salehi, “Systemic risk and stability in
+  financial networks,” American Economic Review, 2015, 105 (2).
+
+  , Vasco M Carvalho, Asuman Ozdaglar, and Alireza Tahbaz-Salehi, “The network
+  origins of aggregate fluctuations,” Econometrica, 2012, 80 (5), 1977–2016.
+
+Acharya, Viral and Alberto Bisin, “Counterparty risk externality: Centralized versus
+ over-the-counter markets,” Journal of Economic Theory (forthcoming), 2013.
+
+  and Tanju Yorulmazer, “Information contagion and bank herding,” Journal of Money,
+  Credit and Banking, 2008, 40 (1), 215–231.
+
+  , Denis Gromb, and Tanju Yorulmazer, “Imperfect competition in the interbank
+  market for liquidity as a rationale for central banking,” American Economic Journal:
+  Macroeconomics, 2012, 4 (2), 184–217.
+
+Afonso, Gara and Ricardo Lagos, “Trade dynamics in the market for federal funds,”
+ Econometrica, 2015, 83 (1), 263–313.
+
+  , Anna Kovner, and Antoinette Schoar, “Trading partners in the interbank lending
+  market,” FRB of New York Staff Report, 2013, (620).
+
+Allen, Franklin, Ana Babus, and Elena Carletti, “Asset commonality, debt maturity
+ and systemic risk,” Journal of Financial Economics, 2012, 104 (3), 519–534.
+
+   and , “Networks in finance,” in Paul R. Kleindorfer, Yoram Wind, and Robert E.
+  Gunther, eds., The Network Challenge: Strategy, Profit, and Risk in an Interlinked World,
+  Wharton School Publishing, 2009.
+
+
+
+
+                                            30
+   and Douglas Gale, “Financial contagion,” Journal of political economy, 2000, 108 (1),
+  1–33.
+
+Allen, Linda and Anthony Saunders, “The large-small bank dichotomy in the federal
+ funds market,” Journal of Banking & Finance, 1986, 10 (2), 219–230.
+
+Atkeson, Andrew G, Andrea L Eisfeldt, and Pierre-Olivier Weill, “Entry and exit
+ in otc derivatives markets,” Econometrica, 2015, 83 (6), 2231–2292.
+
+Aumann, Robert J, “Acceptable points in general cooperative n-person games,” Contri-
+ butions to the Theory of Games, 1959, 4, 287–324.
+
+   and Roger B Myerson, “Endogenous formation of links between players and of coali-
+  tions: An application of the Shapley value,” in A. E. Roth, ed., The Shapley value: essays
+  in honor of Lloyd S. Shapley, Cambridge University Press, 1988, pp. 175–191.
+
+Babus, Ana, “The formation of financial networks,” The RAND Journal of Economics,
+ 2016, 47 (2), 239–272.
+
+   and Tai-Wei Hu, “Endogenous intermediation in over-the-counter markets,” Journal
+  of Financial Economics, 2017, 125 (1), 200–215.
+
+Bala, Venkatesh and Sanjeev Goyal, “A noncooperative model of network formation,”
+ Econometrica, 2000, 68 (5), 1181–1229.
+
+Ballester, Coralio, Antoni Calvó-Armengol, and Yves Zenou, “Who’s who in net-
+ works. wanted: the key player,” Econometrica, 2006, 74 (5), 1403–1417.
+
+Bech, Morten L and Enghin Atalay, “The topology of the federal funds market,” Physica
+ A: Statistical Mechanics and its Applications, 2010, 389 (22), 5223–5246.
+
+Bernheim, Douglas B, Bezalel Peleg, and Michael D Whinston, “Coalition-proof
+ nash equilibria i. concepts,” Journal of Economic Theory, 1987, 42 (1), 1–12.
+
+Bhattacharya, Sudipto and Douglas Gale, “Preference shocks, liquidity, and central
+ bank policy,” in “New approaches to monetary economics,” Cambridge University Press,
+ Cambridge, UK, 1987.
+
+Blair, Charles, “The lattice structure of the set of stable matchings with multiple partners,”
+  Mathematics of operations research, 1988, pp. 619–628.
+
+Bloch, Francis and Matthew Jackson, “The formation of networks with transfers among
+  players,” Journal of Economic Theory, 2007, 133, 83–110.
+
+                                             31
+Bluhm, Marcel, Ester Faia, and Jan Pieter Krahnen, “Endogenous banks’ network,
+  cascades and systemic risk,” 2013. working Paper.
+
+Blume, Larry, David Easley, Jon Kleinberg, and Eva Tardos, “Trading networks
+  with price-setting agents,” Games and Economic Behavior, 2009, pp. 36–50.
+
+  , , , Robert Kleinberg, and Eva Tardos, “Network formation in the presence of
+  contagious risk,” in “Proceedings of the 12th ACM conference on Electronic commerce”
+  ACM 2011, pp. 1–10.
+
+Bolton, Patrick and David S Scharfstein, “Optimal debt structure and the number of
+ creditors,” Journal of Political Economy, 1996, pp. 1–25.
+
+   and Martin Oehmke, “Should derivatives be privileged in bankruptcy?,” The Journal
+  of Finance, 2015, 70 (6), 2353–2394.
+
+  , Tano Santos, and Jose A Scheinkman, “Outside and inside liquidity,” The Quarterly
+  Journal of Economics, 2011, 126 (1), 259–321.
+
+Bond, Philip, “Bank and nonbank financial intermediation,” The Journal of Finance, 2004,
+ 59 (6), 2489–2529.
+
+Boss, Michael, Helmut Elsinger, Martin Summer, and Stefan Thurner 4, “Network
+ topology of the interbank market,” Quantitative Finance, 2004, 4 (6), 677–684.
+
+Caballero, Ricardo J and Alp Simsek, “Fire sales in a model of complexity,” The
+ Journal of Finance, 2013, 68 (6), 2549–2587.
+
+Cabrales, Antonio, Piero Gottardi, and Fernando Vega-Redondo, “Risk sharing
+ and contagion in networks,” The Review of Financial Studies, 2017, 30 (9), 3086–3127.
+
+Castiglionesi, Fabio and Noemi Navarro, “Fragile financial networks,” 2011.
+
+CFTC/SEC, Final rule, further definition of ‘swap,’ ‘security-based swap,’ and ‘security-
+ based swap agreement’; mixed swaps; security-based swap agreement recordkeeping 2012.
+
+Chang, Briana and Shengxing Zhang, “Endogenous market making and network for-
+ mation,” 2019. Available at SSRN 2600242.
+
+Chang, Eui Jung, Eduardo José Araujo Lima, Solange M Guerra, and Ben-
+ jamin M Tabak, “Measures of interbank market structure: An application to brazil,”
+ Brazilian Review of Econometrics, 2008, 28 (2), 163–190.
+
+                                           32
+Cifuentes, Rodrigo, Gianluigi Ferrucci, and Hyun Shin, “Liquidity risk and conta-
+  gion,” Journal of European Economic Association, 2005, 3, 556–566.
+
+Cocco, Joao, Francisco Gomes, and Nuno Martins, “Lending relationships in the
+ interbank market,” Journal of Financial Intermediation, 2009, 18, 24–48.
+
+Craig, Ben and Goetz Von Peter, “Interbank tiering and money center banks,” Journal
+ of Financial Intermediation, 2014, 23 (3), 322–347.
+
+Dang, Tri Vi, Gary Gorton, and Bengt Holmstrom, “Financial crises and the opti-
+ mality of debt for liquidity provision,” 2010. Working Paper.
+
+Dasgupta, Amil, “Financial contagion through capital connections: A model of the origin
+ and spread of bank panics,” Journal of European Economic Association, 2004, 2 (6),
+ 1049–1084.
+
+Diamond, Douglas, “Financial intermediation and delegated monitoring,” Review of Eco-
+ nomic Studies, 1984, 51 (2), 393–414.
+
+Diamond, Douglas W and Philip H Dybvig, “Bank runs, deposit insurance, and liq-
+ uidity,” The journal of political economy, 1983, pp. 401–419.
+
+   and Raghuram G Rajan, “Liquidity shortages and banking crises,” The Journal of
+  Finance, 2005, 60 (2), 615–647.
+
+Duffie, Darrell and Haoxiang Zhu, “Does a central clearing counterparty reduce coun-
+ terparty risk?,” Review of Asset Pricing Studies, 2011, 1 (1), 74–95.
+
+  , Nicolae Garleanu, and Lasse Pedersen, “Over-the-counter markets,” Econometrica,
+  2005, 73 (6), 1815–1847.
+
+Dutta, Bhaskar and Suresh Mutuswami, Stable networks, Springer, 2003.
+
+Eisenberg, Larry and Thomas H Noe, “Systemic risk in financial systems,” Management
+  Science, 2001, 47 (2), 236–249.
+
+Elliott, Matthew, “Inefficiencies in networked markets,” American Economic Journal:
+  Microeconomics, 2015, 7 (4), 43–82.
+
+  , Benjamin Golub, and Matthew O Jackson, “Financial networks and contagion,”
+  American Economic Review, 2014, 104 (10), 3115–53.
+
+
+
+                                          33
+Farboodi, Maryam, Gregor Jarosch, and Robert Shimer, “The emergence of market
+  structure,” 2021.
+
+  , , Guido Menzio, and Ursula Wiriadinata, “Intermediation as Rent Extraction,”
+  2019. mimeo.
+
+Farhi, Emmanuel and Jean Tirole, “Collective moral hazard, maturity mismatch and
+  systemic bailouts,” forthcoming, American Economic Review, 2013.
+
+FCIC, Financial crisis inquiry report: final report of the national commission on the causes
+ of the financial and economic crisis in the United States, Government Printing Office,
+ 2011.
+
+Fed, Comprehensive capital analysis and review 2012: methodology and results for stress
+  scenario projections 2012.
+
+  , Comprehensive capital analysis and review 2013: assessment framework and results 2013.
+
+Freixas, Xavier, Bruno M Parigi, and Jean-Charles Rochet, “Systemic risk, inter-
+  bank relations, and liquidity provision by the central bank,” Journal of money, credit and
+  banking, 2000, pp. 611–638.
+
+Furfine, Craig H, “Interbank exposures: Quantifying the risk of contagion,” Journal of
+  Money, Credit and Banking, 2003, pp. 111–128.
+
+Gai, Prassana and Sujit Kapadia, “Contagion in financial networks,” Proceedings of
+ the Royal Society A: Mathematical, Physical and Engineering Science, 2010, 466 (2120),
+ 2401–2423.
+
+Gale, Douglas M and Shachar Kariv, “Financial networks,” The American Economic
+ Review, 2007, 97 (2), 99–103.
+
+Glode, Vincent and Christian Opp, “Asymmetric information and intermediation
+ chains,” American Economic Review, 2016, 106 (9), 2699–2721.
+
+Gofman, Michael, “A network-based analysis of over-the-counter markets,” 2011. Working
+ Paper.
+
+  , “Efficiency and stability of a financial architecture with too-interconnected-to-fail insti-
+  tutions,” Journal of Financial Economics, 2017, 124 (1), 113–146.
+
+Gorton, Gary and Andrew Metrick, “Securitized banking and the run on repo,” Journal
+ of Financial Economics, 2012, 104 (3), 425–451.
+
+                                              34
+Granovetter, Mark S, “The strength of weak ties,” American journal of sociology, 1973,
+ pp. 1360–1380.
+
+Haldane, Andrew G, Rethinking the financial network, Springer, 2013.
+
+Héam, Jean-Cyprien and Erwan Koch, “Diversification and endogenous financial net-
+ work,” 2013. Working Paper.
+
+Hojman, Daniel A and Adam Szeidl, “Endogenous networks, social games, and evolu-
+ tion,” Games and Economic Behavior, 2006, 55 (1), 112–130.
+
+   and , “Core and periphery in networks,” Journal of Economic Theory, 2008, 139 (1),
+  295–309.
+
+Hollifield, Burton, Artem Neklyudov, and Chester Spatt, “Bid-ask spreads, trading
+ networks, and the pricing of securitizations,” The Review of Financial Studies, 2017, 30
+ (9), 3048–3085.
+
+Holmstrom, Bengt and Jean Tirole, “Private and public supply of liquidity,” Journal
+ of Political Economy, 1996, 106, 1–40.
+
+Jackson, Matthew O, “A survey of network formation models: stability and efficiency,”
+  in “Group formation in economics: networks, clubs and coalitions,” Cambridge University
+  Press, Cambridge, 2005, chapter 1, pp. 11–57.
+
+  , Social and economic networks, Princeton University Press, 2010.
+
+   and Asher Wolinsky, “A strategic model of social and economic networks,” Journal of
+  economic theory, 1996, 71 (1), 44–74.
+
+James, Christopher, “The losses realized in bank failures,” The Journal of Finance, 1991,
+  46 (4), 1223–1242.
+
+Karlan, Dean, Markus Mobius, Tanya Rosenblat, and Adam Szeidl, “Trust and
+ social collateral,” The Quarterly Journal of Economics, 2009, 124 (3), 1307–1361.
+
+Kiyotaki, Nobuhiro and John Moore, “Credit chains,” 1997. Working Paper.
+
+   and , “Balance-sheet contagion,” The American Economic Review Papers and Pro-
+  ceedings, 2002, 92 (2), 46–50.
+
+Lagunoff, Roger and Stacey Schreft, “A model of financial fragility,” Journal of Eco-
+  nomic Theory, 2001, 99, 220–264.
+
+                                           35
+Leitner, Yaron, “Financial networks: Contagion, commitment, and private sector
+  bailouts,” The Journal of Finance, 2005, 60 (6), 2925–2953.
+
+Li, Dan and Norman Schürhoff, “Dealer networks,” The Journal of Finance, 2019, 74
+  (1), 91–144.
+
+Lopez, Jorge Cruz, Jeffrey Harris, Christophe Hurlin, and Christophe Perignon,
+  “Co-Margin: A system to enhance financial stability,” 2012. Available at SSRN 2024790.
+
+Maggio, Marco Di, Amir Kermani, and Zhaogang Song, “The value of trading
+ relations in turbulent times,” Journal of Financial Economics, 2017, 124 (2), 266–284.
+
+Manea, Mihai, “Intermediation and resale in networks,” Journal of Political Economy,
+ 2018, 126 (3), 1250–1301.
+
+Moore, John, “Leverage stacks and the financial system,” 2011. Ross Prize Lecture.
+
+Moreno, Diego and John Wooders, “Coalition-proof equilibrium,” Games and Economic
+ Behavior, 1996, 17 (1), 80–112.
+
+Neklyudov, Artem, “Bid-ask spreads and the over-the-counter interdealer markets: Core
+ and peripheral dealers,” Review of Economic Dynamics, 2019, 33, 57–84.
+
+Newman, Mark EJ, “Analysis of weighted networks,” Physical Review E, 2004, 70 (5),
+ 056131.
+
+Oberfield, Ezra, “A theory of input–output architecture,” Econometrica, 2018, 86 (2),
+ 559–589.
+
+Peltonen, Tuomas A, Martin Scheicher, and Guillaume Vuillemey, “The network
+ structure of the CDS market and its determinants,” Journal of Financial Stability, 2014,
+ 13, 118–133.
+
+Pritsker, Matthew, “Knightian uncertainty and interbank lending,” Journal of Financial
+ Intermediation, 2012.
+
+Rochet, Jean-Charles and Jean Tirole, “Interbank lending and systemic risk,” Journal
+ of Money, Credit, and Banking, 1996, 28, 733–762.
+
+Rotemberg, Julio, “Liquidity needs in economies with interconnected financial obliga-
+ tions,” 2008. NBER working paper, No. 14222.
+
+
+
+                                           36
+Rotemberg, Julio J, “Minimal settlement assets in economies with interconnected financial
+ obligations,” Journal of Money, Credit and Banking, 2011, 43 (1), 81–108.
+
+Roth, Alvin E. and Marilda A. Oliviera Sotomayor, Two-sided matching: A study in
+ game-theoretic modeling and analysis, Cambridge University Press, 1990.
+
+Scott, Hal, “Interconnectedness and contagion,” 2012. Research Report by the Committee
+  on Capital Markets Regulation.
+
+Shin, Hyun Song, “Risk and liquidity in a system context,” Journal of Financial Inter-
+  mediation, 2008, 17 (3), 315–329.
+
+Singh, Manmohan, Collateral, netting and systemic risk in the OTC derivatives market
+  (EPub), International Monetary Fund, 2010.
+
+Upper, Christian and Andreas Worms, “Estimating bilateral exposures in the German
+ interbank market: Is there a danger of contagion?,” European Economic Review, 2004, 48
+ (4), 827–849.
+
+Üslü, Semih, “Pricing and liquidity in decentralized asset markets,” Econometrica, 2019,
+  87 (6), 2079–2140.
+
+van Lelyveld, Iman and Daan in ‘t Veld, “Finding the core: Network structure in
+  interbank markets,” Journal of Banking & Finance, 2014, 49, 27–40.
+
+Yanelle, Marie-Odile, “Banking competition and market efficiency,” The Review of Eco-
+ nomic Studies, 1997, 64 (2), 215–239.
+
+Zawadowski, Adam, “Entangled financial systems,” Review of Financial Studies, 2013, 26
+  (5), 1291–1323.
+
+
+
+
+                                           37
+                                            Appendix
+
+A       Proofs
+I first prove the auxiliary Lemma A.1 below to show that the network structures depicted
+in Figure 3 are the only possible equilibria of the economy with four banks. I will then use
+Lemma A.1 to prove proposition 1.
+
+Lemma A.1 Network structures depicted in Figure 3 are the only possible equilibria with
+four banks.
+
+Proof. Any structure in which an N I does not lend to any other bank is trivially not an
+equilibrium. Aside from those, all the feasible structures with four banks are depicted in A.1.
+Each structure consists of the four banks and credit lines among them depicted in black.
+   Finally, the deviations which rule out the other structures (A.1d, A.1g and A.1h) are
+depicted as red or crossed out edges. For instance in A.1h, N I1 has two units pledged to
+him but is only lending to a single I bank. N I1 and I2 strictly prefer to jointly deviate
+together. N I1 saves on the intermediation rent payed to I1 when only I2 has an investment
+opportunity, while post deviation I2 gets to invest 50% of time when both I1 and I2 get the
+investment opportunity and prior to deviation I2 would not invest.20 eI1 I2 is removed since
+nothing is ever lent over that credit line and we move from A.1h to A.1a.
+   In A.1c, adding the eI1 I2 and eI2 I1 is not always a viable deviation because if α(1 −
+α)X < (1−p)VI , in the resulting network, lending over eIi Ij always violates the participation
+constraint of Ii , so it would happen with probability zero. So this is not a valid coalitional
+deviation and A.1c is a possible equilibrium.
+
+Proposition 1.
+
+                          α(1−α)
+Equilibrium Let κ = (1−p)V     I
+                                 and κ̃ = max{α, (1 − α) VVNII }. The participation constraints
+of the direct lender and direct borrower banks jointly imply that κ ≥ κ̃ is the relevant range
+of parameters. Assume the economy is in Figure 3e. The face values of debt are set as
+  20
+    If the bargaining rule is such that both final lender and initial borrower save on intermediation rents when
+an intermediary is removed the second part of argument is redundant as I2 also saves on intermediation rents
+when only he gets the investment opportunity and lending goes through I1 . However, in α-rule borrower
+does not care for the source of funds so the second part of argument is necessary.
+
+
+
+
+                                                      38
+                                                                                                      I1          I2
+                          I1                     I2
+                                                               I1           I2    I1           I2
+
+                                    N I1
+                                                        N I1         N I2                            N I1
+                                                                                 N I1         N I2
+
+                                    N I2
+                                                                                                     N I2
+
+                                    (a)                        (b)                      (c)                 (d)
+
+                                                                                                      I1          I2
+                               I1           I2                 I1           I2    I1           I2
+
+
+                                                        N I1         N I2                            N I1
+                           N I1            N I2                                  N I1         N I2
+
+
+                                                                                                     N I2
+
+                                    (e)                        (f)                      (g)                 (h)
+
+Figure A.1: Feasible lending structures for an economy with two I and two N I banks. The
+black edges are in the feasible structure. The red and crossed-out edges are the deviations
+which rule out each particular structure as an equilibrium.
+
+
+explained in Section 3.1. In expectation, an I bank and N I2 get the following, respectively:
+
+VIe = (1 − q)2 VI + q 2 [p(VI + R − D)] + q(1 − q)[p(VI + 2(R − D))] + (1 − q)q[p(VI + D − D1 )]
+VNe I2 = (1 − q)2 VN I + q 2 [p(VN I + D) − 1] + q(1 − q)[p(VN I + D) − 1] + q(1 − q)[p(VN I + D1 ) − 1]
+
+Now consider 3a:
+                      1     1
+VIa = (1 − q)2 VI + q 2
+                                                   
+                         VI + [p(VI + 2(R − D))] + q(1 − q)[p(VI + 2(R − D))] + (1 − q)qVI
+                       2     2
+ a             2         2
+VN I2 = (1 − q) VN I + q [p(VN I + D1 )) − 1] + 2(1 − q)q[p(VN I + D1 ) − 1]
+
+where I have substituted D for D2 . Note that D − D1 = α(1 − α)X and it represents the
+intermediation spread. Substitute D and D1 and compare what either bank gets in 3a and
+3e to see that N I2 always prefers to deviate to 3e while I bank would deviate if:
+
+                                                      α(1 − α)X          q
+                                                                 >1+          .
+                                                       (1 − p)VI     2(1 − q)
+                q
+Let κ̄ = 1 + 2(1−q) and take the joint deviation of the two I banks along with N I2 to see that
+3a is not an equilibrium if κ > κ̄. Is 3e an equilibrium when κ < κ̄? Counter intuitively,
+the answer is yes. Although both I bank prefer to deviate back to 3a, they need both N I
+banks to join the deviation and no N I bank agrees to be a leaf who is always intermediated,
+when in the current structure he gets to lend anytime there is an investment opportunity
+
+
+                                                                      39
+and with positive probability he gets un-intermediated rent. 3e ceases to be an equilibrium
+when intermediation rents do not cover the cost of default anymore and each Ii would prefer
+to unilaterally break eIi Ij link. This happens when κ < 1. Finally, is 3e an equilibrium if
+κ > κ̄? Yes since none of the I bank can improve on what either N I bank gets in this
+structure, so there is no way to convince N I banks to join any deviation.
+    Now assume the economy is in 3d. I1 , I2 and each N I bank receive:
+
+        VId1 = (1 − q)2 VI + q 2 [p(VI + 2(R − D))] + q(1 − q)[p(VI + 2(R − D))]
+              + (1 − q)q[p(VI + 2(D − D1 ))]
+        VId2 = (1 − q(1 − q))VI + q(1 − q)[p(VI + 2(R − D))]
+        VNd I = (1 − q)2 VN I + (q 2 + q(1 − q)[p(VN I + D1 )) − 1] + (1 − q)q[p(VN I + D1 ) − 1]
+
+       In 3b I1 and each N I get:
+
+                                VIb1 = (1 − q)VI + q[p(VI + 2(R − D))]
+                                VNb I = (1 − q)VN I + q[p(VN I + D) − 1]
+
+Although N I does not want to deviate from 3b to 3d but I1 will unilaterally deviate and
+break eI1 I2 link if that increases its expected profit, which happens if κ < 21 .
+     Next consider 3b. Two type of deviations are perceivable: first, the two I banks jointly
+deviate and add eI1 I2 , which happens when κ > 12 .21 Thus, for 3b to ever be an equilibrium
+it should be that κ̃ < 21 , so α < 21 and (1 − α) VVNII < 12 which implies VN I < VI . A second
+possible deviation is for the two N I banks to jointly deviate with I2 to go to 3a. This
+                                                                                      1
+deviation requires N I2 to be better off in 3a. A necessary condition is α > 2−q          > 12 , which
+in turn implies that κ > 12 and 3b does not exist. As such, similar to the baseline economy,
+3b is an equilibrium at most in the range κ ≤ κ < 21 .
+     Finally, consider 3c. The difference with 3b is that now both banks lose scale when
+they have an investment opportunity, and they could exante be better off adding eI1 I2 and
+eI2 I1 even when κ < 1. However, this is not a viable deviation when κ < 1, because in the
+interim period, when only investment opportunity i is realized, lending over eIj Ii violated the
+participation constraint of Ij and will not happen, so eIj Ii is never traversed and the above is
+not a viable deviation when κ < 1. The second candidate deviation in case of 3b is ruled out
+by the same argument as above. There is a third possible deviation: N I2 , I2 and I1 jointly
+deviate, break eN I2 I2 , and add eN I2 I1 and eI1 I2 . The first necessary condition is that adding
+  21
+    Deviating to 3e is also possible but the former deviation is viable whenever the latter is, so there is no
+need to consider the latter.
+
+
+
+                                                     40
+eI1 I2 must be a viable deviation, which requires κ < 12 . If so, I1 and N I2 gain. I2 incentives
+are ambiguous because in 3a he does not get to invest when I1 get an opportunity, but gets
+to invest 2 units when I1 does not. I2 bank’s value of being in 3c is
+
+                            VIc2 = (1 − q)VI + q[p(VI + (R − D))]
+
+For the latter deviation to be viable, it must be that VIc2 < VIe2 , which holds if q < q̄ =
+              −1
+  2 − (1−p)V
+      (1−α)X
+             I
+                   . Note that 12 < q̄ < 1.
+
+Efficiency Network structures 3a, 3d, and 3e all attain the same scale of investment, while
+the expected cost of bank default is lower in 3a. Thus among these three structures, 3a is
+the most efficient, and the other two equilibria exhibit over-exposure and excessive cost of
+default. Network structures 3b and 3c reach a lower scale of investment compared to 3a, and
+in return to each lower unit of investment, i.e. a surplus loss of pR − 1, they gain at most
+(1 − p)VN I . The latter is smaller than the former, thus network structure 3a is also more
+efficient than 3b and 3c, and the latter two exhibit under-exposure and too little risk-taking
+by banks.
+    Lastly, I need to prove that there is no feasible network structure that is more efficient
+than 3a. Every investment opportunity receives 2 units of financing, so the maximum scale
+of investment is achieved in 3a. Furthermore, since one of the N I banks is the intermediary,
+investing the funding of each N I bank at every investment opportunity only exposes that
+N I bank to the cost of default contagion, and each direct lending is efficient. Thus it is not
+possible to improve the expected surplus net of cost of default relative to 3a.
+
+Lemma 1. Consider a bank b who is the leaf lender along the longest possible interme-
+diation chain of the network with probability non zero, noting that b can lend over shorter
+paths to other banks I as well. Let nmax denote the length of this chain.
+   Bank b has a single unit of funding, raised from the households, as it is a leaf bank.
+There is no diversifiation so if the ultimate borrower I fails every bank who has lent to
+him through any chain fails. As a result when bank N I lends directly or to indirectly to a
+bank I then he fails with probability (1 − p) regardless of the length of the intermediation
+chain. However, when he lends through its longest chain of length nmax in expectation he
+gets αnmax −1 X which has to cover (1 − p)VN I . Un the other hand, a longer chain should not
+be feasible, thus αnmax X < (1 − p)VN I . As α < 1, log α < 0. This implies
+
+                     1        (1 − p)VN I              1        (1 − p)VN I
+                          log             < nmax ≤          log             + 1.
+                 | log α|       pR − 1             | log α|       pR − 1
+
+                                               41
+Proof of Proposition 2. I will show that there is no feasible deviation for the relevant
+set of parameters. Let C(G) and s denote the core and the size of the core, respectively, so
+there are s I banks in C(G) and kI − s out of the core. First consider the unilateral deviation
+of I1 ∈ C(G). Note that with sufficiently many peripheries (as described in the statement
+of the proposition), if an I lends to one other I he would lend to as many I’s as he can,
+since everything is linear; and similarly if he drops a lending he drops every lending. So I1 ’s
+relevant unilateral deviation is to drop all of its links to I banks and stop intermediating.
+That is the case if intermediation rents that I1 captures is not sufficient to cover its cost of
+default. With a core of size s, the division of peripheries which maximizes the profit of the
+worst-off member of the core is the equal division of N I peripheries, so that each I ∈ C(G)
+gets kNs I lending to him. So I1 deviates if kNs I α(1 − α)X < (1 − p)VI which determines a
+lower bound on κ: Ms = kNs I .
+    Next, consider other possible deviations. The first coalition consists of only I ∈ C(G).
+Each I who is in the core has maximum possible lending relationships so I’s at the core can
+not form a blocking coalition alone. Second, there can be a coalition of a (proper) subset
+of I’s in the core CD , and N I banks lending to I ∈ C(G) \ CD . In the current network,
+every N I gets an expected return of αX with probability q and α2 X with probability (1 −
+q)(1 − (1 − q)kI −1 ), and every single lending generates positive expected profits net of cost
+of default, so this is the maximum possible expected profit any bank can get without having
+any funds pledged from the interbank network. Simply becoming a periphery to a different
+core bank does not increase this payoff, so this is not a valid blocking deviation either.
+    Third, can a combination of I’s outside the core and N I’s form a profitable deviation?
+With the exact same argument as the last paragraph there is no such feasible deviation
+because it is not possible to make any N Ij better off than what they are without making
+some N Ik worse off (peripheral to N Ij ). In this case, it is not even possible to make them
+as well of as before because the I ∈ C(G) bank(s) whose peripheral N I’s are part of the
+suggested deviation never agree to join the deviation and add links to borrow from the I
+banks who are part of the suggested deviation (currently out of the core). So N I banks who
+join such deviation would get intermediated spreads strictly less often that current structure
+(and the exact same unintermediated spreads), so they would be strictly worse off.
+    Forth, can I ∈ / C(G) deviate alone? It cannot add any links, and only loses by severing
+links, so there is no such deviation either.
+    Finally, can (a subset of) N I’s jointly deviate without any I’s in the coalition? Again
+the answer is no, for the following reason: Any such deviation implies that there is some N I
+
+
+                                              42
+at distance 2 to its closest I bank without any improvement in probability of being involved
+in the investment opportunity, which will be rejected by that N I.
+    The converse is simple. Assume κ < Ms . Then kNs I α(1 − α)X < (1 − p)VI . Moreover, in
+any s-core network, at least one of I ∈ C(G) has kNs I or less peripheries. This I bank would
+unilaterally deviate and severe all its potential lending contracts to all other I banks and
+strictly increase its expected surplus.
+
+Proof of Proposition 3.
+
+ Efficiency First note that in this structure feasibility as well as the participation con-
+straint of every bank are satisfied. Regardless of which bank receives the investment op-
+portunity, all the funding will be channeled to some investment opportunity. Moreover,
+since every N I bank is lending to all I banks only through the same common intermediary,
+maximal concentration of risk is achieved. In other words, when multiple I banks receive in-
+vestment opportunities, one and only one of them invests, which given the no diversification
+assumption 1 improves the welfare, since it concentrates risk as much as possible and saves
+on expected cost of default of some I’s, while reaching the same scale of investment. Finally,
+for any realization of investment opportunities, aside form the single I bank who does the
+investment, every other bank with a realized lending and/or borrowing relationship provides
+funding for the investment, so removing him from the set of active lenders decreases the scale
+of investment by one while also decreasing the expected cost of default by (1 − p)VN I . As
+a project financed by a direct unit lending is efficient, the former is larger and this removal
+will be welfare destroying.
+
+Core-periphery equilibrium inefficient Take any core-periphery network structure G.
+Recall that each I bank has at least kI peripheral N I banks. Construct network G0 from
+network G in two steps. Take and I bank, I1 , and one of its peripheral lenders, N I1 . First,
+replace I1 with N I1 . The resulting intermediate network remains feasible. Second, add the
+edge EN I1 I1 to the intermediate network, to get G0 . G0 is still feasible, as N I1 has kI lending
+commitments and at least kI units of funding secured on the interbank network. G0 reaches
+the exact scale of investment as G as there is a path from every unit of funding to every
+investment opportunity in G0 . Furthermore, it has strictly less expected cost of default. It
+is so because in G, whenever I1 ∈    / IR , I1 intermediates and fail with probability 1 − p, which
+entailed an expected cost of default of (1 − p)VI . In G0 , I1 does not participate in the process
+of investment when I1 ∈  / IR , so its expected cost of default is saved. Thus G0 is more efficient
+on G, i.e. G was inefficient.
+
+
+                                                43
+Proposition 4. The proof is done in two steps. First I show that given any network
+G, realizations IR , and {Rk }k∈IR , and face values of debt {Dij }i,j∈N and {Dih }i∈NF set at
+date t = 1, the system of interbank repayments (2) has a unique solution. This part of the
+proof is very similar to that of Acemoglu et al. (2015b), proposition 1. The proof proceeds
+in multiple steps. First define the total liabilities of bank i to bank j by multiplying the
+per-unit payment by number of units lent and then define the share of each bank j in bank
+i liabilities. Then I define an appropriate mapping function Φ(.) which maps the min of
+partial and full payments to itself. It is straight forward to show that this mapping is a
+contraction which maps a convex and compact subset of Euclidean space to tself. As a
+result by Brouwer fixed point theorem, this contraction mapping has a fixed point which
+is the set of feasible interbank face values of debt and their relevant partial payments. For
+detail of generic uniqueness see Acemoglu et al. (2015b).
+    Next, I focus on network formation stage, and show that (at least) one of following three
+networks is an equilibrium for any parameter set: smallest member of the core-periphery
+family (single-I-core network), the star structure with an N I core (N I-star network), or a
+structure where every N I banks lend to a (potentially multiple) I bank(s) but I banks are
+not connected to each other (island network). Assume the N I-star is not an equilibrium.
+Either kN I times intermediation spread is larger than (1 − p)VI (case 1) or it is smaller (case
+2). The single-I-core is an equilibrium in case 1 (proof of Proposition 2). Now consider
+case 2. Since N I-star is not an equilibrium, there is a coalitional deviation to block it. The
+deviation cannot be only breaking links since every banks is getting strictly positive expected
+net surplus from every transaction at t = 1, and solely breaking the link gives it zero net
+surplus. So the deviation involves adding links. For a peripheral N I to deviate, he needs
+to get strictly closer than one intermediary away, to at least one I bank, as in N I-star he
+is one-intermediary away from every I. So any deviation requires (at least) adding a link
+between a peripheral N Ij and one of the I banks, Ii .
+    Consider a potential deviation which is only N Ij breaking its link from the core N I
+and adding a link to Ii . In this deviation, N Ij trades off the spread he had to always pay
+the core N I with the lower probability of getting it only when Ii receives an investment
+opportunity. There are two possible cases: when this deviation is profitable for N Ij (case
+2-1) and when it is not (case 2-2). First consider the former. Assume we start in the island
+network where every N I bank lends to Ii (single island). As we are in case 2-1, N I banks
+have no incentive to deviate and become peripheral to one of the N Is, and (at best) create
+the N I-star network in order to get the lower, intermediated rate of return, more often. Ii
+
+
+                                              44
+has no incentive to start intermediating as we are in case 2. The only remaining deviation
+is if (a subset of) other I’s deviate with (a subset of) N I’s and create a multi-core structure
+where Ii is completely left out. Note that Ii would not agree to be part of any deviating
+coalition. In the current structure he gets all the funding when he has a project and he is
+not willing to intermediate, so he cannot be better off than what he is in any other network).
+This structure is preferred by N I’s because they get the same high rate that they get in
+the single island, plus they sometimes get an intermediated rate of return, so they would be
+willing to join such deviation. However, any link between two I banks, eIl Ik , will never be
+traversed because it is not individually rational for an I bank (Ij ) to intermediate, which
+rules out this latter class of deviations. So the single-island network is an equilibrium in case
+2-1.
+     Finally consider case 2-2. N Ij is only willing to deviate if he becomes peripheral to Ii
+who himself has a potential lending relationship to at lease some other Ij . However by the
+exact same argument as above, such deviations are rules out because traversing any link eIi Ik
+violates individual rationality of Ii with probability one, so such links cannot be added in a
+coalitional deviation. So no N Ij bank would ever join a coalition, case 2-2 never happens,
+and N I-star is an equilibrium itself, which completes the existence proof.
+
+
+
+Proof of Proposition 5.
+    The proof uses Lemma 1 and constructs a blocking deviation for any network which is
+not core-periphery.
+    First, assume M̄ is sufficiently large for an I bank to be be willing to intermediate for
+any number of other I banks.
+    Second, Lemma 1 shows that the length ff any intermediation chain in financial network
+G is bounded by nmax . Thus for any k̄N I , we can choose a sufficiently large K̄ such that the
+number of leaf N I banks exceeds k̄N I .
+    Consider a bank N I1 who lends directly or indirectly to bank I1 . Note that for I1 the
+intermediation chain through which he borrows from N I1 is irrelevant.
+    Next, let Ic denote the set of all I banks who lend to every I ∈ IR , i.e. the edge between
+them is traversed with positive probability.
+
+Case I Ic = ∅.
+   Assume K̄ is sufficiently large such that k̄N I ≥ kI2 . Consider the following joint deviation
+by at least kI2 of leaf N I bank and every I bank: kI leaf N I banks connect to each I bank,
+and edge eI1 I2 is established ∀I1 , I2 ∈ IR . The resulting network is feasible. Every N I bank
+
+
+                                               45
+is intermediated to every I bank, thus profits of no I bank decreases. Furthermore, no I
+bank was intermediating before and each of them do intermediate now, so their expected
+net profits have strictly increases. Finally, the leaf N I banks lend directly to one I bank.
+Thus they pay less expected intermediation spreads while still lending to every investment
+opportunity, so they are better off too. As such, this is a blocking coalition and G is not an
+equilibrium.
+
+Case II Ic 6= ∅
+
+case II.1 ∃N Ia bank who lends to I ∈  / Ic .
+   There is a profitable deviation by N Ia and some Ic ∈ Ic by adding eN Ia Ic . The resulting
+network is feasible and both N Ia and Ic get strictly more expected net profit. Thus this
+deviation blocks G and G is not an equilibrium.
+
+case II.2 ∀N I lends to some Ic ∈ Ic .
+     In this case, for any Iˆ ∈
+                              / Ic and any Ic ∈ Ic , the edge eII
+                                                               ˆ c does not exist. In other words,
+
+Iˆ ∈
+   / Ic does not lend to any bank and borrows from every Ic ∈ Ic .
+
+case II.2.a ∀N I bank lends directly or indirectly, through a chain consisting of only N I
+bank, to a single Ic ∈ Ic . Then network G is a core-periphery network.
+
+case II.2.b ∃N I ∗ bank who intermediates funds to more than one Ic bank, i.e. lends
+directly or indirectly, through a chain consisting of only N I banks, to at least 2 banks
+Ic ∈ Ic .
+    First note that it is impossible for every unit of funding in the financial network to be
+intermediated to every I in every state through an intermediation chain of only N I bank,
+as that would imply Ic = ∅.
+    Consider any such N I ∗ bank. Let N I1 and N I2 denote a pair of the leaf N I banks who
+lend directly or indirectly to N I ∗ , and Ic1 , Ic2 two of banks Ic ∈ Ic who N I ∗ was interme-
+diating to. Consider the joint deviation of {Ic1 , Ic2 , N I1 , N I2 } which consists of removing
+the N I1 and N I2 edges in the N I ∗ branch, and establishing edges eN I1 Ic1 and eN I2 Ic2 . The
+resulting network is feasible. Both Ic1 and Ic2 are strictly better off as they are both on
+the shortest path to each other for one unit of funding where they were not before, so they
+both capture intermediation spreads. N I1 and N I2 are both strictly better off as they avoid
+paying intermediation spreads more often. Finally, it is possible that N I ∗ has to severe one
+of the edges in which he was a lender. This does not hurt neither Ic1 nor Ic2 as N I ∗ used to
+
+
+                                               46
+be connected to set Ic at least through two paths, thus he still is through at least one path,
+and Ic is a complete digraph thus neither Ic1 nor Ic2 lose any of their lenders. Thus this is
+a joint profitable deviation, set {Ic1 , Ic2 , N I1 , N I2 } is a blocking coalition, and G is not an
+equilibrium.
+
+
+
+Proof of Corollary 1.
+   The corollary directly follows from Propositions 3 and 5, as every core-periphery interbank
+network is inefficient.
+
+
+
+
+                                                 47
+                                  Online Appendix
+    In the Online Appendix I use a restricted version of the framework to show that the
+predictions of the model are robust to a number of alternative assumption. Section G
+includes the proofs of the results in this appendix.
+
+
+A      Endogenous Rule for Division of Surplus
+This section provides a microfoundation for α-rule, which is an example of a rule for division
+of suprlus with strictly positive intermediation spreads. This microfoundation enables the
+interbank network structure and interbank returns to be jointly determined endogenously.
+    Instead of assuming that there is an exogenous rule for division of surplus, assume that
+every bank in the financial sector faces a moral hazard problem. In particular, if bank i
+lends L units to bank j, bank j can appropriate a fraction 1 − α of the loan costlessly. Thus
+a borrower can only credibly commit to repay the proceeds on a loan size αL to the lender.22
+    As such, from the expected surplus generated by each unit of a bilateral loan, fraction
+1 − α and α accrues to the borrower and the lender, respectively. As such, this moral hazard
+friction endogenously implies a division of surplus identical to α-rule. Furthermore, it implies
+that there is no room for any credible price renegotiation, as borrowers lack the commitment
+not to appropriate a fraction 1 − α of the loan.
+
+
+B      Diversification
+In this section I relax assumption 1 to allow banks to hold diversified portfolios, and study
+the equilibrium structures. I find that the same structure of equilibria emerges, albeit with
+a twist. I focus on an economy with two I banks, kI = 2, and kN I N I banks, kN I > 4.
+Restricting the number of I banks keeps the problem tractable while incorporating the main
+intuition associated with diversification.
+    I make the following bargaining assumption:
+
+Assumption B.1 Consider a realization of IR . If bank b has access to multiple I ∈ IR
+through intermediation chains of different lengths, it can use the shortest chain to bargain
+its share in other chains up to what he gets in the shortest one. b’s (direct and indirect)
+borrowers in each longer chain divide the remaining share pro-rata.
+  22
+     There are a number of different settings that generate this moral hazard friction. One is the presence of
+an outside option, an alternative investment opportunity, available to every bank within the financial sector,
+with a return that is fraction α of the return to the investment opportunity available to I banks.
+
+
+                                                      1
+Consider the following simple structure. N I0 → N I1 → I1 , and N I1 → N I2 → I2 . When
+both I banks have investment opportunities, N I1 has direct access to one and indirect access
+to the other. The above assumption says that N I1 can bargain up its share in the chain
+                                                                                           1
+N I1 → N I2 → I2 to α. I2 and N I2 divide the remaining (1 − α) share with proportions 1+α
+      α
+and 1+α  , respectively.23
+    The above assumption has an important implication for behavior of banks. It implies
+that all else equal, between two intermediaries, i cannot be worse off if the intermediary to
+which it lends is connected to an extra I banks, even if through longer chains. The following
+lemma formalizes this intuition.
+
+Lemma B.1 [Dominance] Consider two banks j1 and j2 . Let SP Li = {l1i , l2i · · · , lzi i } be
+the set whose elements are lengths of paths in SP (ji , I), i = 1, 2. Assume elements of each set
+are sorted in increasing order. Also, without loss of generality, assume j1 has more shortest
+paths to IR , z1 > z2 . A leaf bank b prefers to lend to j1 if
+
+                                             ∀ k ≤ z2 : lk1 ≤ lk2
+
+independent of lk1 for k > z2 .
+
+    Assume parameters are such that, absent diversification, an I bank chooses to intermedi-
+ate (even) with a single peripheral lender. Consider the 2-I core-periphery structure that is
+an equilibrium without diversification. Assume each Ii has credit lines from Yi of N I banks,
+where Y1 + Y2 = kN I .
+    Consider the date t = 1 event where both I1 and I2 have investment opportunities
+(probability q 2 ). As described in section 4, Ii lends Y2i to Ij . Let Dii denote the face value
+of debt promised by Ii to each of its N I lenders. Moreover, let Dij denote the face value of
+the debt payable to Ij by Ii .
+                                                                                           Y
+    I assume banks net out their payments at date t = 2. As a result, when Y2i Dji > 2j Dij ,
+                                           Y
+j owes i the difference, namely, Y2i Dji − 2j Dij .24 So Ij is the net borrower and Ii is the net
+lender.
+    Without loss of generality, let i = 1 and j = 2 in the above discussion, so that I1 is the
+net lender. Assumption B.1 is extremely useful in determining D12 and D21 . Each Ii has
+access to two investment opportunities: its own investment, which provides it with all the
+return (out of which he has to pay its lenders); as well as Ij investment opportunity. By
+  23
+       The parameter are such that individual rationality is maintained.
+  24
+       Although both banks lend to each other, and face values of debt are determined in equilibrium.
+
+
+
+
+                                                       2
+                    Assets      Liabilities                       Assets     Liabilities
+
+                    Y1 +Y2                                       Y1 +Y2
+                       2
+                           R̃   Y1 D11                              2
+                                                                        R̃   Y2 D22
+
+                   Y1 −Y2                                                    Y1 −Y2
+                      2
+                          D21                                                   2
+                                                                                    D21
+
+                     (a) Net Lender (I1 )                        (b) Net Borrower (I2 )
+
+Figure B.1: Balance sheet of banks I1 and I2 when banks net out their payments. There are
+two I banks and kN I N I banks. Yi N I banks lend to Ii such that Y1 > Y2 , so I1 is the net
+lender and I2 is the net borrower. In equilibrium, D21 = R and D22 = (1 + αX)/p.
+
+
+assumption B.1, each Ii receives all the return from investment for each unit it lends to Ij .25
+This argument pins down both inter-I face values to be exactly R, D12 = D21 = R. So I1
+being the net lender implies Y1 > Y2 . Consequently, at t = 2, bank I2 owes I1 a net payment
+of Y1 −Y
+      2
+         2
+           R.
+    The balance sheets of I1 and I2 are depicted in Figure B.1. The critical observation is
+that survival of the net borrower solely depends on its own investment, while for the net
+lender, it also depends on whether the net borrower pays back. As a result, when both
+I banks invest, the net borrower survives exactly with probability p, whereas net lender’s
+survival probability depends on other parameters of the model as well as the structure of
+the network, and is determined in equilibrium. Here I provide the main ingredients of the
+argument, and exact details are provided in the appendix.
+    I show that depending on the value of R, there can be two cases, as depicted in Figure
+B.2. Panel B.2a and B.2b correspond to high and levels of return, respectively. In each plot,
+the horizontal axis is α, the share of surplus that goes to a direct lender in a chain of length
+two, and the vertical axis is the ratio of the number of peripheries of the net borrower to the
+net lender, y = YY21 . Note that 0 ≤ y ≤ 1 and 0 ≤ α ≤ 1, so only the unit square in the first
+quadrant is relevant. Within this area, below the solid red line (yellow region), the liabilities
+of I1 are low, so having more peripheries increases the gain to diversification, and I1 survives
+with probability 1 − (1 − p)2 . That is when α < ᾱ. The reverse situation happens below
+the dashed blue line (green region). Here the liabilities are so high that I1 fails unless all
+of its assets pay, so having many direct lenders increases its liabilities and leads to a higher
+probability of default, and I1 survives only with probability p2 . In the intermediate region,
+above both lines, I1 survives exactly when its investment survives and fails exactly when
+its investment fails; that is, with probability p. On the horizontal axis, y = 0, I1 fails with
+  25
+    Note that Ij accepts as long as it has funding pledged to it directly by N I banks and the share of that
+investment covers its expected cost of default.
+
+
+                                                     3
+             y
+       1.0                                                    1.0
+
+       0.8                                                    0.8
+
+       0.6                                                    0.6
+                                                                                              -
+                                                                                              y
+       0.4                                                    0.4
+
+       0.2             -                                      0.2
+                       Α                             Α
+                                                                                                        Α
+                 0.2       0.4     0.6   0.8   1.0
+                                                                    0.2   0.4     0.6   0.8       1.0
+      -0.2
+                                                             -0.2
+
+      -0.4
+                                                             -0.4
+
+
+                           (a) R > R̄                                     (b) R < R̄
+
+Figure B.2: Possible Equilibira with two I banks and kN I N I banks and diversification. The
+x-axis is the share of expected net surplus that goes to the lender in a direct lending, α, and
+the y-axis is the ratio of the number of N I peripheries of I2 to I1 , y. The arrows show the
+direction of the deviation of the N I banks.
+
+
+probability p. So incentives of bank I1 depends on level of α, which governs the amount of
+its liabilities.
+     Incentives of N I banks are more complicated. First note that they are purely driven by
+minimizing the probability of default, and default probability of N I banks who are peripheral
+to the net borrower I2 is p. The complexity stems from the fact that N I bank liabilities are
+independent of α, and consequently its default probability is determined at α = 0. Here is
+the relevant intuition for B.2a: the reason I1 fails more often in certain regions compared
+to others, with the same successful assets, is that its liabilities are higher, i.e. α is high.
+However, N I banks have to pay the households only one unit in expectation, regardless of
+what α is. As a result, α is not relevant in determining failure probability of the N I banks.
+As a result in B.2a all N I banks migrate and lend to I1 , although at α > ᾱ this increases
+I1 ’s probability of default.
+     Given the above discussion, the next proposition characterize the equilibrium.
+
+Proposition B.1 Let y denote the ratio of the number of N I peripheries of net borrower
+to net lender I bank. There is a constant R̄ such that
+
+    When R > R̄, there are two core-periphery equilibria with I banks at the core: y = 0
+     with I1 at the core, and y = kN 1I −1 with both I1 and I2 at the core.
+
+    When R < R̄, the single-core equilibrium is still an equilibrium. There are multiple
+     two-core equilibria, one for each y > ȳ, where ȳ = p22R − 2−p
+                                                                  p
+                                                                     .
+
+   Moreover, there are constants ᾱl , α̂l < α̂h and q̂ < q̄, all in (0, 1), such that
+
+
+                                                         4
+    R > R̄ and α̂l < α < α̂h : 2-I core-periphery equilibrium is inefficient when α > ᾱl .
+      It is also inefficient when α < ᾱl and q < q̄.
+
+    R < R̄: 2-I core-periphery equilibrium is inefficient when q < q̂.
+
+    A detailed argument is provided in the appendix, but there are a few points worth
+mentioning here. First, diversification creates coordination problems between lenders an
+borrowers, which can in turn lead to inefficiencies in the financial network. In B.2b, for
+equilibria with y between the y = ȳ and the dashed blue line, there are two sources of
+inefficiency: first, I1 is exposed to the risk of default of I2 when he only intermediates.
+Second, I1 is not diversified in the best possible way when he also invests.
+    Second, this proposition shows that adding diversification does not alter the incentives
+to intermediates. Even when the gains from diversification are larger in the core-periphery
+network with two I banks at the core compared to the N I-star network, they can be dwarfed
+by the extra cost of I banks’ failure due to excessive exposure to counterparty risk, and the
+core-periphery structure remains inefficient. Note that I have used the N I-star network to
+find sufficient conditions under which the 2-I core-periphery structure is not efficient, but
+these conditions are not necessary. There are more parameter regions where the above equi-
+libria are dominated by N I-stare. Moreover, with diversification, the efficiency benchmark,
+which is necessary to characterize the necessary conditions, is more complicated to compute,
+and is left for future research.
+    Finally, adding diversification enables me to study the interesting question of under-
+insurance in the context of the model. Consider the y = 0 equilibrium, and assume R > R̄
+and α < ᾱ. Imagine I1 was able to offer the following deal to I2 when both have investment
+opportunities: I1 lends half of its funds to I2 in order to fully diversify, and it pays I2 exactly
+enough to cover I2 ’s expected cost of default, (1 − p)VI . Such an offer increases I1 and
+all of N I’s probability of survival from p to 1 − (1 − p)2 , whereas it imposes some extra
+cost of default (that of I2 ) on the economy. One can show that if kN I > VVNII (1−p)      p
+                                                                                              , the
+above strategy improves welfare. However, I1 would not make such an offer even if it could,
+because its individual gain to diversification, p(1 − p)VI , is lower than the price that it has to
+pay, (1 − p)VI . This means that I1 does not internalize the positive externality of it buying
+insurance on its lenders. In other words, the price of insurance is too high for I1 , which leads
+to voluntary under-insurance and contagion.
+
+
+
+
+                                                5
+C      Random Funding to N I Banks
+Consider the baseline economy with four banks, with the following adjustment. At t = 1
+each bank N Ij ∈ NI receives a fuding opportunity, i.e. access to hhj , with probability ζ, at
+the same time that the investment opportunities are realized at I ∈ I banks. Let NIF denote
+the realization of the funding opportunities.
+    The borrowers do understand that each bank i’s commitment to lend over an eligible
+interbank agreement is conditional on bank i (and its lenders, recursively) receiving funding
+from households, and that they can randomly be excluded from the set of recipients of i’s
+funding. The exclusions are decided recursively, as follows.
+    Consider bank N Ij who did not receive funding from households. For a given realization
+of investment opportunities, track the hypothetical path of N Ij ’s funding towards IR . If
+every bank along the path is able to respect its lending commitments, because at t = 0 it
+has more funding secured than it has committed to, then the flow of funding happens as
+it would in the baseline model. Alternatively, moving from N Ij towards IR , consider the
+first intermediary, i, who does not have sufficient funding to service all of its commitments
+because it did not receive funding from N Ij , directly or indirectly. In this case, consider
+all the I ∈ IR banks who have minimum shortest path from N Ij with i ∈ SP (N Ij , I).
+Furthermore, consider all borrowers of bank i, bi , who are on one of these shortest paths.
+One bank among the set of bi banks is chosen at random, and it will not receive funding
+from i. The same algorithm is implemented recursively until we reach I ∈ IR and no more
+lending happens. This algorithm couples conveniently with Assumption 1.
+    Thus in this extension, the face value of each unit of debt is conditional on the inter-
+bank network, the realization of investment opportunities, and the realization of funding
+opportunities, i.e. the tuple (G, IR , NIF ).
+    I will next prove the equivalent of Proposition 1, which shows the existence and uniqueness
+of core-periphery equilibria when κ is sufficiently large, as well as the constrained efficient
+interbank network. Similar to Proposition 1, I consider the set of parameters in which a
+single N I to I lending is both socially desirable and individually rational.
+
+Proposition C.2 Assume I and N I banks receive investment opportunities with probability
+q and funding opportunities with probability η, respectively. Let κ = α(1−α)(pR−1)
+                                                                         (1−p)VI
+                                                                                   . There exist
+κ and κ̄ such that an equilibrium exits if κ ≥ κ. Furthermore,
+
+(a) If min{κ, 21 } ≤ κ ≤ κ̄, an efficient equilibrium coexists with inefficient equilibria.
+
+(b) If κ > κ̄, every equilibrium is core-periphery and is inefficient.
+
+
+                                                6
+Finally, if κ < 12 and κ < 12 , all inefficient equilibria display under-exposure, while if κ ≥ 12
+all inefficient equilibria display over-exposure among banks.
+
+
+D      Precautionary Saving
+In order to incorporate precautionary saving in the model with minimal adjustments, assume
+that at date t = 0, the network has to be feasible with the same definition as the benchmark
+model. However, at t = 1, each lender bank is allowed to perform a portfolio optimization
+and hold precautionary saving as a function of the realized investment opportunities, and
+this is common knowledge among all the interbank market participants. This extension
+generates precautionary saving while still requiring intermediation to reach the optimal scale
+of investment.
+    The constrained social planner can choose a feasible network structure and determine the
+level of precautionary saving, but has to still ensure that the division of surplus is governed
+by α-rule and interbank payments are of the form of debt.
+    In what follows I prove that in any feasible network structure, either the individual and
+social level of precautionary saving is the same, or there is under-insurance in equilibrium. In
+particular, I argue that there is a range of parameters for which banks who either undertake
+the investment or intermediate, under-insure compared to what a constrained planner would
+do in the same network.
+    Consider an I bank who invests. For each unit of investment, an I bank has to pay D
+and receives R − D if the project succeeds, with probability p, and nothing if the project
+fails. Furthermore, it suffers the cost of default VI if the project fails, with probability 1 − p.
+    Holding precautionary saving is only useful if it is sufficient to prevent default. This level
+of precautionary saving both hurt and helps the I bank. It hurts the I bank because holding
+precautionary saving decreases the scale of investment, which in turn decreases the surplus
+generated by investment, and decreases bank I’s return. On the other hand, it saves the I
+bank (1 − p)VI . This trade off determines the range of parameters for which an I bank is
+willing to hold sufficient precautionary saving to prevent default. In particular, this choice
+will only happen for low values of R.
+    Next, consider the constrained social planner in the same network. As the network struc-
+ture is constant, the required per unit precautionary saving to prevent default is constant
+at each I bank. However, the planner weights the social cost of lower investment not only
+against (1 − p)VI , but also the added expected cost of default of any initial lender and/or
+intermediary. As such, while the benefit of precautionary saving is the same, the cost con-
+sidered by the planner is higher, because planner takes the contagion cost of default as well
+
+                                                7
+into account, not internalized by the I bank. This implies that the planner chooses to hold
+precautionary saving at an investing I bank for higher values of R. Put differently, there is
+a range of parameters where every I bank who invests under-insures itself in equilibrium.
+    Next, consider any intermediary bank who can hold part of the funding it has secured on
+the interbank market as precautionary saving. Similar to the bank who invests, in choosing
+the level of insurance, the bank who intermediates, whether I or N I, only internalizes its
+own cost of default and not the cost of default born by its lenders on the interbank market.
+As a result, similar to banks who invest, cost of default contagion is not internalized by
+intermediaries, which in turn leads to under-insurance for a range of parameters.
+    To put this together, there exists R̄ such that for R > R̄, every bank who invests and
+intermediates in the interbank network under-insures. Thus with precautionary saving, every
+network structure in Figure 3 leads to lower total expected total surplus net of expected cost
+of default, in equilibrium compared to constrained optimum, which in turn implies that in
+this case, equilibrium is always inefficient.
+
+
+E        Cost of Default in the Rule for Division of Surplus
+Here I solve the 4 bank model of section 3 with a variation of α-rule which incorporates
+the default cost of banks along the intermediation chain. In this variation, the net surplus
+divided between the members of an intermediation chain is net of expected cost of default,
+and each bank receives its expected default cost plus its share. Let L, B, and In denote
+lender, borrower and intermediary respectively and let Vk be the cost of default of bank
+k ∈ {L, B, In}. Let Xk be the expected net surplus associated with a unit of investment
+intermediated through a chain of length k.26
+
+                            X1 (VB , VL , VIn ) = X − (1 − p)(VB + VL )
+                            X2 (VB , VL , VIn ) = X − (1 − p)(VB + VL + VIn )
+
+I suppress arguments to simplify the notation to X1 and X2 (VIn ), as the rest of the arguments
+do not change (VB = VI and VL = VN I . Note that in each chain, each bank is compensated
+for the risk he takes as if this unit was the only unit he is involved in. This rule does not
+satisfy anonymity. Nevertheless, considering it reveals more insight from the model.
+    The new rule implies that banks are always compensated for the risk that they take (and
+maybe over-compensated). Now consider the deviation analogous to the one depicted in
+ 26
+      k is the number of edges along the chain.
+
+
+
+
+                                                    8
+Figure 4. Let x̂ denote variables in the right panel, i.e. the core-periphery structure.
+
+        V̂N I2 = qαX1 + (1 − q)qα2 X2 (VI ) + VN I
+        V̂I = q 2 (1 − α)X1 + q(1 − q)(1 − α)[X1 + X2 (VI )] + q(1 − q)α(1 − α)X2 (VI ) + VI
+
+while
+
+                             VN I2 = (1 − (1 − q)2 )αX2 (VN I ) + VN I
+                                               1
+                             VI = (q(1 − q) + q 2 )2(1 − α)X2 (VN I ) + VI
+                                               2
+
+Let ∆Vj = V̂j − Vj , j = I, N I. With some algebra we get
+                h1 − α                   i
+∆VN I = qα2              X1 + (1 − p)VN I + q(1 − q)α2 (1 − p)(VN I − VI )
+              α
+           2
+∆VI = q (1 − α)(1 − p)VN I + q(1 − q)(1 − α)αX2 (VI ) + q(1 − q)(1 − α)(1 − p)(2VN I − VI )
+
+The sign of the last term in both expressions is ambiguous. The first observation is that if
+VI = VN I , both the peripheral lender and the I banks want to unconditionally deviate: I
+bank is now compensated for the excessive risk that he can take, and the cost is born by N I1
+(recall that the expected length of chains is the same in both network structures). Moreover,
+∀VI ∃C̄ such that for X > C̄, both ∆VN I > 0 and ∆VI > 0 even if VI > 2VN I . This condition
+is similar to what we have in section 3: if surplus of a unit investment is sufficiently large, the
+share of it which used to go to the N I intermediary before the deviation, and post deviation
+is divided between the peripheral N I and the new intermediaries, I banks, is sufficiently
+large to cover the extra cost that they hove to each bear by deviating. The higher cost is
+due to the fact that a costlier I banks intermediates in the new network, which is directly
+incorporated in the rule of division of surplus.
+     Now let me make an even more extreme assumption, and assume VN I = 0, so if an N I
+intermediates it is costless. Then we have
+                                             h1 − α   i
+                                         2
+                            ∆VN I = qα        X1 − q(1 − q)α2 (1 − p)VI
+                                          α      h                      i
+                            ∆VI = q(1 − q)(1 − α) αX2 (VI ) − (1 − p)VI
+
+comparing the two pair of expressions, it is clear that it is more difficult to satisfy the latter
+two. However, still ∃C̈ > C̄ for which the same argument goes through.
+   This appendix shows that the intuition for role of intermediation in formation of financial
+networks is general beyond the sufficient conditions provided for L(.) in Section 2, and it
+
+                                                      9
+leads to a core-periphery interbank equilibrium. The crucial assumption is that there are
+positive intermediation spreads, and longer intermediation chains are associated with lower
+spreads per bank involved.
+
+
+F     Perfectly Correlated Project Returns
+In this section I solve a version of the model, with unrestricted number of banks, where
+the project returns are perfectly correlated across banks, and lenders lend to all eligible
+borrowers. This extension exhibits the extreme opposite case of having iid return realizations
+for projects, and shows how social planner and individual incentives to intermediate and
+diversify vary as a function of this degree of correlation across projects.
+    Perfectly correlated project returns implies that there is no room for diversification. All
+active investment opportunities fail or succeed together. However, as 1 is relaxed a lender
+has to lend at least one unit to each of its eligible borrowers. The first implication is that
+from the social planner’s perspective, gains from lending to one extra I bank is decreasing
+while the cost is constant. To see this, assume a bank is lending to x I banks. The net
+benefit from lending to the x + 1th bank is that the lender is now able to lend as much funds
+as he is able to raise, when bank x + 1 receives an investment opportunity while none of the
+first x banks did, net of cost of default of the borrower and lenders. However, there is an
+extra cost. Everything else equal, when any (subset) of the first x I banks, as well as bank
+x + 1 receive an investment opportunity, the scale of investment remains fixed, but bank
+x + 1 also invests and is now exposed to failure (of its own project). In other words, with
+multiple realized investment opportunities there is gain to concentrating the risk, which is
+lost here. Let Z(x; K) denote the total net surplus from an N I bank, with K unites of funds
+(raised from its households and K − 1 other N I banks), lending to x I banks (K > x).
+                                                  
+  Z(x; K) = (1 − (1 − q)x )K (pR − 1) − (1 − p)VN I − (1 − p)qVI x
+                                      h                                           i
+  ∆(x; K) = Z(x + 1; K) − Z(x; K) = q (1 − q)x K (pR − 1) − (1 − p)VN I − (1 − p)VI
+
+                             −1
+Let c = VI K( pR−1
+                 1−p
+                     − V NI )     . Note that from the assumption that one unit N I → I is
+efficient we know c < 1. The marginal gain turns negative when
+
+                                                  log(c)
+                                     x > x∗ =
+                                                log(1 − q)
+
+    First assume kI < x∗ , so the social planner prefers to lend to every I bank. The efficient
+
+
+                                              10
+solution requires investing every unit of funding whenever there is at least one realized
+investment opportunity, i.e. there should be a path from every N I bank to every I bank.
+Note that there is no room for concentration as Assumption 1 is relaxed. Moreover, all the
+intermediation must be done by N I banks, so no I bank lends.
+    In terms of equilibrium structure, the analogue of Proposition 2 holds here, with the
+exact same proof. This is the case because as long as there are no diversification effects, a
+lender only cares about level of rents, not where (or from how many borrowers) they come
+from, or what risk is undertaken to generate them. Moreover, the efficient structure is not
+an equilibrium when intermediation spreads are sufficiently high.
+    More interestingly, assume kI > x∗ . Now the social planner prefer to keep some invest-
+ment opportunities unfunded because the marginal benefit is too small. In other words,
+reaching optimal scale of investment in one low-probability state requires destroying surplus
+in many states. This is the case when q is large, while kN I is not too large. However, the
+same family of equilibria as defined in 2 still exist. A lender and/or intermediary wants to
+get as high a return as possible, as often as possible, so he prefers to be connected (directly
+or indirectly) to as many I banks as possible. Each I bank wants to invest as often as he
+gets an investment opportunity, so he would want to be connected to all units of funding. In
+this case, not only redistributional effects within a state are not internalized by individual
+players, but also redistributional effect across states are ignored.
+    This appendix manifests that incentives of banks to intermediate are robust to Assump-
+tion 1. In the extreme case where project returns are perfectly correlated, the core-periphery
+equilibrium remains inefficient because there is no gain to diversification. As section B shows,
+even with iid projects the core-periphery structure is inefficient under certain parameter re-
+strictions. As the correlation across project returns rises,27 the gain to diversification falls
+but gain to intermediate remains the same, so the space of parameters for which the core-
+periphery equilibrium is inefficient grows.28
+
+
+G       Proofs
+Proof of Lemma B.1.            j1 is connected to at least z2 of I ∈ I, through “pointwise”
+weakly shorter paths, as defined in the lemma. Call this set Izj22 . When any I ∈ Izj22 is in
+IR , the expected rate that j1 (and consequently any lender to j1 ) receives on their (indirect)
+lending is independent from distance of any I ∈  / Izj22 but I ∈ IR to whom j1 is connected.
+  27
+    keeping project expectations the same.
+  28
+    Solving for the most efficient structure with interim levels of return correlation is not straightforward,
+and is left for future work.
+
+
+
+                                                     11
+As a result the expected return that j1 (and his lenders) receive conditional on realization
+of an investment opportunity at I ∈ Izj22 is larger that what j2 (and his lenders) receive
+when what of the I banks j2 is connected to is in IR . The above two events happen with
+exactly same probability (equal to at least one out of z2 binomial random variables being
+one). Conditional the former event not happening j1 still earns positive rents when I ∈ I
+Izj22 is in IR which more than covers his expected cost of default29 , while j1 earns no rents. So
+in expectation over all realizations of investment opportunities, j1 and his lenders are better
+off than j2 and his lenders, respectively.
+Proof of Proposition B.1.
+
+ Equilibrium
+     All the references to figures in this proof are to Figure B.2.
+     First, solve for the face values payable to N I peripheries, D11 and D22 . Failure probability
+of I2 determines the face value payable to its N I peripheries to be D22 = 1+αX   p
+                                                                                     . As a result,
+the only remaining equilibrium object is D11 . D11 depends on the share of surplus that goes
+to a direct lender, the endogenous probability of (partial) repayment by I1 , as well as Y1 and
+Y2 .
+     The structure of equilibrium and the face value of debt from I1 to his N I peripheries are
+jointly determined in equilibrium, based on which of the following regions the total liabilities
+of the net lender I1 lies in:
+                         Y1 +Y2
+               Y1 D11 ≥ 2 R
+                                             I1 survives with probability p2
+                Y1 −Y2
+                   2
+                       R ≤ Y1 D11 < Y1 +Y
+                                       2
+                                          2
+                                            R I1 survives with probability p
+              
+                Y1 D11 < Y1 −Y 2
+                                 R            I1 survives with probability 1 − (1 − p)2
+              
+                             2
+
+
+First note that liabilities can be high for two reasons: either α is high so that a large share
+of surplus goes to the lenders, or default probability of borrower is high. In the first region
+above liabilities are so high that unless both assets pay, I1 fails. In the middle region I1 fails
+if his asset investment fails and survives otherwise, and in the last region I1 survives unless
+both assets fail. In the first two regions there will be partial payments. Let D̂ = D22 = 1+αXp
+                                                                                                 ,
+which is the face value of debt which corresponds to the case where a bank fails exactly when
+his own investment fails.
+  29
+       Because I assume participation constraint must be satisfied for each realization of lending.
+
+
+
+
+                                                        12
+   Region One (Y1 D11 > Y1 +Y
+                           2
+                              2
+                                R).
+
+                                      Y1 + Y2              Y1 − Y2
+                  p2 D11 + p(1 − p)           R + (1 − p)p         R = αX + 1
+                                        2Y1                  2Y1
+                       1
+                  D11 = (D̂ − (1 − p)R)
+                       p
+
+In order for the total liabilities with the above face value to be in region one it must be that
+
+                                        Y2    2      2−p
+                                           <    D̂ −
+                                        Y1   pR       p
+
+   Region Two ( Y1 −Y
+                   2
+                      2
+                        R ≤ Y1 D11 < Y1 +Y
+                                        2
+                                           2
+                                             R).
+
+                                             Y1 − Y2
+                              pD11 + (1 − p)p        R = αX + 1
+                                               2Y1
+                                                R      Y2
+                              D11 = D̂ − (1 − p) (1 − )
+                                                2      Y1
+
+In order for the total liabilities with the above face value to be in region two it must be that
+
+                                       Y2    2      2−p
+                                          >    D̂ −                                            (4)
+                                       Y1   pR        p
+                                       Y2           2
+                                          >1−            D̂                                    (5)
+                                       Y1       R(2 − p)
+
+   Region Three (Y1 D11 < Y1 −Y
+                             2
+                                2
+                                  R).
+
+                                  (1 − (1 − p)2 )D11 = αX + 1
+                                           1
+                                  D11 =        D̂
+                                         2−p
+
+In order for the total liabilities with the above face value to be in region two it must be that
+
+                                       Y2        2
+                                          <1−          D̂
+                                       Y1     R(2 − p)
+
+Let y = YY12 ≤ 1 denote the ratio of the N I peripheries of I2 to I1 . The inequality holds because
+I1 is assumed to have more peripheries. The two inequalities defined in 4 characterize the
+three regions in which I1 fails with different probabilities; where each region characterizes
+the set of (α, y) for which the probability of I1 failure is the same.
+
+
+
+
+                                                13
+       The two lines cross each other and zero, if they do so, at (ᾱ, 0) such that
+
+                                                  2     1 + ᾱX
+                                         1=
+                                               R(2 − p)    p
+
+However, the two lines will not cross zero (and each other) at any α ≥ 0 if even at α = 0
+I1 ’s own investment must survive for him to survive. This happens if
+
+                                             2 1 2−p
+                                                 −   >0
+                                            pR p   p
+            2
+Let R̄ = p(2−p) . The above inequality holds if
+
+                                                  R < R̄                                                 (6)
+
+     This happens in panel B.2b. Recall that R > p1 for the project to be positive NPV. The
+intuition is that if the project is positive NPV but the upside is not sufficiently high, I1 fails
+if its own project, i.e. its larger asset, does not pay off. In other words, there are different
+combinations of (p, R) with the same NPV, that is, constant pR. I1 prefers the combinations
+with higher R because it provides I1 with sufficient resources to be able to pay its lenders,
+even if only I1 ’s smaller asset pays back. In this case ᾱ < 0.
+     In the left panel, B.2a, ᾱ > 0. When 0 ≤ α < ᾱ, I1 bank prefers to have many peripheries
+to lie below the red line, which would imply an unbalanced core-periphery structure, while
+for ᾱ < α ≤ 1 it prefers to have similar number of peripheries as I2 has, which will be a
+more balanced core-periphery structure.
+     So the equilibria in the two case defined by 6 should be studied separately. For now
+ignore the constraint that α should be such that intermediation rents are high enough so
+that either one or both of the I banks agree to intermediate, i.e. ignore the participation
+constraint.30
+     When 6 does not hold, the two lines defines in 4 cross at α = ᾱ in B.2a. Recall that
+peripheries of net borrower fail with probability p and we need to consider incentives of
+N Is peripheral to net lender. These incentives are not necessarily aligned with that of the
+I banks. N I incentives about which I bank to lend to is purely driven by their default
+probability, and are determined at α = 0, as explained in the text. Here at α = 0 there is
+a range of positive y for which N I banks (and Ii ) survive as often as possible, i.e. unless
+  30
+    Note that I have assumed participation constraint must be satisfied case by case. When only one bank
+get the investment opportunity diversification does not come in, so this argument does not affect the range
+of α for which either one or both Is are willing to intermediate. The final equilibria are the ones which are
+consistent with both sets of conditions.
+
+
+
+                                                     14
+both projects fail. So at those y’s N I’s will survive at higher values of α as well, since the
+(partial) payments they receive from Ii only increases in α.
+    To see this, consider two different economies; L and H, with two different levels of
+α; αL = 0 and αH > ᾱ.31 Denote the N I banks in economy L and H, N IL and N IH ,
+respectively. First consider economy L and assume Y1 and Y2 are such that y lies below the
+solid red line. For this level of y, if at least one of the assets held by I1 pays back (probability
+(1 − (1 − p)2 ), N IL peripheries of I1 are payed back in full. They pay all of what they get
+to households32 , and they survive with probability (1 − (1 − p)2 ), the same probability as I1
+survives.
+    Now consider economy H. Here I1 survives only if both of its assets pay back, that is,
+if both investments are successful, because its liabilities are too high. This happens with
+probability p2 . However, when I1 fails it makes partial payments if either of his assets pay
+back. As a result, for every state of the world, what each N IH bank gets in the H economy,
+is at least as high as what each N IL bank gets in the L economy. As N IL and N IH banks
+have the same expected liabilities, N IH cannot fail more often than N IL . This implies that
+for each (p, R, VI , VN I ), and each level of y, the probability of default for an N I periphery
+of I1 , for any α, is the same as probability of default of an N I with α = 0.
+    For α < ᾱ, every N I lenders of I2 prefers to instead lend to I1 and save on the expected
+cost of default. I1 likes that too. So every N I periphery of I2 deviates to I1 as long as
+I2 has one periphery. If I2 loses its last periphery, when both I banks have an investment
+opportunity, even if I1 lends to I2 and I2 invests, I2 does not receive a share of his own
+investment’s net surplus, because I1 absorbs all the returns. However, I2 still incurs the
+expected cost of default. As a result, participation constraint of I2 is violated and I1 → I2
+will not happen when both banks have the investment opportunity. Consequently, I1 ’s
+probability of default would rise to p, and I2 ’s last periphery would be indifferent between
+deviating or not, which by definition of equilibrium implies it does not deviate.33
+    On the other hand, when α > ᾱ, I1 fails more often below the dashed blue line while
+N I lenders to I1 still fail less often. As a result, N I peripheries of I2 want to deviate and
+lend to I1 . Interestingly, I1 does agree to this deviation although it increases its probability
+of default. The reason is that the return it gets from investing this extra unit, more than
+covers the incremental cost of default, α(1 − α)X > (1 − p)VI > p(1 − p)VI .
+  31
+     This example is purely for illustration, so ignore the fact that N IL ’s participation constraint is violated
+at α = 0.
+  32
+     Because α = 0.
+  33
+     The fact that I2 remains with a single N I periphery is simply because I assumed intermediation rents are
+high enough so that intermediating a single unit of funding covers I’s extra cost of default. If intermediating
+c units is necessary to keep I2 intermediating, then it will end up with c peripheries.
+
+
+
+                                                       15
+   The above argument requires a minor adjustment. Note that the 2-I core-periphery
+equilibrium never features y = 0, instead y = kN 1I −1 , which must be in the Region Three at
+α = 0 for the above argument to work. As a result R̄ needs to be updated to adjust for this:
+
+                                                        2
+                                          R̄ =               z                               (7)
+                                                    p(2 − p)
+
+where z = kkNN II −1
+                  −2
+                                         2
+                     . Note that R̄ → p(2−p) as kN I → ∞. Moreover, instead of ᾱ there are two
+relevant thresholds, ᾱl and ᾱh , one on each line defining the borders of the three regions,
+which replace α
+                                p(2 − p)R           1         
+                       ᾱl =                 (1 −         ) − 1 (pR − 1)−1
+                                      2          kN I − 1
+                                pR    p                     
+                       ᾱh =          (        + 2 − p) − 1 (pR − 1)−1
+                                 2 kN I − 1
+
+Note that as kN I → ∞, ᾱl → α and ᾱh → α.
+     In the region where 6 does not hold(with adjusted R̄ defined in 7), if α < ᾱl , then I1
+survives with probability 1 − (1 − p)2 . If ᾱl < α < ᾱh , then I1 survives with probability p.
+If α > ᾱh , then I1 survives with probability p2 . So a small region is added in the middle for
+I1 . All N Is who lend to I1 still survive with probability 1 − (1 − p)2 .
+     Next consider the case where 6 holds. As a result, Region Three disappears. Here the
+realized return of the project, R, is so low that even at α = 0, regardless of level of y, I1
+fails if its larger asset, namely, its own investment, does not pay back. However, depending
+on the level of y and α, I1 may need its second asset to also pay back in order to survive.
+Specifically, if α is high I1 survives only if both assets pay back.
+     Now consider default probability of N I banks who are peripheral to I1 . Again, the
+relevant range of the parameters for N I peripheries, to prefer one borrower to the other, is
+determined only at α = 0, but for different reasons. First note that the highest (partial)
+payments that an N I bank receives is at α = 1, where N I receives R for the proportion of
+his portfolio invested in the successful project(s), and has to pay lenders who only have to
+break even, i.e. they in turn have α = 0 effectively. This is the exact same problem that I1
+faces when his N I lenders have α = 0.
+     Two different scenarios must be considered separately. First, can N I fail only with
+probability 1 − (1 − p)2 , given that we know this is not possible for I1 ? As I argued, the best
+an N I can do is at α = 1, and for him to survive unless the two projects fail we should have
+
+                                   1 Y1 − Y2         1
+                                             R>
+                                   Y1   2       1 − (1 − p)2
+
+
+                                                     16
+which boils down to the boundary of Region three at α = 0 as argued above, which we know
+is negative when 6 holds. So this case never happens (regardless of how often I1 survives).
+    When I2 survives with probability π, N I does also survive with probability at least
+as high as π. So the only remaining case is when I1 survives with probability p2 but his
+peripheries survive with probability p.
+    Let D1h denote the face value of debt payable to households lending to an N I bank
+peripheral to I1 . The trick is to realize that when I1 fails, he pays all the proceeds from his
+project as partial payment, as if N I has α = 1, and when N I fails himself he pays all of
+those proceeds to his households. As a result the equation which defines D1h boils down to
+the same equation which defines D11 in Region two, at α = 0:
+
+                                                   Y1 − Y2
+                                pD1h + (1 − p)p            R=1
+                                                     2Y1
+
+Which in turns implies that the boundary for this case is the same as the boundary in Region
+two at α = 0, ȳ in B.2b. So in this case when y > ȳ = p22R − 2−pp
+                                                                    , N I peripheries of either
+I bank are indifferent between moving around since they have no room to improve on their
+default probability. However, when y < ȳ, N I peripheries of I1 deviate to I2 until y ≥ ȳ.
+Such deviation pushes y up and above ȳ. Any y > ȳ is an equilibrium because N I peripheries
+of I1 has no incentive to deviate to I2 , because they fail with the same probability in both
+places.
+    Finally, one should consider y = 0, where only I1 lends to I2 , separately. As long as
+intermediation rents are sufficiently high, y = 0 is also an equilibrium. The reason is that
+N Is would not benefit from any joint deviation with I2 unless I1 agrees to the deviation
+and adds the eI2 I1 potential relationship, which would require I1 to lose at least one of its
+peripheries to I2 , and I1 does not agree to be part of such deviation even if it improves his
+survival probability, as explained above.
+
+Efficiency
+    I will show that in the range provided in the proposition, the 2-I core periphery equi-
+librium is dominated by N I-star, and cannot be efficient. This does not necessarily means
+N I-star itself is efficient.
+    Consider N I-star, and let N Ic be the N I who lends to all I banks. N Ic survives either
+with probability p2 or 1 − (1 − p)2 because his two assets are symmetric. Assume N Ic fails
+only of both projects fail. So if each of his assets pay back, he must be able to pay his
+
+
+
+
+                                              17
+liabilities in full
+
+                         kN I αX + 1              α2 X + 1     1
+                                     ≥ (kN I − 1)          +
+                          2     p                 p(2 − p) p(2 − p)
+
+The first term on right hand side is his total liabilities from other N Is assuming he pays
+back with probability 1−(1−p)2 , and the second term to his households. With some algebra
+we get
+                                 h2 − p                        i
+                          kN I            (αX + 1) − (α2 X + 1) > −α2 X
+                                    2
+
+This is a similar condition to what I1 faces, with a few adjustments. Unlike I1 , total assets
+available to N Ic when an investment survives is lower than full value, R. His liabilities are
+also lower, and are not fully symmetric. A sufficient condition for the above inequality is
+
+                                                     2−p
+                                        α2 X + 1 <       (αX + 1)                              (8)
+                                                      2
+
+This is now very similar to the condition for I1 , except that both assets and liabilities decrease
+with α, so for instance at α = 0, N Ic fail: his liabilities are low, but the same with his assets.
+It does not hold at α = 1 either. So the corresponding quadratic equation has two roots,
+0 < α̂l < αˆh < 1, and the above inequality holds if α̂l < α < αˆh .
+    In this case, every N I survives with probability 1 − (1 − p)2 . N Ic diversifies the risk that
+N Is face very well, but not the risk that I1 faces.
+    Note that
+
+                                           p(2 − p) (αX + 1)   p(2 − p)
+                          α2 X + 1 <                         <          R
+                                               2       p           2
+
+where the last inequality holds simply because face value paid to N Ic is less than R as final
+borrower gets positive share of surplus. As a result when 6 holds, the total assets are too
+low and N Ic survives only if both asset pay.
+   When α > α̂l , all peripheral N Is can still survive with probability 1 − (1 − p)2 if their
+partial payment, when only one project pays off, is sufficiently large
+
+                               α2 X + 1        kN I αX + 1       1
+                                                           >
+                       (kN I − 1)(α2 X + 1) + 1 2     p      p(2 − p)
+
+The left hand side is increasing in α, so there is a constant α̃ such that for α > α̃ it holds.
+   Next I compare the difference between the expected loss in N I-star and core-periphery
+equilibria. Let ∆ denote the difference, so ∆ > 0 implies that the core-periphery network is
+
+
+                                                     18
+inefficient (but not the reverse).
+
+    R > R̄, α̂l < α < αˆh , α > ᾱl
+
+               ∆ = q 2 [(1 − p)pVN I + 1[α > ᾱh ]p(1 − p)VI ] + 2q(1 − q)(1 − p)VI > 0
+
+      The first term is when there are two investment opportunities. In N I-star, all N Is and
+      one I survive if only one project pays off. In the core-periphery if only project of I1
+      pays off, I2 and his periphery fail. If α > ᾱh , I1 fails unless both projects payoff. The
+      last term corresponds to states where only one I get the investment. So the N I-star
+      is strictly better.
+
+    R > R̄, α̂l < α < αˆh , α < ᾱl
+
+                       ∆ = q 2 [(1 − p)pVN I − p(1 − p)VI ] + 2q(1 − q)(1 − p)VI
+
+      Here if only I1 ’s project survive there is a gain of one extra N I being saved in N I-star,
+      but if only I2 ’s project survive there is a cost of I1 failing in N I-star. Intermediation
+                                              VI
+      costs are the same. If q < q̂ = VI +0.5p(V I −VN I )
+                                                           , ∆ > 0.
+
+    R < R̄: Here project payoff in case of success is low, so N I-star does poorly in terms
+      of diversification.
+
+                            ∆ > q 2 [−p(1 − p)kN I VN I ] + 2q(1 − q)(1 − p)VI
+
+      the first inequality comes from the fact that there are equilibria here where I1 fail
+      unless both projects payoff, in which case N I-star saves on that. However, no matter
+      which project fail all N Is fail, which is not the case in the core-periphery equilibrium
+      as N I banks reorganize themselves to improve on survival probability. This is the first
+      term on right hand side. A sufficient condition for the above is
+
+                                                           VI
+                                       q < q̂ =             p
+                                                  VI + 0.5 1−p kN I VN I
+
+
+
+Proposition C.2. Let X = pR − 1, κ = α(1−α)X    (1−p)VI
+                                                        and κ̃ = max{α, (1 − α) VVNII }. The
+participation constraints of the direct lender and direct borrower banks jointly imply that
+κ ≥ κ̃ is the relevant range of parameters. Furthermore, the face values of debt are identical
+to those in Section 3.1. The difference is that when banks calculate their exante expected
+
+
+                                                   19
+profit net of cost of default, they have to take into account that some lending is not realized
+because the funding opportunity is not realized.
+
+Network structure 3a Assume the economy is in Figure 3a. This is the only network
+in which an N I bank intermediate. To analyze this network, I will assume α(1 − α)X >
+(1 − p)VN I , which insures that an N I bank is willing to intermediate even if it does not
+receive a funding opportunity itself. The complementary conditions can be solved for in an
+identical fashion.34 In expectation, an I bank and N I2 get the following, respectively:
+                                                                
+                                                              1 2
+               VIa =            2                  2
+                      (1 − ζ) + (1 − (1 − ζ) ) (1 − q) + q           VI +
+                                                              2
+                                    1
+                    (1 − (1 − ζ)2 )( q 2 + q(1 − q))pVI + (q 2 + 2q(1 − q))ζp(R − D)
+                                    2
+              a
+             VN I2 =(1 − ζ)VN I +
+                    ζ (1 − q)2 VN I + (1 − (1 − q)2 )[p(VN I + D1 )) − 1]
+                                                                         
+
+
+In words, in any network structure, if either no investment opportunity or no funding op-
+portunity is realized, each I bank keeps its VI . If N I2 receives a funding opportunity, it
+will lend. Each I bank invests or intermediates according to the network structure and the
+realized funding and investment opportunities.
+    In this network, N I1 receives maximum expected return net of cost of default, so it will
+not join any deviation. Thus any deviation requires at least one I bank and N I2 . As the two
+I banks are identical, the only possible coalition is {I1 , I2 , N I2 }. Furthermore, at least one
+of the I banks and at least one of N I banks are not willing to deviate to one of the networks
+3b, 3c, 3d, because they either lose some funding or access to some investment opportunity.
+Thus the only possible deviation is to network structure 3e.
+    N I2 always prefers to deviate to 3e, while I bank would deviate from 3a to 3e if:
+                                                                             
+                       α(1 − α)(pR − 1)   1          ζ(6 − 2q − ζ(2 − q)) − 2
+                                        >         1+                            ,
+                           (1 − p)VI      ζ                  2(1 − q)
+
+which when ζ = 1 reduces to
+
+                                       α(1 − α)X          q
+                                                  >1+          .
+                                        (1 − p)VI     2(1 − q)
+  34
+    I refrain from including the solution under the complementary condition as it requires considering more
+cases and makes the section unnecessarily long, without adding to the intuition. The calculations are available
+upon request.
+
+
+
+
+                                                       20
+                                    
+    Let κ̄ = ζ1 1 + ζ(6−2q−ζ(2−q))−2
+                          2(1−q)
+                                       , and consider the joint deviation of the two I banks
+along with N I2 to see that 3a is not an equilibrium if κ > κ̄.
+    There is no deviation to 3b or 3d as I2 would never participate in those deviations. There
+is also no deviation to 3c since neither I bank would participate on it, as in 3c both I banks
+strictly lose scale without gaining on cost of default, compared to 3a. As such, similar to
+the baseline economy, 3a is an equilibrium when 1 ≤ κ ≤ κ̄.
+
+Network structure 3e In this network:
+
+VIe = (1 − ζ)2 + (1 − (1 − ζ)2 )(1 − q)2 + (1 − ζ)q VI +
+                                                   
+
+      (1 − (1 − ζ)2 )(1 − (1 − q)2 ) − (1 − ζ)q pVI + (q 2 + 2q(1 − q))ζp(R − D) + (1 − q)qζp(D − D1 )
+                                               
+
+VNe I2 = (1 − ζ)VN I +
+     ζ (1 − q)2 VN I + q 2 [p(VN I + D) − 1] + q(1 − q)[p(VN I + D) − 1] + q(1 − q)[p(VN I + D1 ) − 1]
+                                                                                                      
+
+
+First, assume κ < κ̄. In order for 3e not to be an equilibrium, there should be a joint
+deviation that blocks it. When κ < κ̄, although both I bank prefer to deviate back to 3a,
+they need both N I banks to join the deviation to deviate to that network. However, no N I
+bank agrees to be a leaf who is always intermediated, when in 3e it gets to lend anytime
+there is an investment opportunity, and with positive probability it gets un-intermediated
+rent. As such, 3e ceases to be an equilibrium when intermediation spread does not cover the
+cost of default for an I bank anymore, and each Ii bank prefers to unilaterally break eIi Ij
+link. This happens when κ < 1.
+    Next, consider κ > κ̄. Is 3e an equilibrium? Yes since there is no deviation that simul-
+taneously improves on what both N I banks get in 3e, so there is no way to convince N I
+banks to join any deviation.
+
+Network structure 3d Now assume the economy is in 3d. I1 , I2 and each N I bank
+receive:
+                                                            
+VId1 = (1 − ζ)2 + (1 − (1 − ζ)2 ) (1 − q)2 + (1 − (1 − q)2 )p VI +
+
+      2qζp(R − D) + 2(1 − q)qζp(D − D1 )
+                                                                
+VId2 = 1 − q(1 − q) + q(1 − q)(1 − ζ)2 + q(1 − q)(1 − (1 − ζ)2 )p VI + q(1 − q)2ζp(R − D)
+
+VNd I =(1 − ζ)VN I +
+      ζ (1 − q)2 VN I + q 2 [p(VN I + D) − 1] + q(1 − q)[p(VN I + D) − 1] + q(1 − q)[p(VN I + D1 ) − 1]
+                                                                                                       
+
+
+
+
+                                              21
+   Using network 3b below, neither N I banks nor I2 want to deviate from 3d to 3b. N I2
+would not participate in a deviation to 3a, and N I banks are indifferent between 3d and 3e,
+thus that deviation does not exist either. The only deviation is when I1 unilaterally deviates
+and break eI1 I2 link if that increases its expected profit. This happens if κ < κ̂ = 2−ζ
+                                                                                       2
+                                                                                          , which
+                 1
+reduces to κ < 2 , as shown in Proposition 1.
+
+Network structures 3b             In 3b I1 and each N I get:
+                                                               
+                VIb1 = (1 − ζ)2 + (1 − (1 − ζ)2 ) ((1 − q) + qp) VI + 2qζp(R − D)
+
+               VNb I =(1 − ζ)VN I + ζ ((1 − q)VN I + q[p(VN I + D) − 1])
+
+     Two types of deviations are perceivable: first, the two I banks jointly deviate and add
+eI1 I2 , which is profitable for them when κ > κ̂ = 2−ζ
+                                                     2
+                                                        , and they deviate to 3d.35
+     A second possible deviation is for the two N I banks to jointly deviate with I2 to go to
+                                                                                       1
+3a. This deviation requires N I2 to be better off in 3a. A necessary condition is α > 2−q > 12 ,
+which in turn implies that κ > 12 and 3b does not exist. As such, similar to the baseline
+economy, 3b is an equilibrium at most in the range κ ≤ κ < 12 .
+
+Network structures 3c In 3c both I banks lose scale when they have an investment
+opportunity. There are three possible deviations. First, both I banks could exante be better
+off adding eI1 I2 and eI2 I1 even when κ < 1. However, this is not a viable deviation when
+κ < 1, because in the interim period, when only investment opportunity i is realized, lending
+over eIj Ii violates the participation constraint of Ij and will not happen, so eIj Ii is never
+traversed and the above is not a viable deviation when κ < 1.
+    The second candidate deviation to 3a is ruled out by the same argument as above.
+    There is a third possible deviation: N I2 , I2 and I1 jointly deviate, break eN I2 I2 , and add
+eN I2 I1 and eI1 I2 . The first necessary condition is that adding eI1 I2 must be a viable deviation,
+which requires κ < 21 . If so, I1 and N I2 gain. I2 incentives are ambiguous because in 3d, I2
+does not get to invest when I1 get an opportunity, but gets to invest 2 units when I1 does
+not.
+
+                                VIc2 = (1 − q)VI + q[p(VI + (R − D))]
+                                                                                            −1
+For the latter deviation to happen we need VIc2 < VId2 , which holds if q < q̄ = 2 − (1−p)V
+                                                                                     (1−α)X
+                                                                                           I
+                                                                                                 .
+           1
+Note that 2 < q̄ < 1.
+  35
+    Beyond 3d, deviating to 3e is also possible but the former deviation is viable whenever the latter is, so
+there is no need to consider the latter.
+
+                                                     22
+Efficiency Efficiency of network structure 3a follows the exact same argument as Propo-
+sition 1.
+
+
+
+
+                                          23
+

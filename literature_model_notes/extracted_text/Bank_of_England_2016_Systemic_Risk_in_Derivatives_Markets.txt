@@ -1,0 +1,1397 @@
+Financial Stability Paper No. 38 – July 2016
+Systemic risk in derivatives markets:
+a pilot study using CDS data
+
+Robleh Ali and Nick Vause, Bank of England and
+Filip Zikes, Federal Reserve Board of Governors
+Financial Stability Paper No. 38 – July 2016
+
+Systemic risk in derivatives
+markets: a pilot study using
+CDS data
+Robleh Ali and Nick Vause, Bank of England and
+Filip Zikes, Federal Reserve Board of Governors
+
+The authors are grateful to Celso Brunetti, David Murphy, Tomohiro Ota, John Tanner and
+Graham Young as well as participants at Bank of England seminars and the Isaac Newton
+Institute workshop on Systemic Risk: Models and Mechanisms for helpful comments.
+
+
+
+
+robleh.ali@bankofengland.co.uk
+International Directorate, Bank of England, Threadneedle Street, London EC2R 8AH
+nicholas.vause@bankofengland.co.uk
+International Directorate, Bank of England, Threadneedle Street, London EC2R 8AH
+filip.zikes@frb.gov
+Filip Zikes, Office of Financial Stability Policy and Research, Board of Governors of the
+Federal Reserve System, Washington DC 20551, United States
+
+The views expressed in this paper are those of the authors, and are not necessarily those of
+the Bank of England or the Federal Reserve. This paper was finalised on 8 July 2016.
+
+© Bank of England 2016
+ISSN 1754–4262
+Contents
+
+Summary                                                             3
+
+1         Introduction                                             4
+
+2         Related work                                              5
+
+3         Data description and preliminaries                       6
+3.1       Transactions data                                        6
+3.2       Quote data                                               7
+
+4         Networks and systemic risk measurement                    7
+
+5         Results                                                   9
+5.1       Gross notional amounts                                    9
+5.2       Net notional amounts                                     11
+5.3       Current exposures                                        13
+5.4       Potential changes in current exposures                   14
+5.5       Potential changes in exposures/initial margins           16
+
+6         Conclusion                                               17
+
+Appendix Valuation of CDS positions and modelling of CDS spreads   18
+
+References                                                         20
+                                                                    Financial Stability Paper July 2016                 3
+
+
+
+
+Systemic risk in derivatives markets:
+a pilot study using CDS data
+Robleh Ali and Nick Vause, Bank of England and Filip Zikes, Federal Reserve Board of Governors(1)
+
+
+
+In this paper, we draw on network analysis and a sample of derivatives data from a trade repository to demonstrate
+how the systemic importance of derivatives market participants may be measured. As trade repository data become
+more comprehensively available to authorities, the same measures could be applied more broadly. We consider the
+importance of market participants both to the smooth functioning of derivatives markets and in terms of their
+potential contribution to financial distress. In relation to market functioning, we study some measures that take into
+account only immediate counterparty positions and others that consider the whole counterparty network of
+positions. In some cases, the network of positions beyond immediate counterparties makes a significant difference to
+the rank ordering of the systemic importance of institutions. This means it is important for authorities responsible for
+financial stability to have access to data beyond the counterparty positions of institutions in their own jurisdictions.
+In relation to financial distress, we highlight the importance of identifying institutions which may contribute to
+liquidity strains, as increasing collateralisation of counterparty exposures will diminish credit risk but could at times
+sharply raise demand for liquid assets to post as collateral.
+
+The views expressed in this paper are those of the authors and not necessarily those of the Bank of England, the
+Federal Reserve or any of their committees.
+
+
+
+
+(1) Filip Zikes worked on the paper while at the Bank of England.
+4                                                                    Financial Stability Paper July 2016
+
+
+
+
+1     Introduction                                                   implies that not all market participants can be exposed
+                                                                     symmetrically to the same shocks, there may at times exist
+                                                                     subsets of counterparties with highly correlated books. These
+The goal of macroprudential regulation is to reduce systemic
+                                                                     common exposures to market and liquidity risk thus need to
+risk. Some indicators of systemic risk such as aggregate
+                                                                     be carefully assessed.
+leverage in the financial system already exist. These are based
+on aggregating data from individual institutions. But the
+                                                                     In this paper we examine all of these different views of the
+financial system is a network built up from the individual
+                                                                     financial network and the associated credit, liquidity and
+transactions undertaken by its participants, and these
+                                                                     market risks. We use granular data on the UK credit default
+participants bring more or less risk to the system depending on
+                                                                     swap (CDS) market to reconstruct monthly snapshots of
+their activity and position in this network. This implies that
+                                                                     market participants’ derivatives holdings between 2009
+successful macroprudential regulation has to be informed by
+                                                                     and 2011. We focus on UK single-name CDS because the
+indicators of systemic risk based on the structure of the
+                                                                     Bank of England’s regulatory mandate allows us to obtain the
+financial system, taking into account the interconnectedness
+                                                                     full set of transactions occurring in this market. We start by
+and complex relationships between financial institutions
+                                                                     studying the network defined by the gross notional amount of
+(Haldane (2009) and Yellen (2013)). This paper addresses how
+                                                                     outstanding bilateral CDS contracts. This measure shows the
+granular data on derivatives transactions can be used to
+                                                                     largest market participants, typically the main dealers. We
+measure which participants are systemically important to the
+                                                                     then look at the net notional positions (bilaterally netted
+functioning and stability of a particular derivatives market.
+                                                                     positions of all CDS transactions), which measure the
+                                                                     importance of institutions in facilitating risk transfer. These
+The systemic importance of a financial institution can be            institutions bear corresponding amounts of risk, so
+calculated in several ways from the same set of data by giving       judgements should be formed as to whether they are able to.
+weight to different factors, thereby creating multiple ‘views’ of    These judgements need to be supported by other supervisory
+the financial system. Each view can help to inform a                 data such as capital and liquidity buffers, but we show how
+macroprudential regulator’s judgement of which institutions          network analysis can add a previously unavailable layer of
+are vulnerable to particular risks and where in the system           information. We then mark to market the value of positions
+additional resources may be required. Traditionally, the main        using CDS quotes and examine the resulting network of
+focus has been on networks of direct exposures between               exposures. If a market participant defaulted, any
+counterparties arising from unsecured lending positions              counterparties exposed to this institution could incur losses on
+(Elsinger, Lehar and Summer (2006)). These networks help             these exposures. Finally, we examine potential future
+shed light on the amount of counterparty credit risk in the          exposures and simulate collateral flows resulting from changes
+financial system, the systemic importance of individual              in the values of these exposures.
+institutions, and the likelihood and severity of contagion
+triggered by a default of a financial institution in the network.    In summary, we find that both gross and net notional values of
+                                                                     credit protection correlate highly with certain measures of
+Counterparty credit risk is, however, not the only source of         systemic importance, notably ‘eigenvector centrality’. This is
+contagion and systemic risk in the financial system. Ongoing         helpful where authorities do not have access to data on the
+regulatory reforms of over-the-counter derivatives markets           whole financial network but only to the bilateral positions of
+aim at reducing counterparty credit risk by mandating central        institutions under their jurisdiction. In other cases, notably
+clearing and introducing margin requirements for                     ‘betweenness centrality’, however, gross and net notional
+non-centrally cleared transactions (FSB (2013)), but new             values of credit protection correlate less highly with measures
+collateral requirements could also increase liquidity risk. It is    of systemic importance. It is therefore important to be able to
+therefore equally important to develop a good understanding          distinguish the reasons why an institution can be systemically
+of the potential future exposures arising from the current           important. Broadly speaking these can be put in two
+network of bilateral derivatives positions, and estimate             categories: systemically important in relation to market
+potential collateral calls associated with changes in the value      functioning; and systemically important in relation to how
+of these positions. Constructing a network of potential future       much damage an institution can inflict on others. This means
+collateral flows may help regulators identify financial              an institution could be deemed systemically important
+institutions vulnerable to liquidity risk and respond early to       because it intermediates a large number of trades and thus
+potential liquidity stresses.                                        helps to keep the market functioning smoothly or because the
+                                                                     positions it maintains impose credit risk or potential liquidity
+Additionally, systemic vulnerabilities may also exist when           strains on its counterparties.
+some institutions are exposed to common shocks due to
+overlapping asset holdings, giving rise to a network of ‘indirect’   Clearly, the data we analyse in this paper represent a relatively
+exposures. Although the zero-sum game nature of derivatives          small subset of the total derivatives market and derivatives
+                                                                   Financial Stability Paper July 2016                                                    5
+
+
+
+
+markets are only a subset of broader financial markets. As         counterparties. Allen, Babus, and Carletti (2012) compare
+trade repository data become more widely and readily               networks in which institutions have either similar or dissimilar
+available, however, we could apply the methods we have             portfolios, studying both liquidity and solvency risks in these
+developed for CDS trades to construct network views across         networks.
+the full range of derivatives. We therefore consider the
+methods we have developed for this paper to have potentially       The empirical literature closest to our work focuses on
+much wider application, especially as the availability of          the structure and stability of networks of CDS positions.
+derivatives data increases with the advent of the European         This includes Brunnermeier, Clerk and Scheicher (2013),
+Market Infrastructure Regulation reporting requirement and as      Clerc et al (2013) and Peltonen, Scheicher and Vuillemey
+international authorities seek to share their respective data.     (2013), which study the network of CDS positions using
+                                                                   transactional data for the European market. While the
+Over time, we will also be able to add information on              analysis in these papers covers a larger segment of the
+collateral backing the derivatives exposures and other             CDS market than our study, they focus on networks of
+supervisory data to increase the sophistication of the systemic    bilateral positions expressed in terms of notional amounts, so
+stress tests we run. How a shock propagates around the             only some forms of systemic risk are studied. Using similar
+financial system also depends on additional exposures such as      data, Duffie, Scheicher and Vuillemey (2014) estimate the
+secured and unsecured interbank lending, as well as the size of    impact on collateral demand of new margin and clearing
+banks’ capital and liquidity buffers. Our long-term objective is   practices and regulations.
+to create an increasingly sophisticated picture of the financial
+system which can be used to inform the judgement of                Besides the papers that use data on bilateral positions in
+macroprudential regulators.                                        derivatives, several studies employ balance sheet data
+                                                                   together with various network reconstruction methods to
+                                                                   estimate the bilateral positions and then perform some form
+The rest of the paper is organised as follows. Section 2
+                                                                   of systemic risk analysis. Giansante, Markose and
+discusses related literature. Section 3 describes the data we
+                                                                   Shaghaghi (2012) reconstruct the US CDS market network
+have used and reports some summary statistics for the
+                                                                   and identify systemically important institutions; the
+CDS market during our sample period. Section 4 introduces
+                                                                   Macroeconomic Assessment Group on Derivatives (2013)
+the relevant methodology and concepts that we apply to the
+                                                                   looks at the whole derivatives market using similar
+data. Section 5 reports our empirical results. Section 6
+                                                                   methodology, as does Markose (2012). Peltonen and
+concludes with a summary and suggestions for future work.
+                                                                   Vuillemey (2013) develop a stress-test model for the
+Technical details are contained in the appendix.
+                                                                   sovereign CDS and bond market and apply it to a group of
+                                                                   major European banks.
+2     Related work
+                                                                   Our paper is also related to a number of recent papers that
+Our paper is broadly related to relatively recent theoretical      infer the systemic importance of financial institutions from
+and empirical work on financial networks and systemic risk.(1)     market prices of equity, debt or derivatives, rather than from
+The seminal contributions of Allen and Gale (2000) and             direct interbank exposures data. Bisias et al (2012) provide a
+Freixas, Parigi and Rochet (2000) show that a more                 survey of the existing systemic risk analytics and their various
+interconnected financial system is more robust since it allows     applications. In the context of credit derivatives, Oh and
+individual banks to better diversify risks. Others, including      Patton (2013) propose a dynamic time-series model for
+Vivier-Lirimonty (2006) and Blume et al (2011) find the            large cross-sections of credit spreads and measure
+opposite, that higher interconnectedness increases the             systemic risk as the joint probability of distress implied by the
+likelihood of contagion. Recently, Acemoglu, Ozdaglar and          model. Billio et al (2014) use econometric methods to
+Tahbaz-Salehi (2013) try to reconcile this conflicting evidence    construct networks of linkages between financial institutions
+by building a framework in which financial networks may be         implied by credit spreads and study the network properties
+‘robust yet fragile’ depending on the scale of the shock. They     over time.
+find that while more-connected networks may be better able
+to cope with small shocks, highly connected networks may be        Finally, our approach to monitoring systemic financial risk is
+more prone to contagion when hit by a large shock.                 closely related to the 10-by-10-by-10 approach of
+                                                                   Duffie (2011). In this paper, Duffie suggests studying the
+Moving beyond the arguably stylised theoretical models             impact of ten stress scenarios on ten core financial
+discussed above, Gai, Haldane and Kapadia (2011) and Cont,         intermediaries and, in each case, identifying the ten most
+Moussa and Santos (2013), among others, study how
+contagion propagates in networks where financial institutions
+                                                                   (1) For a more comprehensive review of the literature on networks in finance in general,
+are heterogeneous in terms of their size and number of                 see Allen and Babus (2009).
+6                                                                                                          Financial Stability Paper July 2016
+
+
+
+
+Chart 1 Summary statistics on the UK single-name CDS market
+        Notional amounts outstanding                                                              Counterparties and connectivity
+
+        € billions                                                        € billions                                                                           Per cent
+800                                                                                    40   400                                                                           4.0
+                                                                                                                                    Number of counterparties
+700                                                                                    35   350                                      (left-hand scale)                    3.5
+                     Gross notional (left-hand scale)
+
+600                                                                                    30   300                                                                           3.0
+
+500                                                                                    25   250                                                                           2.5
+
+400                   Net notional (right-hand scale)                                  20   200                                      Connectivity                         2.0
+                                                                                                                                      (right-hand scale)
+300                                                                                    15   150                                                                           1.5
+
+200                                                                                    10   100                                                                           1.0
+
+100                                                                                     5    50                                                                           0.5
+
+    0                                                                                  0     0                                                                            0.0
+           Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.                               Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.
+                  2009                  10                   11                                             2009                  10                   11
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+
+
+
+important counterparties with whom the core intermediaries                                                 The left panel of Chart 1 shows the gross and net notional
+make profits and losses. Although we do not consider ten                                                   amounts outstanding in our sample of UK single-name CDS.
+stressful scenarios, we do stress test the financial network,                                              The gross notional amount decreased from €640 billion to
+with a particular focus on the largest 16 dealers (who we will                                             €540 billion between 2009 and 2011, while the net notional
+refer to as the ‘G16 dealers’), who are core intermediaries in                                             amount outstanding decreased from €26.5 billion to
+the over-the-counter (OTC) derivatives markets.                                                            €24.5 billion. The ratio of gross to net notional was quite
+                                                                                                           stable during the same period, fluctuating between 3.5%
+3            Data description and preliminaries                                                            and 4.5%.
+
+This section describes the two sources of data used in the rest                                            In the right panel of Chart 1 we plot the time series of the
+of the paper and provides a brief overview of the size and                                                 number of counterparties with outstanding CDS positions and
+evolution of the UK CDS market between 2009 and 2011 in                                                    the connectivity of the network of bilateral CDS positions.
+terms of notional amounts and market values outstanding.                                                   The latter is defined as the ratio of links between
+                                                                                                           counterparties to the total number of possible links. This
+3.1 Transactions data                                                                                      metric does not take into account the size of the positions.
+Our main source of data is the Trade Information Warehouse                                                 We find that during our sample period the number of
+(TIW) of the Depository Trust & Clearing Corporation (DTCC)                                                counterparties in the network increase from around 300
+from which we obtain all transaction records for selected                                                  to 350. At the same time the connectivity of the network
+UK single-name CDS contracts for the period 2009–11. These                                                 dropped roughly from 3% to 2%. Thus, while the network
+records include so-called price forming transactions, such as                                              grew in terms of the number of counterparties, it became
+new trades, terminations and assignments, as well as                                                       relatively sparser.
+non-price-forming transactions such as those resulting from
+trade compressions, delta-neutral auctions and novations to                                                Finally, in Chart 2, we plot the so-called degree distribution.
+central counterparties. Benos, Wetherilt and Zikes (2013)                                                  This is defined as the distribution of the number of links that
+provide a thorough description of these transaction reports                                                the nodes in the network possess. We calculate for each node
+and investigate the structure and dynamics of trading in the                                               the number of counterparties from which the node bought
+UK single-name CDS market in detail.                                                                       CDS protection (in-degree) and the number of counterparties
+                                                                                                           to which the node sold CDS protection (out-degree). The
+In this paper, we use the transactional reports from DTCC TIW                                              chart shows that the network is roughly scale-free. That is, its
+to reconstruct monthly snapshots of outstanding                                                            degree distribution follows a power law: most of the parties in
+CDS positions starting in January 2009 and ending in                                                       the network have a small number of counterparties but a few
+December 2011. We focus on senior CDS contracts                                                            have a large number of trading relationships. Scale-free
+denominated in euros as these constitute the vast majority of                                              networks would generate linear plots in Chart 2. The few
+trading in UK single-name CDS, and restrict our sample to the                                              parties with many trading relationships are the major dealers
+largest 66 reference entities. This choice is determined by the                                            who intermediate the vast majority of trading in CDS (Benos,
+availability of good-quality CDS quotes that we use for                                                    Wetherilt and Zikes 2013).
+marking to market the CDS positions.
+                                                                                                                Financial Stability Paper July 2016                                 7
+
+
+
+
+Chart 2 Degree distribution in the UK single-name CDS market (as of June 2009)
+In degree                                                                                     Out degree
+                                             Per cent of market participants(a)                                                          Per cent of market participants(a)
+                                                                                  100                                                                                         100
+
+
+
+
+                                                                                   10                                                                                          10
+
+
+
+
+                                                                                    1                                                                                           1
+
+
+
+
+                                                                                  0.1                                                                                         0.1
+                                                                                   0                                                                                           0
+     0               50            100                  150               200                   0                50               100               150              200
+                          Number of counterparties                                                                       Number of counterparties
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+(a) Logarithmic scale.
+
+
+
+
+Chart 3 Market value of UK single-name CDS and its drivers
+     Outstanding market value                                                                 CDS spreads(a)
+     € billions                                                            € billions                                                                          Basis points
+60                                                                                      3.0                                                                                   800
+
+               Gross market value                                                                                                                                             700
+50              (left-hand scale)                                                       2.5            75th percentile
+                                                                                                                                                                              600
+
+40                                                                                      2.0
+                                                                                                                                                                              500
+
+30                                                                                      1.5                    Median of sample                                               400
+
+                                                                                                                                                                              300
+20                                                                                      1.0
+                                                                                                                                                                              200
+                          Net market value
+10                         (right-hand scale)                                           0.5
+                                                                                                                                                                              100
+                                                                                                                                                      25th percentile
+ 0                                                                                      0.0                                                                                     0
+         Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.                           Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.
+                   2009                 10                  11                                           2009                 10                  11
+
+Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+
+(a) End-of-day five-year par CDS spreads.
+
+
+
+3.2 Quote data                                                                                                  4 Networks and systemic risk
+We augment the CDS trade-level positions data with
+                                                                                                                measurement
+end-of-day par CDS spreads obtained from Markit. This allows
+us to mark to market the positions at any given point in time
+                                                                                                                Network theory has its roots outside finance but has
+(see the appendix for details) and to simulate forward the
+                                                                                                                developed useful measures of systemic importance which can
+evolution of the mark-to-market values.
+                                                                                                                be adapted to our purposes. Newman (2010) sets out many
+                                                                                                                different methods in a textbook treatment. Not all of these
+Chart 3 shows the gross and net market values of outstanding
+                                                                                                                methods are suitable in the context of financial networks and
+CDS contracts in our sample. These values declined
+                                                                                                                we therefore focus here only on those that have a
+dramatically between 2009 and 2011. As the right panel of
+                                                                                                                straightforward and intuitive economic interpretation.
+the chart indicates, the decline in market values was largely
+driven by a market-wide contraction in CDS premia during this
+                                                                                                                The simplest metric is based on link counting and is known as
+period. As for notional amounts, the ratio of net to gross
+                                                                                                                degree centrality. This gives a very basic measure of systemic
+market value remained relatively stable over time, fluctuating
+                                                                                                                importance derived from the network structure but applies no
+between 4% and 5%. This reflects a large and fairly constant
+                                                                                                                weight to the links, only registering whether a link exists
+proportion of contracts having offsetting positive and negative
+                                                                                                                between two nodes at all. Degree centrality is an important
+values for their holders.
+                                                                                                                concept because it is the foundation for other methods which
+                                                                                                                differ according to how they weight links. Even in a system
+8                                                                   Financial Stability Paper July 2016
+
+
+
+
+where all links are fundamentally identical (for example on the     losses in a systemic stress. Correspondingly, left eigenvector
+web) it is possible to weight links according to the systemic       centrality measures the extent to which nodes are pointing
+importance of the node they connect to, meaning that a link         towards a lot of important nodes that themselves point to a
+from a more systemically important node will carry more             lot of important nodes and so on (large out-strength). Left
+weight.                                                             eigenvector centrality therefore measures the extent of
+                                                                    damage that the failure of a node inflicts on the rest of the
+An approach taken on the web is to assess the systemic              network.
+importance of a node by reference to the importance of the
+nodes it is connected to. In this case, it is possible to become    But the net strength and eigenvector centralities of a node are
+systemically important either by having links to a large            not the only factors to take into consideration when
+number of nodes or by having a smaller number of links to           considering the stability of a network. A node may have low
+nodes which themselves are systemically important. This is          net strength and even be relatively non-central in the
+captured by eigenvector centrality. The most widely used            eigenvector sense, but it could still have a great deal of
+application of this concept is Google’s PageRank which              business flow through it. This helps to connect the ultimate
+determines the value of links according to where they came          buyers and sellers in the market, which makes the node
+from. The PageRank of a webpage reflects the reality that one       important to the functioning and liquidity of that market. This
+link from the BBC’s website will likely generate more traffic       feature is captured by betweenness centrality and is calculated
+than many links from a large number of small blogs.                 as the fraction of shortest paths between all pairs of nodes in
+                                                                    the network that pass through the node of interest.
+Link direction is a key concept for certain networks. Taking the    Newman (2005) extends this basic betweenness measure by
+PageRank example, what matters is that an important website         considering essentially all paths, though he assigns higher
+links to you, not the reverse. In derivatives networks, direction   weight to the shorter ones. As his measure is based on
+is determined by whether an entity is a buyer or a seller.          random walks from one node to the other, he calls his
+Different views of the network can be derived from the same         measure random walk betweenness. Newman’s measure is
+data set depending on whether sales or purchases are of             particularly appealing in the context of over-the-counter
+interest.                                                           markets, where contracts pass through the inter-dealer
+                                                                    network several times before finding its ultimate
+The concepts of degree and eigenvector centrality are easily        counterparties, and there is no reason to assume that these
+extended to weighted directed networks, which we focus on in        intermediation chains necessarily run along shortest paths.(1)
+this paper. In a derivatives network, a pair of nodes can have
+two links, one for long positions and one for short positions,      Chart 4 illustrates the concepts of systemic importance for a
+with the links weighted according to the size of these              stylised network of banks. In this network, bank 10 has the
+positions. For each pair of nodes, we define the net bilateral      highest number of links with other banks in the network, and
+position as the difference between the short and long positions     hence the highest degree centrality. Although bank 4 has a
+outstanding between the two nodes. Summing up for a given           lower number of connections than bank 10, it turns out to be
+node all the long positions is then the weighted-network            connected to banks that are themselves connected to
+equivalent to in-degree and is called in-strength, while            important banks in the network. This bank has the highest
+summing up all the net short positions is equivalent to             eigenvector centrality score. Finally, bank 8 gets the highest
+out-degree and is called out-strength. The difference between       betweenness centrality score as it lies on many paths
+in-strength and out-strength is the so-called net strength and      connecting different pairs of nodes in the network.
+represents the multilaterally netted position of a given node
+(Brunnermeier, Clerk and Scheicher (2013)).                         Given the various centrality scores of individual nodes, we can
+                                                                    further examine the network by using the Gini coefficient
+Turning to eigenvector centrality in directed weighted              approach. In this approach, the Gini coefficient is applied to
+networks, note that in this case two eigenvectors exist — left      the distribution of centrality scores and captures the extent to
+and right — and hence two measure of eigenvector centrality         which a network is susceptible to dislocation if a small number
+can be constructed. In the context of CDS, for example, right       of large nodes failed. The distribution of the centrality scores
+eigenvector centrality could relate to credit protection            for all the nodes in the network can give a useful insight into
+purchases and left eigenvector centrality could relate to credit
+protection sales. Right eigenvector centrality identifies nodes
+that have a lot of important links pointing towards them (large     (1) Indeed, new contracts form between counterparties with fixed probabilities that
+                                                                        reflect outstanding contract volumes along the alternative links from each node.
+in-strength) from nodes that themselves have a lot of                   One might think of these probabilities as reflecting the relative likelihoods of
+                                                                        potential counterparties offering the best price at the moment of trading. However,
+important links pointing towards them and so on. In a                   we were not able to compute this centrality measure, as it applies only to networks
+network of exposures, for example, nodes that are central in            in which every institution buys and sells at least some strictly positive amount. In
+                                                                        the UK CDS network, some institutions had only sold protection and others had only
+the right eigenvector sense are those nodes that suffer large           bought it, and the random walks through the network got stuck at these nodes.
+                                                                                                  Financial Stability Paper July 2016                                                               9
+
+
+
+
+Chart 4 Illustration of centrality measures                                                       Chart 5 Gross credit protection on UK reference entities
+A hypothetical network                                  Centrality measures                       bought and sold by the largest 40 market participants(a)
+                    1                                    Node    Degree Eigenvector Betweenness
+                                          2                  1      3         0.289    0.165
+                             4
+                                                            2       4         0.363    0.185
+          3                                                 3       2         0.181    0.203
+                    6
+                                               5            4       6         0.468    0.285
+18
+                                                            5       3         0.307    0.153
+                                 7
+               8                                            6       4         0.355    0.26
+                                                            7       5         0.43     0.288
+                                                            8       4         0.274    0.609
+               9
+                                                            9       5         0.131    0.375
+                                                           10       7         0.117    0.466
+     14
+                                     16                     11      3         0.06     0.198
+                                                           12       3         0.054    0.257
+               10                                          13       3         0.044    0.435
+                                                           14       3         0.071    0.21
+15                               13                        15       2         0.046    0.146
+                                                           16       3         0.075    0.207
+          11            12                17               17       2         0.011    0.389
+                                                           18       1         0.032    0.105
+                                                   19      19       1         0.003    0.224
+
+
+
+the structure of the network as a whole. For example, if
+betweenness centrality scores are roughly equal this means
+that the network is not reliant on a small number of nodes for                                    Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+intermediation and losing a few large nodes would not cause it                                    (a) CCP coloured in purple, dealers in green and end users in orange. Arrows point to buyers of
+                                                                                                      protection.
+to dislocate. Conversely if there is an unequal distribution of
+betweenness centrality scores this suggests that the network                                      dealers, but typically a relatively small number of them. Note
+would suffer greater disruption if the most systemically                                          that to ensure anonymity of the counterparties in the chart,
+important nodes were to fail.                                                                     the date of the data is not reported and the nodes have been
+                                                                                                  drawn with common sizes, rather than reflecting the
+5             Results                                                                             magnitudes of outstanding positions.
+
+Our results are derived from a number of different networks                                       This market structure is also reflected in Chart 6. It shows
+related to counterparty positions in UK CDS. Sections 5.1                                         each dealer in the network holding protection-bought and
+and 5.2 respectively study networks of gross and net credit                                       protection-sold positions with virtually every other dealer,
+protection bought and sold, where the latter allows bought                                        while only around one fifth of the potential linkages between
+and sold positions in the same contracts with the same                                            dealers and end users were actually used.
+counterparties to offset. Sections 5.3 to 5.5 then study
+networks of exposures, which relate to the market values of
+                                                                                                  Chart 6 Ratio of the number of actual links to possible
+positions between counterparties. These focus respectively on                                     links in the network of gross credit protection traded on
+current exposures, changes in exposures and potential future                                      UK reference entities(a)
+changes in exposures.                                                                                                                                                       Per cent
+                                                                                                                                                                                       100
+                                                                                                       D2D
+5.1           Gross notional amounts
+The network of gross outstanding credit protection sales and                                                                                                                           80
+
+purchases reflects much about the way the CDS market
+functions. Hence, analysis of this network can help to identify                                                                   D2C                                                  60
+
+the participants in the market who are most crucial to its
+smooth operation.                                                                                                                                                                      40
+
+                                                                                                       D2E
+Our analysis begins with a map of this network for the                                                                                                                                 20
+40 market participants holding the largest gross outstanding
+volumes of credit protection bought and sold (Chart 5). This
+                                                                                                                                                                                          0
+reveals a highly interconnected core of dealers and a periphery                                    Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.
+                                                                                                             2009                 10                 11
+of end users who hold positions with dealers in the core. For
+                                                                                                  Sources: Depository Trust & Clearing Corporation and Bank calculations.
+simplicity, the map does not include end users with smaller
+                                                                                                  (a) Broken down into dealer-to-dealer (D2D) links, dealer-to-end-user (D2E) links and
+positions. These institutions also hold their positions with                                          dealer-to-CCP (D2C) links.
+10                                                                                              Financial Stability Paper July 2016
+
+
+
+
+Table A Gross purchases and sales of credit protection on UK reference entities by individual market participants and their centrality in
+this network (as of end-2011)
+Party               Gross bought              Party                       Gross sold    Party         Right       Party                      Left    Party   Betweenness
+                       (€ billion)                                        (€ billion)           eigenvector                           eigenvector               centrality
+                                                                                                  centrality                            centrality
+
+Top five dealers
+1                               62.0          1                                 58.0    1              0.40       1                          0.38    1               0.23
+2                               47.9          2                                 53.1    2              0.35       2                          0.37    2               0.20
+3                               47.3          3                                 50.2    3              0.33       3                          0.35    3               0.16
+4                               35.8          4                                 37.3    5              0.26       5                          0.26    6               0.12
+5                               35.5          5                                 35.6    4              0.25       4                          0.24    4                0.11
+
+Top five end users
+1                                6.5          1                                 10.2    1              0.08       1                          0.08    8               0.16
+2                                 5.2         2                                   5.1   2              0.05       2                          0.04    9               0.07
+3                                3.3          3                                  4.0    3              0.04       3                          0.04    10              0.06
+4                                 2.7         5                                  3.8    4              0.04       5                          0.03    11              0.06
+5                                 1.9         6                                  3.3    5              0.03       7                          0.03    12              0.04
+
+Dealers                        441.7                                          438.4
+Per cent of total               92.2                                            91.5
+Non-dealers                     37.5                                            40.8
+Per cent of total                 7.8                                            8.5
+Total                         479.2                                            479.2
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+
+
+
+This core-periphery structure reflects a key aspect of CDS                                      help to identify the institutions that are most crucial to this
+market functioning whereby dealers intermediate the trading                                     functioning (Table A).
+requirements of end users. A dealer may, for example, sell
+credit protection to a client. In doing so, the dealer would                                    The first and most straightforward of these indicators are the
+become exposed to the risk that the reference entity may                                        gross volumes of credit protection bought and sold by
+default. However, the dealer may subsequently offset this risk                                  individual institutions. The table shows that dealers
+by buying protection in the interdealer market. Another                                         accounted for over 90% of the market on both of these
+dealer may be keen to sell protection if they held the opposite                                 measures, with the top five dealers accounting for almost half.
+position, having previously bought credit protection from a                                     This reflects the numerous trades in the interdealer market
+client. Alternatively, several dealers may be willing to sell                                   that often follow a trade with an end user as the underlying
+relatively small amounts of credit protection, dispersing the                                   risk gets dispersed. Conversely, the largest end users had
+default risk across multiple dealers.                                                           much smaller positions. But, like the dealers, these
+                                                                                                institutions (which include large non-dealer banks and hedge
+Chart 6 also shows many dealers holding positions with a                                        funds) held positions in both sold protection and bought
+central counterparty (CCP). Since the 2008 global                                               protection. Although not reported in Table A, smaller end
+financial crisis, when dealers incurred losses on bilateral                                     users held more unbalanced positions, having either mainly
+OTC derivatives exposures, they have increasingly cleared                                       bought or mainly sold credit protection.
+their trades with a CCP. This involves replacing contracts
+between protection buyers and sellers with an equivalent                                        These patterns are reflected in left and right eigenvector
+contract between the buyer and a CCP and another equivalent                                     centrality scores. Institutions get high left eigenvector
+contract between the same CCP and the seller. Regulatory                                        centrality scores if they have sold a lot of credit protection to
+plans to mandate clearing of certain types of OTC derivatives                                   high scoring institutions, which have in turn sold a lot of credit
+further supported this development. As a result, the                                            protection to high scoring institutions, and so on. Right
+proportion of potential links between dealers of UK CDS and                                     eigenvector centrality scores are determined in the same way
+the CCP in this market that were populated by actual sales                                      except with purchases of credit protection. As for gross sales
+and purchases of credit protection increased from around 40%                                    and purchases of protection, left and right eigenvector
+in late 2009 to over two thirds by the end of 2011.                                             centrality scores are much larger for dealers than for end
+                                                                                                users, with similar proportional differences between these two
+Given that the CDS market functions through dealers who                                         types of market participant. This is because the outstanding
+accommodate client trades and disperse the resulting risk in                                    gross positions of end users are almost completely held with
+the interdealer market, we next present some metrics that                                       dealers and the majority of dealers’ outstanding gross
+                                                                                                                       Financial Stability Paper July 2016                                            11
+
+
+
+
+Chart 7 Rank correlations between indicators of importance of participants in the market for credit protection on
+UK reference entities(a)
+All participants                                                                               G16 dealers
+                                                                 Rank correlation                                                                               Rank correlation
+                                                                                     1.0                                                                                            1.0
+                                                                                                                            GB-RE
+                                                            GB-RE
+         GS-LE                                                                       0.8                                                                   GS-LE                    0.8
+
+
+                                                                                     0.6                                                                                            0.6
+
+
+                                                                                     0.4                                                                                            0.4
+                                                                  GB-BC
+
+                                                                                     0.2                                            GS-BC                                           0.2
+                                                                       GS-BC
+                                                                                     +                                                                                              +
+                                                                                                                       GB-BC
+                                                                                     0.0                                                                                            0.0
+
+                                                                                     –                                                                                              –
+                                                                                    0.2                                                                                             0.2
+ Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.                                     Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.
+           2009                 10                  11                                                     2009                 10                  11
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+(a) The indicators of importance are gross notional amounts bought (GB) and sold (GS) as well as left eigenvector (LE) and right eigenvector (RE) centrality and betweenness centrality (BC) in the
+    network of gross outstanding UK CDS positions.
+
+
+positions are held with other dealers. Hence, the network                                                              outstanding positions across the network, it is important that
+structure beyond immediate counterparties does not vary                                                                international authorities continue their efforts to combine
+significantly across institutions. Indeed, these connections                                                           data from trade repositories across the globe.
+only modestly affect the rank ordering of institutions
+compared with those based only on gross credit protection                                                              While the above helps us to identify the institutions that are
+traded with immediate counterparties (Chart 7).                                                                        most important to the smooth functioning of a particular
+                                                                                                                       OTC derivatives market, it remains difficult to judge how the
+This is helpful from one point of view. At present authorities                                                         reliance of a market on its key participants varies over time or
+often cannot compute left and right eigenvector centralities as                                                        how this reliance compares across markets. Gini coefficients
+these measures require data on outstanding positions across                                                            can help in this regard by measuring the degree to which the
+the whole network. Instead, they can typically only access                                                             importance of participants in a market — whether measured in
+data on positions involving institutions in their jurisdiction.                                                        terms of gross outstanding positions, eigenvector centrality or
+The eigenvector centrality measures in Table A and Chart 7                                                             betweenness centrality — is concentrated. A market in which
+are an exception, constructed from the complete network of                                                             all participants were of roughly equal importance would have
+positions in CDS on UK reference entities, which                                                                       a Gini coefficient close to zero, whereas a market in which a
+UK authorities can access. However, by collecting data on                                                              small number of participants had much higher importance
+gross outstanding credit protection, it seems that authorities                                                         scores than the others would have a Gini coefficient close to
+can proxy these richer eigenvector centrality metrics.                                                                 one. Chart 8 shows Gini coefficients based on the different
+                                                                                                                       measures of importance. Each of these coefficients increased
+In contrast, Table A and Chart 7 show that the rank orderings                                                          a little over the three-year sample period, suggesting the
+of institutions based on betweenness centrality are quite                                                              UK CDS market became slightly more reliant on key
+different to those based on gross outstanding credit                                                                   participants during that time.
+protection or eigenvector centrality. Note that there is only
+one set of betweenness centrality scores (no ‘left’ and ‘right’                                                        5.2 Net notional amounts
+versions) in these figures since any chain that channels                                                               The network of net outstanding credit protection sales and
+protection sales in one direction must channel protection                                                              purchases summarises how the CDS market redistributes
+purchases in the other direction. Nevertheless, betweenness                                                            credit risk. The net notional amount of credit protection
+centrality adds valuable information as it identifies institutions                                                     bought by one institution from another is simply the
+that act like a bridge between clusters within a network. For                                                          difference between the gross amounts bought and sold by the
+example, if in the global CDS market a cluster of US firms had                                                         first institution with the second. By taking these offsetting
+traded credit protection on US reference entities and a cluster                                                        positions into account, net notional amounts show the
+of European firms had traded protection on European                                                                    volumes of risk transfer that have taken place.
+reference entities then large international dealers might bridge
+the two clusters, facilitating the diversification of regional                                                         Transfer of risk to parties better able to bear it is a valuable
+credit risk. Hence, betweenness centrally would ideally be                                                             economic service. Institutions that provide this service in
+computed as a separate indicator. As this requires data on                                                             substantial volume might be considered systemically
+12                                                                                                                     Financial Stability Paper July 2016
+
+
+
+
+Chart 8 Gini coefficients summarising the concentration of outstanding gross positions and centrality scores in
+the UK CDS market(a)
+                                                                   Gini coefficient                                                                              Gini coefficient
+                                                                                      0.96                                                                                          0.96
+
+
+
+                                                                                                                                                   BC
+                                                                                      0.95                                                                                          0.95
+          GB
+          GS
+
+          RE
+                                                                                      0.94                                                                                          0.94
+          LE
+
+
+
+                                                                                      0.93                                                                                          0.93
+
+
+
+
+                                                                                      0.92                                                                                          0.92
+                                                                                      0.00                                                                                          0.00
+    Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.                                    Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.
+              2009                 10                  11                                                    2009                 10                  11
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+(a) Gini coefficients based on gross notional amounts bought (GB) and sold (GS) as well as left eigenvector (LE) and right eigenvector (RE) centrality and betweenness centrality (BC) in the network of
+    gross outstanding UK CDS positions.
+
+
+
+Table B Top ten sellers of credit protection on UK financial reference entities and the top ten buyers for each seller (€ billions)(a)
+Seller      Notional sold               Buyer type and notional bought
+1                       3342            1077                 427                 366                 275                 262                 186                 142                  135                  64   45
+2                       2726            517                  404                 330                 200                 174                 114                 100                  90                   88   75
+3                       2242            391                  294                 281                 175                 145                 145                 102                  75                   58   38
+4                       1557            409                  151                 133                 98                  74                  70                  51                   32                   30   29
+5                       1251            217                  131                 90                  87                  68                  60                  60                   55                   47   44
+6                       1133            216                  150                 148                 145                 128                 123                 122                  37                   23   10
+7                        889            281                  109                 91                  85                  82                  72                  28                   18                   17   14
+8                         722           236                  131                 85                  37                  34                  28                  24                   20                   19   15
+9                        547            180                  80                  66                  50                  39                  28                  28                   24                   17   12
+10                        518           125                  118                 64                  51                  29                  26                  15                   14                   11   10
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+(a) Excluding the CCP. Buyers are identified either as a dealer (blue) or an end user (magenta).
+
+
+
+important. At the same time, however, these same                                                                       loss should the protection seller have failed and the buyers
+institutions could be a source of systemic risk. Were such an                                                          sought to re-establish insurance against the default of
+institution to fail, its counterparties may want to replace their                                                      UK financial institutions by purchasing protection from new
+positions with new counterparties. If the majority of the                                                              counterparties. The protection buyers and the size of their
+resulting trades were purchases of credit protection, this could                                                       positions varied significantly across the ten protection sellers,
+drive up CDS premiums, and vice versa for protection sales,                                                            with some end users featuring alongside the major dealers. It
+meaning that positions could only be replaced at a loss. These                                                         is very helpful for authorities to be able to identify institutions
+potential losses grow with the size of the positions being                                                             vulnerable to replacement risk, so they can work to mitigate it.
+replaced and the price impact of trading, which is higher in less
+liquid markets.                                                                                                        Data like that in Table B also sheds some light on the losses
+                                                                                                                       that might result from reference entity defaults. Certainly,
+By way of illustration, and taking a similar approach to that                                                          data on the top protection sellers (in the first column of the
+suggested by Duffie (2011), Table B shows the net sales of                                                             table) identifies the institutions that would incur the largest
+credit protection on UK financial reference entities for the ten                                                       losses. But the size of these potential losses can be quite
+market participants with the largest positions as of a particular                                                      uncertain and vary substantially with the reference entity. For
+date in our sample period (we withhold this date to help                                                               instance, losses were 91.5% of the notional amount following
+ensure anonymity of the counterparties). The major dealers                                                             the default of Lehman Brothers, but only 8.5% for Fannie Mae.
+dominate this list. For each protection-sold position, the table                                                       If these losses overwhelmed a protection seller, causing its
+also shows the corresponding protection-bought positions of                                                            failure, losses may then spread to the protection buyers (in the
+the ten largest counterparties (anonymised, other than their                                                           rows of the table) through non-payment of receivables.
+type). The larger these positions, the greater was the risk of                                                         However, this would depend on the value of other OTC
+                                                                                                       Financial Stability Paper July 2016                                                           13
+
+
+
+
+Chart 9 Eigenvector centrality scores of G16 dealers in the network of outstanding sales and purchases of credit
+protection on UK reference entities
+Left eigenvector centrality                                                      Right eigenvector centrality
+
+                                                                          0.70                                                                                   0.70
+
+
+                                                                          0.60                                                                                   0.60
+
+                                          Maximum                                                                         Maximum
+                                                                          0.50                                                                                   0.50
+
+
+                                                                          0.40                                                                                   0.40
+
+
+                                                                          0.30                                                                                   0.30
+
+
+                                                                          0.20                                        Median                                     0.20
+                                 Median
+
+                                                                          0.10                                                                                   0.10
+
+                                 Minimum                                                                   Minimum
+                                                                          0.00                                                                                   0.00
+ Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.                      Jan. Apr. July Oct. Jan. Apr. July Oct. Jan. Apr. July Oct.
+           2009                 10                 11                                       2009                 10                 11
+
+Sources: Depository Trust & Clearing Corporation and Bank calculations.
+
+
+
+derivatives held between the two counterparties, presuming                                             end users. Across all counterparties, the corresponding rank
+they had signed a close-out netting agreement, as this would                                           correlations were 0.95 and 0.86 respectively. These high rank
+allow contracts with positive and negative market values to be                                         correlations suggest that net positions with direct
+offset.                                                                                                counterparties are good proxies for their more comprehensive
+                                                                                                       eigenvector centrality counterparts. Again, this may be of
+As with gross notional amounts, there is reason to look                                                some comfort to authorities who can only access data on the
+beyond immediate counterparties with net notional amounts.                                             positions of firms in their jurisdictions.
+A protection seller may be regarded as more critical to the
+market if it supplies insurance to institutions that, in turn,                                         Table C Net purchases and sales of credit protection on
+supply insurance to other important counterparties. This is                                            UK reference entities by individual market participants and their
+captured by right eigenvector centrality, based now on an                                              left and right eigenvector centrality
+adjacency matrix of net (rather than gross) outstanding credit
+                                                                                                       Party      Gross bought         Party         Right         Party Gross sold     Party      Left
+protection sales and purchases. An adjacency matrix is a                                                             (€ billion)               eigenvector               (€ billion)        eigenvector
+                                                                                                                                                 centrality                                   centrality
+mathematical representation of a network. In this case, each
+element of that matrix represents a bilateral net position in                                          Top five dealers
+
+credit protection. Conversely, institutions with high left                                             1                       6.4     4                0.64       6              8.0   6          0.55
+                                                                                                       2                       4.7     2                0.36       3              5.9   8          0.44
+eigenvector centrality scores buy insurance from
+                                                                                                       3                       4.4     10               0.33       7              5.0   7          0.39
+counterparties that, in turn, buy substantial volumes of
+                                                                                                       4                       4.2     1                0.24       8              4.2   12         0.26
+insurance from multiple counterparties. Hence, institutions                                            5                       3.8     11               0.22       9              3.2   9          0.20
+may be identified as systemically important in providing or
+                                                                                                       Top five end users
+taking insurance by their right and left eigenvector centrality
+                                                                                                       1                       1.8     1                 0.17      6              0.8   6           0.19
+scores respectively. Chart 9 shows that, even within the
+                                                                                                       2                       0.7     4                0.06       3              0.6   3          0.07
+group of G16 dealers, some of these institutions are much                                              3                       0.6     2                0.06       7              0.5   9          0.07
+more important in this sense than others. It also shows that in                                        4                       0.5     10               0.05       8              0.5   7          0.06
+the three years to end-2011 the most important provider of                                             5                       0.4     11               0.04       9              0.4   12         0.05
+insurance became even more important.                                                                  Dealers               45.8                                                42.9
+                                                                                                       Per cent of total 80.3                                                    75.1
+Net sales and purchases of credit protection correlate highly                                          Non-dealers            11.3                                               14.2
+with their respective eigenvector counterparts, as was the case                                        Per cent of total      19.7                                               24.9
+for gross notional amounts. When focusing only on the G16                                              Total                 57.1                                                57.1
+dealers, these correlations are a little lower than the
+                                                                                                       Sources: Depository Trust & Clearing Corporation and Bank calculations.
+equivalents for gross notional amounts, although they are still
+quite high in absolute terms. This can be seen in Table C,                                             5.3 Current exposures
+which shows overlaps between the top five net buyers of                                                Moving away from positions, we turn now to study networks
+credit protection and right eigenvector centrality scorers as                                          of counterparty exposures, beginning with current exposures.
+well as between the top five net sellers of credit protection                                          The current exposure of one institution to another is the net
+and left eigenvector centrality scorers, for both dealers and                                          market value of its positions with that counterparty if this is
+14                                                                                                 Financial Stability Paper July 2016
+
+
+
+
+positive and zero otherwise. It is the value currently at risk                                     Chart 10 Multilateral and bilateral net market values of
+should that counterparty default. We focus on net current                                          positions in credit protection on UK reference entities(a)
+market values, which offset contracts with positive market
+value against those with negative value, rather than gross
+market values. This is because bilateral counterparties almost
+always trade derivatives under close-out netting agreements,
+which allow them to offset positive and negative market
+values of different contracts in the event of default.
+
+Table D shows the institutions which held positions in credit
+protection on UK reference entities across all of their
+counterparties that were the most in the money (ITM) or out
+of the money (OTM). In the absence of collateral collected
+against exposures, institutions with high ITM positions would
+have been most at risk of loss from counterparty defaults
+overall. However, even institutions which were OTM on a
+multilateral basis could still have had a significant ITM position
+with a particular counterparty. A map of the network of
+bilateral ITM and OTM positions, such as that depicted in
+Chart 10, helps to identify any such positions.
+
+Table D Net market values of positions in credit protection on                                     Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+
+UK reference entities (€ millions)                                                                 (a) In addition to the CCP, market participants are identified either as a dealer (D) or an end
+                                                                                                       user (E). For these market participants, multilateral positions with positive net market value
+                                                                                                       are coloured in green, while those with negative net market value are coloured in orange.
+                 In the money                                           Out of the money               Arrows reflect bilateral positions and point from the out-of-the-money counterparty to the
+                                                                                                       in-the-money counterparty.
+Party                                      Value         Party                             Gross
+
+Top five dealers                                                                                   Credit losses could even spread without defaults. If D8 had
+1                                             300        6                                  473    not defaulted, but its credit quality had deteriorated, D11
+2                                             106        7                                  230    should still have marked down the value it ascribed to its
+3                                              96        8                                   181
+                                                                                                   positions with D8 to reflect a higher probability that the
+4                                              85        9                                    77
+                                                                                                   receivables associated with those positions would not in fact
+5                                               79       10                                  49
+                                                                                                   be collected. This loss would, in turn, have weakened D11’s
+Top five end users
+                                                                                                   credit quality, which may have prompted similar credit
+1                                              171       6                                   24
+                                                                                                   valuation adjustments (CVA) by its counterparties.
+2                                               72       7                                    17
+3                                              40        8                                    17
+4                                               32       9                                    13
+                                                                                                   Despite the potential for credit losses to spread through a
+5                                              28        10                                   12   network of derivatives exposures, neither eigenvector nor
+                                                                                                   betweenness centrality applied to an adjacency matrix formed
+Dealers                                       714                                          1079
+Per cent of total                             52.1                                          78.6
+                                                                                                   from exposures would necessarily give a clear indication of the
+Non-dealers                                   658                                           293
+                                                                                                   potential for individual institutions to act as a source of such
+Per cent of total                            47.9                                           21.4   contagion. The scope for losses to spread through exposures
+Total                                        1372                                          1372    depends on the degree to which they are backed by collateral
+                                                                                                   and on the volume of loss-absorbing capital held by exposed
+Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+                                                                                                   counterparty. Instead, an approach like that of Furfine (2003)
+For example, while the market value of D11’s positions across                                      which simulates the spread of losses through a network of
+all of its counterparties was negative, Chart 10 reveals that it                                   post-collateral exposures, taking into account the capital held
+had a position with D8 that was significantly in the money                                         by institutions, is necessary.
+from its point of view. If D8 had defaulted on this exposure,
+D11 could have lost up to its full value. This would have                                          5.4 Potential changes in current exposures
+depended first on whether D11 had collected any collateral                                         Potential changes in current exposures could represent a
+from D8 against the exposure. If not, D11 would have had an                                        concern for financial stability authorities for two reasons.
+unsecured claim on D8 for the net market value of the                                              First, the change in exposures could reflect one or more
+derivatives they had traded. In the worst case, this claim could                                   systemically important institutions (as identified above)
+have returned nothing. D11 may then have defaulted, with                                           incurring mark-to-market (MTM) losses on their OTC
+similar consequences for its counterparties.                                                       derivative positions. Where these positions are not hedging
+                                                                                                             Financial Stability Paper July 2016                             15
+
+
+
+
+Chart 11 Probability distributions of selected G16 dealers’ one-day profits and losses
+                                   Dealer 1                                                                            Dealer 2
+                                                             Probability density                                                              Probability density
+                                                                                   0.10                                                                             0.10
+                   1% VaR          5% VaR                                                                    1% VaR        5% VaR
+
+
+                                                                                   0.08                                                                             0.08
+
+
+
+                                                                                   0.06                                                                             0.06
+
+
+
+                                                                                   0.04                                                                             0.04
+
+
+
+                                                                                   0.02                                                                             0.02
+
+
+
+                                                                                   0.00                                                                             0.00
+ 150         100            50    –      0     + 50           100          150            30       20          10      –    0     + 10          20         30
+                                 Proﬁt (€ millions)                                                                 Proﬁt (€ millions)
+
+
+                                   Dealer 3                                                                            Dealer 4
+                                                             Probability density                                                              Probability density
+                                                                                   0.10                                                                             0.10
+                     1% VaR           5% VaR                                                                  1% VaR
+                                                                                                        5% VaR
+                                                                                   0.08                                                                             0.08
+
+
+
+                                                                                   0.06                                                                             0.06
+
+
+
+                                                                                   0.04                                                                             0.04
+
+
+
+                                                                                   0.02                                                                             0.02
+
+
+
+                                                                                   0.00                                                                             0.00
+  30          20            10    –      0     + 10            20          30             8    6         4          2 – 0 + 2             4          6      8
+                                 Proﬁt (€ millions)                                                                  Proﬁt (€ millions)
+
+Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+
+
+
+
+securities holdings or other exposures, such losses would                                                    We use this model to simulate 10,000 potential daily changes
+erode the institution’s capital, making default or CVA cascades                                              in the market values of UK CDS. By combining these
+more likely. Second, and regardless of whether or not OTC                                                    simulations with the portfolio holdings of market participants,
+derivative positions were used for hedging, changes in MTM                                                   we estimate the probability distribution of profits and losses
+values could lead to liquidity strains where variation margins                                               that they face. Chart 11 shows a set of such estimates for
+have to be posted. Variation margin is paid — usually on a                                                   some of the G16 dealers as of a particular date in our sample.
+daily basis — by the counterparty whose position incurs a                                                    The 95th and 99th percentiles of these distributions represent
+MTM loss to the counterparty whose position makes a                                                          (lower bounds of) the amounts that institutions could expect
+MTM gain. The exchange of variation margin reduces current                                                   to lose one day in 20 or one day in one 100, respectively.
+counterparty exposures to zero. Variation margins are already                                                These amounts are known as values at risk (VaR). Table E
+exchanged on centrally cleared positions and they are due to                                                 reports estimated VaRs for the G16 dealers around mid-2009,
+become compulsory for most non-centrally cleared positions,                                                  when the volatility of CDS spreads was still elevated following
+with phased implementation beginning in September 2016.                                                      the 2008 global banking crisis, and late-2011, when volatility
+                                                                                                             was closer to normal levels.
+We estimate potential changes in current exposures by
+modelling the comovement of the main drivers of CDS                                                          Moreover, we can use the model to compute probabilities of
+spreads. In particular, for each of the 66 UK CDS in our study,                                              multiple institutions incurring large losses at the same time.
+we model factors that drive the levels and slopes of their term                                              For instance, Chart 12 shows the probabilities of any two G16
+structures, which relate spreads to maturities. The modelling                                                dealers simultaneously incurring losses in excess of their
+approach, which is described in detail in the appendix, reflects                                             respective 95th percentile VaRs as of a particular date in our
+the fact that large changes in current exposures are more                                                    sample. If the probability distributions of profits and losses at
+likely when the prevailing level of volatility in CDS spreads is                                             individual institutions were independent, the probability of
+already high.                                                                                                simultaneous VaR breaches would be 0.25%. Some of the
+16                                                                                                          Financial Stability Paper July 2016
+
+
+
+
+Table E Estimates of G16 dealer’s one-day value at risk on their                                            Chart 13 Variation margin flows between G16 dealers
+UK CDS portfolios (€ millions)                                                                              following a 100 basis point increase in UK CDS spreads(a)
+                                                                                                                €0–€5 million                     €30–€50 million
+                               Mid-2009                                               Late-2011
+                                                                                                                €5–€10 million                    €50–€75 million
+               95% VaR                    99% VaR                     95% VaR                     99% VaR       €10–€30 million                   €75–€100 million
+
+                                                                                                                   D1      D2     D3     D4    D5     D6     D7     D8    D9    D10 D11 D12 D13 D14 D15 D16
+D1                      30                         54                             5                     8
+                                                                                                            D1
+D2                       9                          15                            7                    12   D2
+D3                      14                         24                             7                    11   D3
+                                                                                                            D4
+D4                       3                             5                          2                     3   D5
+D5                      25                         41                             3                     6   D6
+                                                                                                            D7
+D6                       5                           8                            1                     2
+                                                                                                            D8
+D7                       5                             9                          2                     3   D9
+D8                      12                         20                             2                     4   D10
+                                                                                                            D11
+D9                       3                           6                            2                     3   D12
+D10                      3                             5                          4                     7   D13
+                                                                                                            D14
+D11                      5                             9                          3                     5
+                                                                                                            D15
+D12                      7                         13                             1                     1   D16
+D13                      9                          15                            4                     7
+                                                                                                            Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+D14                        1                           1                          1                     1
+                                                                                                            (a) Payers of variation margin listed in the rows; receivers in the columns.
+D15                      3                             5                          1                     1
+D16                     36                         62                             5                     9
+
+Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+                                                                                                            €75–€100 million to D10. If D9 had been unable to make this
+                                                                                                            payment, this could have had implications for D10’s ability to
+                                                                                                            make variation margin payments to the ten G16 dealers it was
+Chart 12 Probabilities of pairs of G16 dealers simultaneously
+exceeding their 95th percentile value at risk
+                                                                                                            obliged to pay, including relatively substantial amounts to D8,
+                                                                                                            D13, D15 and D16.
+      0%–0.25%         2%–3%
+      0.25%–1%         3%–4%
+      1%–2%            4%–5%                                                                                5.5 Potential changes in exposures/initial margins
+         D2      D3   D4       D5   D6     D7     D8       D9   D10 D11     D12       D13   D14 D15   D16   Liquidity strains may also increase as a result of more
+D1
+                                                                                                            widespread demand for initial margin. This collateral is
+D2
+D3                                                                                                          collected when new derivatives positions are established, to
+D4
+                                                                                                            protect against possible adverse movements in the value of
+D5
+D6                                                                                                          the position should it take a number of days to close out
+D7                                                                                                          following default of the counterparty. Additional initial
+D8
+D9                                                                                                          margin may be called on a fixed portfolio if the potential for
+D10                                                                                                         that portfolio to generate losses rises. Central counterparties
+D11
+D12                                                                                                         already collect initial margin and new regulations are set to
+D13                                                                                                         introduce the exchange of similar margins on many bilateral
+D14
+D15
+                                                                                                            transactions from September 2016. Moreover, while variation
+                                                                                                            margin payments transfer liquid assets from one institution to
+Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.
+                                                                                                            its counterparty, increases in initial margin requirements boost
+values in the table exceed this quite significantly, and are                                                the demand for liquid assets from both counterparties. Hence,
+closer to the 5% limit at which VaR breaches at the                                                         changes in initial margin requirements may be more likely to
+institutions would always coincide.                                                                         lead to liquidity strains across the financial system as a whole.
+
+
+While large losses at one or more systemically important                                                    Initial margin requirements often increase when the prevailing
+institutions would be of significant concern to a financial                                                 level of market volatility rises. By way of illustration, Chart 14
+stability authority, the increasing use of collateral against                                               shows estimates of the initial margins required to cover 99th
+counterparty exposures at least limits the potential for                                                    percentile ten-day losses on a fixed set of bilateral UK CDS
+contagious defaults or credit valuation adjustments. However,                                               portfolios of G16 dealers on two dates: one in May 2010,
+this instead gives rise to potential liquidity strains, which could                                         shortly after sharp credit rating downgrades of Greece
+spread between institutions. By way of illustration, Chart 13                                               heralded the onset of the euro area sovereign debt crisis; and
+shows estimates of the variation margins that G16 dealers                                                   one in March 2010, around two months earlier.(1) During this
+would have been expected to exchange if UK CDS spreads had
+suddenly increased by 100 basis points as of a particular date                                              (1) For CDS, margin models sometimes demand some extra margin to allow for
+                                                                                                                potential reference entity defaults. This issue does not arise with other derivatives.
+in our sample. In this scenario, D9 would have had to pay                                                       We ignore it here.
+                                                                                  Financial Stability Paper July 2016                               17
+
+
+
+
+Chart 14 Estimates of initial margins required to cover                           set can be processed into useful indicators which can inform
+99th percentile ten-day losses (€ millions)(a)                                    regulatory judgements.
+    €0–€5 million                      €15–€30 million
+    €5–€10 million                     €30–€50 million
+                                                                                  The sheer size of the datasets being generated by the
+    €10–€15 million                    €50–€90 million                            derivatives reporting obligation demands an approach which
+March 2010                                                                        recognises the need for machine processing of raw data into
+          D1    D2    D3    D4    D5    D9 D10 D11 D12 D13 D14 D15 D16 Total
+                                        D6     D7    D8                           useful maps of the financial system. The work we have done
+D1                                                                      200
+D2                                                                      159       in this paper makes a start by suggesting some measures of
+D3                                                                      177
+D4                                                                      164
+                                                                                  systemic importance that can be derived from these maps,
+D5                                                                       85       using a large granular data set. The granularity of the data is
+D6                                                                       87
+D7                                                                      158       such that we can reconstruct the positions of market
+D8                                                                      112
+D9                                                                      115
+                                                                                  participants and investigate how losses and collateral would
+D10                                                                      78       flow through the system in response to different shocks.
+D11                                                                     124
+D12                                                                      72
+D13                                                                     142       It turns out that for the data we analyse here some
+D14                                                                      38
+D15                                                                      75       network-based measures of systemic importance such as
+D16                                                                     139
+Total    219 197 200 143 95 102 154 117 119 93 142 55 98 34 74 83 1926
+                                                                                  eigenvector centrality do not paint a significantly different
+                                                                                  picture from more basic indicators that reflect only immediate
+May 2010
+          D1    D2    D3    D4    D5     D9 D10 D11 D12 D13 D14 D15 D16 Total
+                                        D6     D7    D8
+                                                                                  counterparty positions. However we would not discard
+D1                                                                       306      eigenvector centrality on this basis. We have used a relatively
+D2                                                                       227
+D3                                                                       251      narrow data set for this paper and it may be that eigenvector
+D4                                                                       239      centrality adds value relative to the more basic indicators in
+D5                                                                       123
+D6                                                                       123      different markets. Other measures such as betweenness
+D7                                                                       251
+D8                                                                       168      centrality do give an interesting alternative picture which can
+D9                                                                       168      help inform regulatory judgements.
+D10                                                                      105
+D11                                                                      178
+D12                                                                      118      This means that authorities responsible for financial stability
+D13                                                                      232
+D14                                                                       53      require access to data covering the full network of
+D15                                                                      122
+D16                                                                      220
+                                                                                  counterparty positions, and not only the immediate positions
+Total    313 286 304 213 143 159 237 188 176 139 210 82 145 48 125 114 2882       of institutions in their jurisdictions. Work is in progress to
+Sources: Depository Trust & Clearing Corporation, Markit and Bank calculations.   grant authorities mutual access to trade repositories or to
+(a) Payers of initial margin listed in the rows; receivers in the columns.        negotiate access for an international data aggregator.
+                                                                                  Additional work is also in progress to enhance the quality and
+                                                                                  ease of use of trade repository data, including developing and
+short time span, initial margin requirements for G16 dealers’
+                                                                                  disseminating global standards for entity, product and trade
+positions in UK CDS increased by around 50% overall.
+                                                                                  identification.
+Depending on the contracts traded, changes in bilateral
+requirements ranged from almost nothing to more than                              This pilot study has shown what can be done with derivatives
+doubling, generally increasing for both counterparties.                           data in isolation. However, further systemic risk indicators
+                                                                                  could be developed by combining this data with counterparty
+6          Conclusion                                                             positions in other financial instruments and with data on the
+Authorities responsible for financial stability must decide                       balance sheets of institutions in the network. For example, to
+how to deploy their resources to address the greatest risks.                      study Furfine-type simulations of credit contagion we would
+Such decisions are often based both on quantitative (eg data)                     want to track knock-on defaults or CVA losses, evaluating how
+and qualitative (eg market intelligence) information.                             far these might spread given institutions’ capital. Or, to study
+The advent of derivatives trade reporting has significantly                       contagious liquidity strains, we would want to simulate
+expanded the quantitative data available to authorities.                          collateral calls and evaluate whether these could be met given
+The aim of this paper is to illustrate how a large granular data                  institutions’ holdings and access to liquid assets.
+18                                                                 Financial Stability Paper July 2016
+
+
+
+
+Appendix                                                               level factors. The reason for using a static copula is that
+Valuation of CDS positions and modelling of                            the dependence between the slope factors is generally
+CDS spreads                                                            weak and exhibits little variation over time.
+
+We mark to market the outstanding CDS positions                    6. Both copulas are estimated by maximum likelihood.
+following a standard methodology outlined in eg Bomfin
+(2005, Chapter 16). For each reference entity and date in our      We again use daily end-of-day CDS par spreads obtained from
+sample, we recover the risk-neutral survival probabilities from    Markit for maturities 1, 2, 3, 5, 7 and 10 years. Our sample
+the term structure of end-of-day CDS par spreads obtained          runs from October 2007 to December 2011, yielding 1,095
+from Markit. We use maturities of 1, 2, 3, 5, 7 and 10 years       daily observations.
+and assume piece-wise constant hazard rates, a recovery rate
+of 40% and use the euro overnight indexed swap curve for           The main estimation results are summarised in Chart A1. In
+discounting.                                                       the top-left panel, we plot the median level and slope factors,
+                                                                   which are the two factors driving the CDS curves in our model.
+To understand the market risk associated with the CDS              We see that the level of CDS spreads fluctuated wildly
+positions, we propose and estimate a parsimonious dynamic          between 2007 and 2011, peaking shortly after the default of
+econometric model for the term structure of CDS spreads for        Lehman Brothers in September 2008. The spreads also
+the 66 reference entities included in our sample. The model        widened considerably after the demise of Bear Stearns in
+allows for time-varying volatility of the individual CDS curves,   March 2008 and around the beginning of the eurozone
+as well as for time-varying correlations and tail-dependence       sovereign crisis in May 2010. The slope factor, which
+among the curves.                                                  measures the steepness of the term structure of CDS spreads,
+                                                                   tended to be positive during the sample period for a typical
+Inspired by the work of Oh and Patton (2013), we employ            reference entity, but flipped sign at the height of the 2008
+factor copulas to model the time-series of our 66 reference        crisis. The conditional volatility of the level and slope factors
+entity CDS curves. The modelling exercise involves the             follows similar pattern, spiking in times of significant market
+following steps:                                                   turmoil.
+
+1. For each reference entity CDS curve, we extract the first       In the bottom-left panel of Chart A1, we plot the median
+   two principle components — level and slope factors.             conditional correlation among the levels of the 66 CDS curves,
+                                                                   together with the associated cross-sectional minima and
+2. We model the time series of changes in each factor by an        maxima. We find that similar to volatility, the conditional
+   AR(2)-GARCH(1,1) model with skewed Student-t                    correlation tends rise in times of stress. During our sample
+   innovations. The 132 models are estimated separately by         period, the market-wide increase in correlation is particularly
+   maximum likelihood. Standard diagnostic tests show little       pronounced during the eurozone sovereign crisis beginning in
+   structure in the standardised residuals of the models.          May 2010.
+
+3. We then transform the CDS factor changes into uniform           Finally, in the bottom-right panel of the chart, we plot the
+   variates by the conditional probability integral transform      conditional degrees of freedom of the copula driving the level
+   implied by the AR-GARCH model.                                  factors. This parameter determines, together with the
+                                                                   correlation coefficients, the degree to which extreme events
+4. We model the 66 level/factor uniform variates by a              occur jointly for a number of reference entities rather than
+   generalised autoregressive score (GAS) Student-t copula,        individually — the so-called tail dependence. Lower values of
+   where the correlation matrix has a single-factor structure      the degree-of-freedom parameter imply higher likelihood of
+   (six industries). The intercepts in the GAS recursion for the   joint occurrence of extreme events. We find that the
+   six factor loadings are allowed to be factor-loading            degree-of-freedom parameter fluctuates wildly during our
+   specific, but the dynamic parameters are fixed across the       sample period, taking value between five (high tail
+   six factor loadings. The parameter governing the number         dependence) and 40 (low tail dependence). Interestingly, the
+   of degrees of freedom of the Student-t copula is also           times when the parameter is particularly low are not always
+   allowed to follow GAS dynamics, and has its own dynamic         characterised by market stress.
+   parameters. For more detail on GAS models, see Creal,
+   Koopman and Lucas (2013).
+
+5. We model the 66 slope/factor uniform variates using a
+   static Student-t copula with a single-factor structure
+   correlation matrix, similarly to the dynamic copula for the
+                                                                                                                   Financial Stability Paper July 2016                                  19
+
+
+
+
+Chart A1 Summary statistics of the factor copula fitted to UK CDS premia
+      Median level and slope factors                                                                Median volatility of level and slope factors
+          Level (right-hand scale)                                                                      Level (right-hand scale)
+          Slope (left-hand scale)                                                                       Slope (left-hand scale)
+1.2                                                                                   6     0.018                                                                                0.30
+
+
+0.8                                                                                   4     0.015                                                                                0.25
+
+
+0.4                                                                                   2     0.012                                                                                0.20
+
+ +                                                                                    +
+0.0                                                                                   0     0.009                                                                                0.15
+
+ –                                                                                    –
+0.4                                                                                   2     0.006                                                                                0.10
+
+
+0.8                                                                                   4     0.003                                                                                0.05
+
+
+1.2                                                                                   6     0.000                                                                                0.00
+       Oct.Jan. Apr. JulyOct.Jan. Apr. JulyOct.Jan. Apr. JulyOct.Jan. Apr. JulyOct.                  Oct.Jan.Apr. JulyOct.Jan.Apr. JulyOct.Jan.Apr. JulyOct.Jan.Apr. July Oct.
+        2007          08                09                10                11                        2007         08               09               10               11
+
+
+      Correlation between level factors                                                             Degrees of freedom in the copula for level factors
+                                                                                      0.7                                                                                        40
+
+                                                Median
+                                Maximum                                                                                                                                          35
+                                                                                      0.6
+
+                                                                                                                                                                                 30
+                                                                                      0.5
+
+                                                                                                                                                                                 25
+                                                                                      0.4
+                                                                                                                                                                                 20
+                                                                                      0.3
+                                                                                                                                                                                 15
+
+                                                                                      0.2
+                                                                 Minimum                                                                                                         10
+
+                                                                                      0.1                                                                                         5
+
+                                                                                      0.0                                                                                         0
+       Oct.Jan. Apr. JulyOct.Jan. Apr. JulyOct.Jan. Apr. JulyOct.Jan. Apr. JulyOct.                  Oct.Jan.Apr. JulyOct.Jan.Apr. JulyOct.Jan.Apr. JulyOct.Jan.Apr. July Oct.
+        2007          08                09                10                11                        2007         08               09               10               11
+
+Sources: Markit and Bank calculations.
+20                                                                          Financial Stability Paper July 2016
+
+
+
+
+References
+
+Acemoglu, D, Ozdaglar, A and Tahbaz-Salehi, A (2013), ‘Systemic risk and stability in financial networks’, MIT Working Paper.
+
+Allen, F and Babus, A (2009), ‘Networks in finance’, in Kleindorfer, P R and Yoram, W (eds), The network challenge: strategy, profit, and risk in
+an interlinked world, Wharton School Publishing, pages 367–82.
+
+Allen, F and Gale, D (2000), ‘Financial contagion’, Journal of Political Economy, Vol. 108, No. 1, pages 1–33.
+
+Allen, F, Babus, A and Carletti, E (2012), ‘Asset commonality, debt maturity and systemic risk’, Journal of Financial Economics, Vol. 104, No. 3,
+pages 519–34.
+
+Benos, E, Wetherilt, A and Zikes, F (2013), ‘The structure and dynamics of the UK credit default swap market’, Bank of England Financial
+Stability Paper No. 25; available at www.bankofengland.co.uk/financialstability/Documents/fpc/fspapers/fs_paper25.pdf.
+
+Billio, M, Getmansky, M, Gray, D, Lo, A W, Merton, R C and Pelizzon, L (2014), ‘Sovereign, bank and insurance credit spreads: connectedness
+and system networks ’, SYRTO Working Paper No. 8; available at http://syrtoproject.eu/wp-content/uploads/2014/05/8_UNIVE26.pdf.
+
+Bisias, D, Flood, M, Lo, A W and Valavanis, S (2012), ‘A survey of systemic risk analytics’, Office of Financial Research Working Paper No. 0001,
+US Department of the Treasury.
+
+Blume, L, Easley, D, Kleinberg, J, Kleinberg, R and Tardos, E (2011), ‘Network formation in the presence of contagious risk’. Proceedings of the
+12th ACM Conference on Electronic Commerce.
+
+Bomfin, A (2005), Understanding Credit Derivatives and Related Instruments, Academic Press.
+
+Brunnermeier, M, Clerk, R and Scheicher, M (2013), ‘Assessing contagion risk in the CDS market’, Banque de France Financial Stability Review,
+No. 17.
+
+Clerc, L, Gabrieli, S, Kern, S and El Omari, Y (2013), ‘Assessing contagion risk through the network structure of CDS exposures on European
+reference entities’, mimeo.
+
+Cont, R, Moussa, A and Santos, E B (2013), ‘Network structure and systemic risk in banking systems’, in Fouque, J-P and Langsam, J A (eds),
+Handbook on systemic risk, Cambridge University Press; available at
+http://ebooks.cambridge.org/chapter.jsf?bid=CBO9781139151184&cid=CBO9781139151184A106.
+
+Creal, D, Koopman, S J and Lucas, A (2013), ‘Generalized autoregressive score models with applications’, Journal of Applied Econometrics,
+Vol. 28, No. 5, pages 777–95.
+
+Duffie, D (2011), ‘Systemic risk exposures: a 10-by-10-by-10 approach’, mimeo, Stanford University.
+
+Duffie, D, Scheicher, M and Vuillemey, G (2014), ‘Central clearing and collateral demand’, Journal of Financial Economics, Vol. 116, No. 2,
+pages 237–56.
+
+Elsinger, H, Lehar, A and Summer, M (2006), ‘Risk assessment for banking systems’, Management Science, Vol. 52, No. 9, pages 1,301–14.
+
+Freixas, X, Parigi, B M and Rochet, J-C (2000), ‘Systemic risk, interbank relations and liquidity provision by the central bank’, Journal of Money,
+Credit and Banking, Vol. 32, No. 3, pages 611–38.
+
+FSB (2013), ‘OTC derivatives market reforms: fifth progress report on implementation’, April.
+
+Furfine, C (2003), ‘Interbank exposures: quantifying the risk of contagion’, Journal of Money, Credit and Banking, Vol. 35, No. 1, pages 111–28.
+
+Gai, P, Haldane, A G and Kapadia, S (2011), ‘Complexity, concentration and contagion’, Journal of Monetary Economics, Vol. 58, No. 5,
+pages 453–70; available at www.sciencedirect.com/science/article/pii/S0304393211000481.
+
+Giansante, S, Markose, S and Shaghaghi, A R (2012), ‘Too interconnected to fail financial network of US CDS market: topological fragility and
+systemic risk’, Journal of Economic Behaviour & Organization, Vol. 83, No. 3, pages 627–46.
+
+Haldane, A G (2009), ‘Rethinking the financial network’; available at
+www.bankofengland.co.uk/archive/Documents/historicpubs/speeches/2009/speech386.pdf.
+                                                                            Financial Stability Paper July 2016                                  21
+
+
+
+
+Macroeconomic Assessment Group on Derivatives (2013), Macroeconomic impact assessment of OTC derivative reforms; available at
+www.bis.org/publ/othp20.pdf.
+
+Markose, S (2012), ‘Systemic risk from global financial derivatives: a network analysis of contagion and its mitigation with super-spreader tax’,
+IMF Working Paper No. 12/282.
+
+Newman, M E J (2005), ‘A measure of betweenness centrality based on random walks’, Social Networks, Vol. 27, No. 1, pages 39–54.
+
+Newman, M E J (2010), Networks: an introduction, Oxford University Press.
+
+Oh, D H and Patton, A J (2013), ‘Time-varying systemic risk: evidence from a copula model of CDS spreads’, Working Paper, Duke University;
+available at http://public.econ.duke.edu/~ap172/.
+
+Peltonen, T A, Scheicher, M, Vuillemey, G (2013), ‘The network structure of the CDS market and its determinants’, European Central Bank
+Working Paper No. 1583.
+
+Peltonen, T and Vuillemey, G (2013), ‘Disentangling the bond-CDS nexus: a stress test model of the CDS market’, European Central Bank
+Working Paper No. 1599.
+
+Vivier-Lirimonty, S (2006), ‘Contagion in interbank debt networks’, Working Paper; available at
+www.researchgate.net/publication/242244605_Contagion_in_Interbank_Debt_Networks.
+
+Yellen, J L (2013), ‘Interconnectedness and systemic risk: lessons from the financial crisis and policy implications’, remarks at the American
+Economic Association/American Finance Association joint luncheon, San Diego, California.
+

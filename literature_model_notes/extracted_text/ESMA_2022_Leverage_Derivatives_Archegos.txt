@@ -1,0 +1,678 @@
+    Risk
+TRV Analysis
+
+
+Leverage and derivatives
+– the case of Archegos
+
+
+
+
+                ESMA document number: 50-165-2096
+                         Publication date: May 2022
+ESMA TRV Risk Analysis                                        May 2022                                                              2
+
+
+
+
+ESMA Report on Trends, Risks and Vulnerabilities Risk Analysis
+
+
+© European Securities and Markets Authority, Paris, 2022. All rights reserved. Brief excerpts may be reproduced or translated
+provided the source is cited adequately. Legal reference for this Report: Regulation (EU) No. 1095/2010 of the European Parliament
+and of the Council of 24 November 2010 establishing a European Supervisory Authority (European Securities and Markets
+Authority), amending Decision No 716/2009/EC and repealing Commission Decision 2009/77/EC, Article 32 ‘Assessment of market
+developments, including stress tests’, ‘1. The Authority shall monitor and assess market developments in the area of its competence
+and, where necessary, inform the European Supervisory Authority (European Banking Authority), and the European Supervisory
+Authority (European Insurance and Occupational Pensions Authority), the European Systemic Risk Board, and the European
+Parliament, the Council and the Commission about the relevant micro-prudential trends, potential risks and vulnerabilities. The
+Authority shall include in its assessments an analysis of the markets in which financial market participants operate and an
+assessment of the impact of potential market developments on such financial market participants.’ The information contained in
+this publication, including text, charts and data, exclusively serves analytical purposes. It does not provide forecasts or investment
+advice, nor does it prejudice, preclude or influence in any way past, existing or future regulatory or supervisory obligations by market
+participants.
+
+The charts and analyses in this article are, fully or in part, based on data not proprietary to ESMA, including from commercial data
+providers and public authorities. ESMA uses these data in good faith and does not take responsibility for their accuracy or
+completeness. ESMA is committed to constantly improving its data sources and reserves the right to alter data sources at any time.
+The third-party data used in this publication may be subject to provider-specific disclaimers, especially regarding their ownership,
+their reuse by non-customers and, in particular, their accuracy, completeness or timeliness, and the provider’s liability related
+thereto. For more details on these disclaimers, please consult the websites of the individual data providers whose names are given
+throughout this report. Where third-party data are used to create a chart or table or to undertake an analysis, the third party is
+identified and credited as the source. In each case, ESMA is cited by default as a source, reflecting any data management or
+cleaning, processing, matching, analytical, editorial or other adjustments to raw data undertaken.
+
+ISBN 978-92-95202-52-8, doi 10.2856/613372, ISSN 2599-8749, EK-AC-21-003-EN-N
+European Securities and Markets Authority (ESMA)
+Risk Analysis and Economics Department
+201–203 Rue de Bercy
+75012 Paris
+FRANCE
+risk.analysis@esma.europa.eu
+ESMA TRV Risk Analysis                                     May 2022                                                                              3
+
+
+
+
+Financial Stability
+
+Leverage and derivatives –
+the case of Archegos
+Contact: antoine.bouveret@esma.europa.eu1
+
+
+
+
+Summary
+In March 2021, the default of Archegos, a US family office, led to large losses for some global
+banks. Archegos was able to accumulate large exposures to and leverage on equities by
+entering into derivatives transactions with bank counterparties. When the price of the
+underlying stocks started to decline, the firm was unable to meet variation margins, resulting
+in the liquidation of the stocks by the counterparty banks. In this article, we use EMIR data to
+analyse Archegos positions and show that it is possible to track the steep increase in
+concentrated exposures that the family office undertook in February and March 2021. Our
+findings show how regulatory data collected under EMIR can be used to monitor leverage and
+concentration risk in derivatives markets.
+
+
+                                                                  from reporting requirements that apply to funds at
+                                                                  entity level.
+Introduction
+                                                                  Chart 1
+On 26 March 2021, Archegos Capital                                Direct losses related to Archegos
+Management, a US family office, defaulted on                      More than USD 10bn in losses
+margin     calls   from    several     derivatives                6                                                                 5.5
+counterparties. Following the default of the firm,
+dealer banks liquidated the derivatives positions,                5
+
+including through forced sales of stocks, resulting
+                                                                  4
+in more than USD 10bn in losses for counterparty
+banks (Chart 1).                                                                                                     2.9
+                                                                  3
+
+While the collapse of Archegos did not impact
+                                                                  2
+financial stability — as the event occurred during
+a calm period in the markets and exposed banks                                           0.9           0.9
+                                                                  1
+were adequately capitalised — the event raises a                            0.3
+
+range of issues related to the use of derivatives                 0
+                                                                         Mitsu          UBS            MS          Nomura           CS
+to acquire leverage.
+The firm obtained large exposures on a handful                    Note: Reported losses in USD bn as of April 2021. Mitsu: Mitsubishi UFG; MS:
+                                                                  Morgan Stanley; CS: Credit Suisse,
+of stocks by entering into total return swap                      Sources: Company disclosures, ESMA.
+contracts with a few dealer counterparties. By
+replicating     similar    positions      across
+                                                                  This article reviews the collapse of Archegos by
+counterparties, Archegos was able to take very
+                                                                  delving into the investment policy employed by
+large positions, which remained unknown to its
+                                                                  the firm. Using EMIR data, Archegos positions
+counterparties, other market participants and
+                                                                  with EU counterparties are analysed. We find that
+regulators, because family offices are exempted
+                                                                  in early 2021 — two months before its demise —
+                                                                  there were warning signs that Archegos had
+
+1
+    This article was written by Antoine Bouveret and Martin Haferkorn.
+ESMA TRV Risk Analysis                                       May 2022                                                             4
+
+
+
+
+substantially increased its exposures to a few
+                                                                   Table 1
+stocks, making the firm highly vulnerable to
+                                                                   Regulatory framework and economic importance
+adverse market developments related to these
+shares2.                                                           What are family offices?
+
+Our analysis shows how supervisory data can be                     In the US, family offices are “entities established by wealthy
+                                                                   families to manage their wealth and provide other services to
+used for risk monitoring purposes. We also                         family members, such as tax and estate planning services”
+review data gaps and reflect on the regulatory                     (SEC, 2021a). Any company that provides investment advice
+                                                                   only to family clients is wholly owned by familiy clients and
+lessons learned from the collapse of Archegos.                     exclusively controlled by family members and/or family
+                                                                   entities, and does not hold itself out to the public as an
+                                                                   investment adviser is considered a family office by the SEC.
+Archegos capital                                                   In the US, family offices are exempted from regulation under
+                                                                   the Investment Advisers Act of 1940. In particular, unlike
+                                                                   hedge funds, family offices are not subject to reporting
+management                                                         requirements under Form PF, which provides the SEC and
+                                                                   the US Financial Stabilty Oversight Council (FSOC) with
+Archegos, formerly known as Tiger Asia, was a                      confidential information about the operations and strategies of
+hedge fund founded in 2001 by a U.S. investor.                     private funds.
+
+Tiger Asia implemented long/short equity                           In the EU, there is no explicit definition of family offices.
+                                                                   However, Recital (7) of the AIFMD provides that “Investment
+strategies and long-only equity strategies with a                  undertakings, such as family office vehicles which invest the
+focus on Asian issuers (Credit Suisse, 2021). In                   private wealth of investors without raising external capital,
+                                                                   should not be considered to be AIFs [Alternative Investment
+2012, Tiger Asia reached a settlement with the                     Funds]”. As a result, family offices which do not raise capital,
+US Securities and Exchange Commission (SEC)                        as set out in article 4(a)(i) of AIFMD, are generally not
+related to insider trading3. Subsequently, Tiger                   considered AIFs and hence not subject to regulatory and
+                                                                   reporting requirements under AIFMD.
+Asia returned its outside capital to its investors,
+                                                                   While it is challenging to measure precisely the asset under
+changed its name to Archegos and became a US                       management (AuM) of family offices, Insead (2020) provides
+family office with USD 500mn in assets in 2013.                    estimates of around USD 5.9trn as of end-2019.
+Since family offices do not generally raise outside
+capital, they are typically excluded from reporting
+requirements that apply to private funds                           If the price of the underlying increases by 10%,
+(Table 1).                                                         the hedge fund would receive USD 1mn in
+                                                                   variation margin from the dealer counterparty. If
+Over the years, Archegos pursued an investment                     the price were to decline by 10%, the hedge fund
+strategy focused on long positions in a few                        would have to post USD 1mn in variation margins
+stocks, usually in the technology sector. Instead                  to the dealer counterparty.
+of purchasing stocks to gain exposures to the
+securities, Archegos used total return swaps                       Using TRSs instead of equities provided a range
+which allowed the firm to obtain leverage through                  of benefits to Archegos and its counterparties.
+synthetic prime brokerage, which can be defined                    TRSs allowed Archegos to obtain leverage: the
+as “the use of derivatives such as swaps to obtain                 firm obtained synthetic exposures representing
+exposure to an asset, in place of traditional                      around six times its capital. Without derivatives,
+cash/security lending” (Bank of England, 2017).                    Archegos would have needed additional funding
+                                                                   (through repo or margin lending transactions
+In a stylized total return swap (TRS) transaction,                 backed by collateral) to get similar exposures.
+the two counterparties agree to exchange the
+performance of an underlying asset. For                            For example, an initial margin of 20% on TRSs
+example, a hedge fund would enter into a TRS                       would allow a client with EUR 100mn to obtain
+trade on stock 1 (as underlying) with dealer ABC                   exposure to EUR 500mn, resulting in a leverage
+for a notional amount of EUR 10mn. Archegos                        of five5. The client would agree to pay the amount
+would post an initial margin of a fraction of the                  of any decrease in the value of the stock to the
+notional exposure (say 15%) to obtain a long                       bank counterparty, and the bank would agree to
+exposure on stock 1. Dealer ABC would in turn                      pay the amount of any increase in the value of the
+purchase stock 1 shares for EUR 10mn4.                             stock. To hedge its positions, the bank would
+                                                                   purchase the underlying stock (Chart 2).
+
+2                                                                  4
+    This analysis complies with the professional secrecy                In practice, dealer counterparties may only purchase a
+    provision laid out in Article 83 of EMIR, thus reference is         fraction of the underlying depending on the sensitivity of
+    made to relative amounts, in order to avoid identification          the value of the TRS to changes in the underlying (‘delta’).
+    of entities or stocks.
+3                                                                  5
+    Related to the same case of insider trading, Hwang and              Credit Suisse (2021) reports that in 2019 the average
+    Archegos were banned in 2014 from trading securities in             initial margin on the swap portfolio declined from 20% to
+    Hong Kong for four years.                                           7.5%.
+                 ESMA TRV Risk Analysis                                   May 2022                                                           5
+
+
+
+
+                                                                                 In addition, by using derivatives, Archegos did not
+                 Chart 2
+                                                                                 have to disclose its stakes in the different
+                 Prime brokerage financing
+                 Synthetic and traditional financing                             companies it was exposed to. In the US, market
+                                                                                 participants have to disclose their stakes in
+                                                                                 companies only if they own more than 5% of the
+                            ‘Traditional’ prime brokerage                      Synthetic prime
+                                                                                 shares but     brokerage
+                                                                                             synthetic exposures are not included 6.
+                                      financing
+                                                                               Overall, Archegos operations were largely
+                                          HF borrows                           invisible to regulators and market participants
+                           Hedge                          Prime                                        Prime As a family office,
+                                                                         Hedge(being swap counterparties).
+                            fund                          broker          fund Archegos               broker
+                                                                                            was exempted          from reporting
+                                                                                    HF pays initial
+                                                                               requirements to the SEC and FSOC. By using
+                                                                                        margin
+                                                                               derivatives, Archegos did not have to disclose its
+                                    HF purchases the                           stakes in companies (while the bank
+                                         stock                                 counterparties
+                                                                            Prime              had to disclose their positions). In
+                                                                                   broker purchases
+                                                                               addition, reporting rules for security-based swaps
+                                                                               the stock to hedge
+                                                                               (such as TRSs) entered into force only in
+                                      Collateral for the                       November 2021, e.g. more than 7 months after
+                                      loan to the HF                           the demise of Archegos.
+                           Stock                                                                                    Stock
+
+                                                                                 The rise and fall of
+me brokerage                 Synthetic prime brokerage                           Archegos
+cing                                                                             Between 2012 and 2020, the net asset value of
+                                                                                 Archegos surged from USD 500mn in 2012 to
+rrows                                                                            almost USD 10bn by the end of 2020 (Chart 3).
+            Prime          Hedge                            Prime                During that period, Archegos experienced large
+            broker          fund                            broker               drawdowns (-53% in 2017 and -44% in 2019),
+                                      HF pays initial
+                                         margin                                  reflecting the risky investment strategies being
+                                                                                 pursued by the firm.
+hases the
+ock                          Prime broker purchases                              Chart 3
+                                                                                 Net asset value of Archegos
+                                the stock to hedge                               High growth in 2020
+ral for the                                                                       12
+
+ the HF
+                                                           Stock                  10
+
+
+                                                                                   8
+
+                 Source: Authors
+                                                                                   6
+
+
+                 If the client would rely on ‘traditional’ prime                   4
+                 brokerage financing, it would borrow EUR 400mn
+                 from the bank and purchase EUR 500mn of the                       2
+
+                 stock. The bank would have no exposure to the
+                 stock, but it would hold it as collateral for the loan            0
+                                                                                        2012 2013 2014 2015 2016 2017 2018 2019 2020
+                 (Credit Suisse, 2021).
+                                                                                  Note: Net asset value of Archegos, in USD bn.
+                                                                                  Sources: Credit Suisse (2021), ESMA.
+                 For the banks, TRSs allow to be perfectly hedged
+                 (by purchasing the underlying security), which
+                 results in lighter regulatory requirements than
+                 traditional cash prime brokerage financing.
+
+                 6
+                     In the EU, the Transparency Directive imposes                     According to Wilkes (2021), exposures through TRSs
+                     notification requirements on holders of shares to which           would be subject to notification requirements in CZ, DE,
+                     voting rights are attached. Members states have the               ES, FR, IT, LI, LU, PL but not in HR and NO.
+                     discretion to impose notification for capital holdings,
+                     which include TRSs. National rules differ by countries.
+ESMA TRV Risk Analysis                                                    May 2022                                                                           6
+
+
+
+
+To obtain a more granular view of Archegos                                      For example, as of 26 February 2021, Archegos’
+exposures, we use EMIR data7 which cover                                        gross exposures to EU counterparties were 2.5
+derivatives transactions. To analyse Archegos’                                  time larger than end-2020 levels and its net
+positions we use two datasets: weekly trade state                               exposures were seven time larger than end-
+data, which provide a snapshot of outstanding                                   2020. Its portfolio of swaps was mainly
+derivatives, and trade activity data, which track                               concentrated in five stocks (Chart 5): the top 5
+lifecycle events of derivatives over time. As long                              stocks where Archegos had a long position
+as Archegos was using an EU counterparty, this                                  accounted for 80% of its long exposures (and
+counterparty had to report the derivative                                       360% of its net exposure). The EMIR data also
+transaction in EMIR, which are in turn reported to                              show that Archegos was taking short positions on
+ESMA. The relevant trade messages received                                      broad market indices: ETF1 for 54% of short net
+under EMIR during the period 2020-2021                                          exposures (200% of net exposures) and ETF2 for
+covered eight EU counterparties among six                                       21% of short exposures (76% of net exposures).
+banking groups across hundreds of trades 8.                                     Archegos also had short positions on a few
+Although EMIR offers a partial view of Archegos                                 financial institutions for 25% of its short
+positions since the firm was using non-EEA30                                    exposures (89% of net exposures).
+counterparties, detailed information reported to
+                                                                                Combining long exposures on individual stocks in
+Trade Repositories provide important insights
+                                                                                the technology sector and short positions on
+into the risks related to Archegos.
+                                                                                broad market indices enabled Archegos to be
+Between January and end-2020, Archegos                                          partially hedged against wide market movements
+increased its exposures to TRSs, with notional                                  (a ‘market neutral strategy’): in the case of a
+amounts surging by approximately 180% (Chart                                    negative shock, the loss on the technology stocks
+4). Since most of the reported activity was done                                would be compensated by the profits on the short
+through UK banks, Archegos’ exposures dropped                                   positions on the market indices and the other way
+mechanically in early 2021 when UK entities                                     around in the case of a positive shock.
+stopped reporting to EMIR. However, using
+EEA30 data, we can see a steep increase in                                      Chart 5
+exposures in February and March, with a jump in                                 Archegos’ exposures as of 26 February 2021
+notional of approximately 365% from mid-                                        Highly concentrated exposures
+                                                                                     150
+January to mid-March.
+                                                                                                                 Other long
+                                                                                                                 positions
+Chart 4                                                                              100
+Archegos’ exposures to EEA30 and UK
+counterparties                                                                             Net positions
+                                                                                      50                         Top 5 long
+Increase in exposures
+
+    120                                                                                0
+
+    100                                                                                                             ETF1
+                                                                                     -50
+     80                                                                                                             ETF2
+
+                                                                                    -100                          Other short
+     60                                                                         Note: Long and short positions of Archegos by underlying, rebased as of 26
+                                                                                Feb. 2021. Data for EEA30 counterparties.
+                                                                                Sources: EMIR, ESMA.
+     40
+
+
+     20                                                                         The trade activity data can be used to track the
+                                                                                evolution of Archegos’ positions in individual
+     0
+    Jan-2020   Apr-2020     Jul-2020   Oct-2020     Jan-2021                    stocks. Chart 6 shows the evolution of trades on
+                       UK                         EEA30                         stock A. In August 2020, Archegos entered into a
+Note: Gross notional exposures of Archegos on equity swaps, rebased as
+100=maximum over the reporting period. UK entities stopped reporting to         TRS with stock A as underlying. Archegos
+EMIR end-2020.
+Sources: EMIR, ESMA.                                                            steadily increased its exposure to this stock until
+                                                                                end-January 2021, where its exposure was 10
+                                                                                times higher than in August. Then, Archegos’
+
+7                                                                               8
+      The European Market Infrastructure Regulation (EMIR)                            We also looked for Archegos in trade repository data
+      provides for detailed reporting requirements of derivative                      related to securities financing transactions but there were
+      transactions to trade repositories by EU entities. Only                         only a few trades, with a small amount.
+      individuals are exempted from reporting requirements.
+ESMA TRV Risk Analysis                                                          May 2022                                                                        7
+
+
+
+
+exposures to stock A increased very                                                   and higher exposures taken by Archegos.
+substantially, reaching on 17 March up to 4 times                                     Starting on 24 March, the value of the swaps
+its end-January levels (35 times August levels).                                      collapsed, falling to a negative value of by
+At the same time, the price of Stock A shares                                         26 March, the day of the default of Archegos.
+increased by 80% in approximately one month
+and a half. The surge in equity prices was likely                                     Chart 7
+driven by Archegos’ increased exposure to stock                                       Mark-to-market value of Archegos swaps
+A, which resulted from an increasing exposure by                                      Steep increase before the collapse
+                                                                                      1,250
+its counterparties (SEC, 2022b; USDoJ, 2022).
+One week before its default, Archegos positions                                       1,000
+on stock A reported in EMIR amounted to more
+than 3% of the floating and almost twice the                                               750
+average daily trading volume. This is visible from
+EMIR data even though these only offer a partial                                           500
+
+view of Archegos positions.
+                                                                                           250
+Similar increases in positions can also be seen in
+other stocks9.                                                                               0
+
+
+                                                                                       -250
+Chart 6                                                                                   Sep-20           Nov-20           Jan-21           Mar-21
+Archegos’ exposures to stock A
+                                                                                                       Short                Long                  Net
+Steep increase in exposures end-January 2021
+                                                                                      Note: MtM value of Archegos TRS contracts, rebased at 100=31/12/2020.
+450                             17 Mar.: Exposure had increased 200                   Data for EEA30 counterparties.
+                                to 4 times end-January levels                         Sources: EMIR, ESMA.
+400
+                                                                       180
+350
+                                                                                      In addition, the changes in the value of the swaps
+300          New trade on                                              160            were almost entirely driven by long positions on
+             stock A
+250                                                                                   four stocks, which together accounted for more
+                        27 Jan.: Exposure                              140
+200                     increased to 10 times                                         than 80% of the mark-to-market value of the
+                        the initial trade                                             portfolio in March (Chart 8). The data show
+150                                                                    120
+                                                                                      clearly that Archegos had a highly concentrated
+100
+                                                                       100            portfolio and that any negative change in the price
+    50
+                                                                                      of the underlying stocks could trigger large mark-
+     0                                                     80                         to-market losses and substantial variation
+    28/08/20    28/10/20       28/12/20       28/02/21
+                 Exposures to stock A (number of shares)                              margins.
+                 Price (rhs)
+Note: Archegos exposures to stock A via equity swaps with EEA30
+counterparties and equity price of stock A, both rebased at 100=27 Jan. 2021.
+Sources: EMIR, Refinitiv Datastream, ESMA.                                            Chart 8
+                                                                                      Mark-to-market value of Archegos swaps
+                                                                                      Almost entirely driven by four stocks
+EMIR data can also be used to analyse the mark-                                       900                                                               100%
+to-market value of the portfolio of swaps held by                                     800                                                               90%
+
+Archegos. Since counterparties update the value                                       700                                                               80%
+                                                                                                                                                        70%
+of the swaps daily, it is possible to monitor                                         600
+                                                                                                                                                        60%
+changes in the valuation of the swaps. Chart 7                                        500
+                                                                                                                                                        50%
+shows the value of the swaps for Archegos.                                            400
+                                                                                                                                                        40%
+Between September 2020 and January 2021, the                                          300
+                                                                                                                                                        30%
+                                                                                      200                                                               20%
+value of the swaps increased relatively smoothly,
+                                                                                      100                                                               10%
+with positive values for the long positions and
+                                                                                           0                                                            0%
+negative values on the short positions. The value                                          Jan-21              Feb-21              Mar-21
+of the portfolio of swaps then surged to a peak on                                                  Stock A                            Stock B
+                                                                                                    Stock C                            Stock D
+23 March, at more than ten times its end-January
+                                                                                                    other stocks                       Share top 4 (rhs)
+level, driven almost exclusively by profits on long
+                                                                                      Note: MtM value of Archegos long exposures, rebased at 100=31/12/2020..
+positions. Between early February and 23 March                                        Data for EEA30 counterparties.
+                                                                                      Sources: EMIR, ESMA.
+the value of the swaps grew by 250%, reflecting
+the increase in the value of the underlying stocks
+
+9
+         Using bank regulatory disclosures for end-2020,                                    firm. Relatedly, SEC (2022b) reports that, by end-March,
+         Devasabai et al. (2021) estimate that banks’ holding of                            Archegos held more than 50% of outstanding shares in
+         Archegos-related stocks amounted to more than 20% of                               five companies through cash equity and equity swaps.
+         the equity of three firms, and more than 40% for another
+ESMA TRV Risk Analysis                                                        May 2022                                                     8
+
+
+
+
+On 22 March, the price of one Archegos-related                                      counterparties. If initial and variation margins
+stock fell by close to 7% and kept declining                                        posted by Archegos had been higher,
+throughout the week, as did other stocks                                            counterparties would have been able to cover
+Archegos was highly exposed to. The large                                           better some of their losses related to the
+decline in stock prices led to an abrupt change in                                  liquidation of securities with the margins posted
+                                                                                    by Archegos10. In addition, given the market
+the value of Archegos swaps and to significant
+                                                                                    footprint of Archegos in some underlying stocks,
+variation    margins      being    requested    by                                  concentration add-ons — additional initial
+counterparties. When Archegos defaulted, the                                        margins required to account for liquidation costs
+dealer counterparties had to liquidate their                                        of concentrated positions compared to the market
+underlying long positions in the stocks, since the                                  absorbing capacity — could have reduced the
+banks were no longer hedged. Since Archegos                                         ultimate risks borne by the counterparties.
+market footprint was substantial in those stocks,                                   However, such concentration add-ons may have
+large sales by dealers aggravated the decline in                                    failed to capture the risk fully unless
+prices, leading to substantial losses for some of                                   counterparties had known all the similar positions
+the dealers, especially those who were slower to                                    Archegos held with other banks.
+liquidate their positions. On 26 March the price of                                 Reporting requirements for family offices
+two stocks dropped by more than 27%, reflecting
+                                                                                    While Archegos was legally a family office, it
+the liquidation of positions by the Archegos
+                                                                                    implemented hedge fund-like strategies without
+counterparties
+                                                                                    being subject to regulatory and reporting
+                                                                                    requirements at entity level that apply to hedge
+Chart 9                                                                             funds. Without relevant reporting requirements,
+Equity price of Archegos-related stocks                                             regulators did not have the ability to identify risks
+Sharp drop in the week of 22 March                                                  related to Archegos, including high leverage and
+110
+                                                                                    concentrated exposures. Since family offices do
+100                                                                                 not usually rely on external capital, they are
+                                                                                    typically exempted from regulatory requirements
+ 90                                                                                 that apply to funds.
+ 80                                                                                 Lack of transparency and data gaps around
+                                                                                    family offices and their exposures and strategies,
+ 70
+                                                                                    therefore, limit the risk assessment by regulators
+ 60                                                                                 and supervisors. The issue also extends beyond
+                                                                                    family offices, with other large non-bank
+ 50                                                                                 institutions such as endowments and sovereign
+                                                                                    wealth funds, currently not subject to any
+ 40
+      19-Mar 21-Mar 23-Mar 25-Mar 27-Mar 29-Mar 31-Mar                              reporting requirements at entity level.
+           Stock 1            Stock 2            Stock 3            Stock 4
+                                                                                    In the EU, family offices are subject to
+Note: Equity price of selected stocks, rebased at 19/03/2021=100.                   transaction-level reporting under EMIR for
+Sources: Refinitiv Datastream, ESMA.
+                                                                                    derivatives and under the Securities Financing
+                                                                                    Transactions Regulation for securities lending,
+                                                                                    repo, buy-sell backs or margin lending
+                                                                                    transactions.
+
+Observations     on                                                   the           Minimum margin requirements on total
+                                                                                    return swaps and derivatives reporting
+collapse of Archegos
+                                                                                    OTC derivatives trades — such as TRSs — which
+The collapse of Archegos raises a number of                                         are not centrally cleared by CCPs are subject to
+issues.                                                                             initial margin requirements. The requirements are
+Risk management and concentration risk                                              subject to a phase-in period. Counterparties with
+                                                                                    a gross notional exposure above USD 50bn have
+The extent of the losses borne by counterparty                                      been subject to those rules since September
+banks indicates that some institutions faced                                        2021 and the requirements will apply to entities
+significant risk management issues. Archegos
+                                                                                    with gross notional exposure above USD 8bn
+was able to build large and concentrated
+positions without being subject to appropriate                                      from September 2022. Under the standardized
+margin requirements by some of its                                                  schedule approach, TRSs on equity are subject
+
+
+10
+      In some cases, margins were calculated using a static                              constant over the life of the swap, irrespective of
+      approach where the initial margins were based on the                               increases in the notional (Credit Suisse, 2021).
+      notional value of the swap at inception and remained
+ESMA TRV Risk Analysis                                   May 2022                                                   9
+
+
+
+
+to an initial margin of 15% (BIS-IOSCO, 2015),                 to swaps, the SEC has recently proposed that in
+which would still allow counterparties to have a               the case of extraordinary losses, large
+leverage of 6 (Khwaja, 2021b)11.                               redemptions or significant margin events, large
+                                                               hedge fund advisers should report some specific
+Beyond reporting at entity level, the lack of
+                                                               information to the SEC within one business day
+reporting of certain transactions in the US, such
+                                                               (SEC, 2022a).
+as TRSs on a single equity, made the
+assessment of risks challenging for regulators. In             At the international level, the Financial Stability
+contrast, under EMIR, all derivatives trades,                  Board (FSB) and the International Organisation
+irrespective of the nature of the instrument, have             of Securities Commissions (IOSCO) have
+to be reported to trade repositories, making the               launched work which is aimed at improving risk
+information available to regulators and                        monitoring using trade repository data and
+supervisors. Reporting requirements for security-              analysing the use of leverage by non-banks
+based swaps in the US entered into force on 8                  (Alder, 2021; FSB, 2021).
+November 2021 (SEC, 2021b). In addition, the
+                                                               In the EU, ESMA and National Competent
+SEC issued a proposal (SEC, 2021c) that would
+                                                               Authorities (NCAs) have been working on
+require market participants to disclose large
+                                                               leverage limits in relation with the Article 25 of the
+positions on security-based swaps publicly, when
+                                                               AIFMD. As detailed in Guidelines on Article 25
+those positions exceed a given threshold (the
+                                                               (ESMA, 2020), NCAs have to regularly assess
+thresholds vary depending upon the type of
+                                                               the extent to which the use of leverage by
+security-based swap at issue).
+                                                               Alternative Investment Funds could contribute to
+Synthetic prime brokerage                                      the build-up of systemic risk. While NCAs should
+                                                               base their risk assessment on AIFMD data, the
+The default of Archegos has also shed light on
+                                                               Guidelines acknowledge that for some of the
+the use of synthetic prime brokerage by hedge
+                                                               indicators they should use in addition the best
+funds. Synthetic prime brokerage financing is
+                                                               available data, including national supervisory
+considered more efficient than ‘traditional’
+                                                               data and/or third-party data when appropriate. In
+financing from a balance sheet and/or funding
+                                                               that context, data from trade repositories can be
+perspective (Credit Suisse, 2021). Devasabai et
+                                                               used as an input that can complement
+al. (2021) argue that part of attractiveness of
+                                                               information reported by AIFs under AIFMD.
+synthetic financing relates to regulatory
+requirements. Under Basel III capital rules,
+traditional prime brokerage financing by banks
+incurs leverage and funding charges. In contrast,
+                                                               Conclusion
+synthetic prime brokerage allows banks to reduce               The collapse of Archegos has shown how risks
+capital and liquidity costs by hedging and netting             related to leverage, concentration and
+derivatives exposures against their trading book.              interconnectedness can crystallize. Beyond
+This differential treatment of synthetic structures            headline losses faced by some banks, this event
+compared to traditional cash structures has been               indicates that further work is needed to
+put forward as one of the drivers of the growth of             adequately monitor risks related to derivatives
+synthetic prime brokerage (Bank of England,                    and leverage. At the same time, this article shows
+2017).                                                         some of the ways in which the rich and extensive
+                                                               data collected by trade repositories under EMIR
+                                                               can be used by NCAs, central banks and ESMA
+Recent developments                                            to monitor risks.
+Following the events of March 2021, regulatory                 Looking forward, further work is needed to put
+authorities have taken a number of measures to                 forward a framework whereby different regulatory
+mitigate risks related to the use of leverage by               reporting could be analysed together to enable
+non-bank financial institutions.                               Authorities to monitor risks. For ESMA, this
+                                                               includes continuing the analysis of the reporting
+In the US, the SEC has recently made a series of
+                                                               information related inter alia to the AIFMD, the
+proposals to address some of the gaps identified
+                                                               Securities Financing Transactions Regulation,
+in the wake of the Archegos default. In addition to
+                                                               EMIR and the Money Market Fund Regulation.
+the reporting and disclosure requirements related
+
+
+11
+     Counterparties could also rely on an approved internal         The ISDA model also includes add-on related to
+     model — such as ISDA Standard Initial Margin Model             concentration (Khwaja, 2021a).
+     (ISDA, 2021) — rather than the standardized schedule.
+ESMA TRV Risk Analysis                         May 2022                                            10
+
+
+
+
+                                                     Khwaja, A. (2021a), Archegos, trade repositories
+References                                           and initial margin, Clarus blog May 11, 2021.
+Alder, A. (2021), A global perspective on            Khwaja, A. (2021b), Archegos, APA and
+derivatives regulation, Keynote address at ISDA      uncleared margin rules, Clarus blog May 25,
+Annual General Meeting 2021, May 10, 2021.           2021.
+Bank for International Settlements and               Securities and Exchange Commission (2021a),
+International  Organization    of    Securities      Family Office: A Small Entity Compliance Guide.
+Commission (2015), Margin requirements for
+                                                     Securities and Exchange Commission (2021b),
+non-centrally   cleared   derivatives,  Basel
+                                                     SEC Approves Registration of First Security-
+Committee on Banking Supervision and Board of
+                                                     Based Swap Data Repository; Sets the First
+the International Organization of Securities
+                                                     Compliance Date for Regulation SBSR, press
+Commission.
+                                                     release, May 7, 2021.
+Bank of England (2017), Hedge funds and their
+                                                     Securities and Exchange Commission (2021c),
+prime brokers: developments since the financial
+                                                     SBS Fraud & Manipulation; CCO Independence;
+crisis, Quarterly Bulletin 2017Q4.
+                                                     Position Reporting, fact sheet, December 15,
+Credit Suisse (2021), Report on Archegos Capital     2021.
+Management, Credit Suisse Group Special
+                                                     Securities and Exchange Commission (2022a),
+committee of the Board of Directors, July.
+                                                     Proposed Amendments to Form PF, fact sheet.
+Devasabai, K., H. Bartholomew and C.
+                                                     Securities and Exchange Commission (2022b),
+Mourselas (2021), Credit Suisse and the Wild
+                                                     SEC complaint, comp-pr2022-70.
+West of synthetic prime brokerage, risk.net
+                                                     United States Department of Justice (USDoJ)
+European Securities and Markets Authority
+                                                     (2022), Four Charged In Connection With Multi-
+(2020), Guidelines on Article 25 of Directive
+                                                     Billion Dollar Collapse Of Archegos Capital
+2011/61/EU, final report.
+                                                     Management, press release.
+Financial Stability Board (2021), Promoting
+                                                     Wilkes, S. (2021), Could an Archegos blindside
+Global Financial Stability, 2021 FSB Annual
+                                                     banks in Europe? Not really, risk.net
+Report.
+Insead (2020), Family offices: global landscape
+                                                     c6dc753b04500f08d4070e0f17cef281
+
+
+
+
+and key trends, Final report.
+International Swaps and Derivatives Association
+(2021), ISDA SIMM® Methodology version 2.4.
+

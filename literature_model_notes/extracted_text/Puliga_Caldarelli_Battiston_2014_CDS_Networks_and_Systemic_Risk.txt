@@ -1,0 +1,498 @@
+              OPEN            Credit Default Swaps networks and
+      SUBJECT AREAS:
+                              systemic risk
+     COMPUTER SCIENCE         Michelangelo Puliga1, Guido Caldarelli1,2,3 & Stefano Battiston3,4
+COMPUTATIONAL SCIENCE
+                              1
+                               IMT Alti Studi Lucca, Piazza San Francesco 19, Lucca, Italy, 2Institute of Complex Systems, CNR Rome, 3London Institute for
+              Received        Mathematical Sciences 35a South St. Mayfair W1K 2XF London UK, 4University of Zurich, Switzerland.
+       3 February 2014
+              Accepted        Credit Default Swaps (CDS) spreads should reflect default risk of the underlying corporate debt. Actually, it
+         7 August 2014        has been recognized that CDS spread time series did not anticipate but only followed the increasing risk of
+                              default before the financial crisis. In principle, the network of correlations among CDS spread time series
+            Published         could at least display some form of structural change to be used as an early warning of systemic risk. Here we
+     4 November 2014          study a set of 176 CDS time series of financial institutions from 2002 to 2011. Networks are constructed in
+                              various ways, some of which display structural change at the onset of the credit crisis of 2008, but never
+                              before. By taking these networks as a proxy of interdependencies among financial institutions, we run
+                              stress-test based on Group DebtRank. Systemic risk before 2008 increases only when incorporating a
+     Correspondence and       macroeconomic indicator reflecting the potential losses of financial assets associated with house prices in
+     requests for materials   the US. This approach indicates a promising way to detect systemic instabilities.
+   should be addressed to
+      M.P. (michelangelo.
+
+
+                              T
+                                    he financial crisis has made clear that we need empirical measures of systemic risk that are able to capture
+       puliga@imtlucca.it)
+                                    some precursors of systemic events such as the building-up of financial instability1–3. At the same time, it has
+                                    been increasingly recognized that financial networks play an important role for (in)stability properties of the
+                              financial and economic system4–10. One of the networks that has been recently investigated in terms of its relations
+                              to systemic risk is the network of derivative contracts11–13, in particular the network of Credit Default Swaps
+                              contracts14,15. Because network data regarding derivative contracts including CDS are typically confidential and
+                              hardly accessible even to regulators, there has been a growing interest in networks constructed from time series of
+                              financial indicators building on a stream of works that has already a long tradition16–23. Therefore, an important
+                              question concerns to what extent these networks are suitable candidates to provide measures of the building up of
+                              instabilities in financial markets.
+                                 In this paper, unlike other works that look at equity returns or equity volatility, we start from the daily time
+                              series of Credit Default Swaps (CDS) spreads that are considered to reflect more directly the default probability of
+                              the related institutions. In particular, our dataset encompasses a total of 176 top firms in the financial sector in the
+                              period from 2002 to 2011. The complete table of institutions names and tickers is reported in the Supplementary
+                              Information. To broaden the robustness of the results, we compare 5 different methods among the most com-
+                              monly used in the literature to construct networks from time series (e.g., linear and non-linear correlation,
+                              Granger causality and e-draw-up).
+                                 We study the evolution of these networks over time and we observe a structural change at the very onset of the
+                              crisis, end of 2008, but not before (the ‘‘crisis’’ period is defined using the independent and standard definition of
+                              ‘‘recession’’ i.e. two consecutive quarters of negative GDP growth). The financial networks have in general high
+                              density (i.e. the ratio of the links present over the possible ones) as they are built from cross-correlation of pairs of
+                              financial time series. Such correlation levels are most of the time statistically significant17–23. At the onset of the
+                              crisis the networks become even more dense, have stronger links, and their minimum spanning trees display
+                              shorter average distance. We then take the networks as a proxy of the possible interdependencies among the
+                              institutions over which the CDS are issued and we carry out an exercise of simulated stress-tests. We apply the
+                              computation of Group DebtRank to the networks in the case of a small shock hitting all the institutions. Group
+                              DebtRank is a measure introduced in a previous work5 that estimates the impact on the whole system due to a
+                              shock hitting several nodes of a financial network. It is a measure of the potential systemic loss, conditional to a
+                              given shock. Therefore, the higher the Group DebtRank the higher is the systemic risk meant as probability of a
+                              systemic event (see Methods). Similarly to the topological analysis, we observe a clear increase of Group
+                              DebtRank from the end of 2008, but not before. We finally couple the shock used in Group DebtRank to a
+                              macroeconomic indicator reflecting the potential loss of financial products depending on house prices in the US
+                              and In this case we find a building up of the values of Group DebtRank during the several years before 2008.
+
+   SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                                    1
+                                                                                                    www.nature.com/scientificreports
+
+
+   Overall, the results suggest that not only the raw time series of CDS     each week, we then assign a link between a pair of institutions if the
+spreads did not anticipate the crisis but also networks constructed          comovements of the two time series during the preceding 6 (12)
+from CDS daily time series are not able to capture, alone, the building      months fulfill certain criteria (see Methods).
+up of systemic risk in the financial system. We do not investigate here         We repeat this procedure using six different methods among the
+why this is the case, although these results raise a number of inter-        most commonly used in the literature to construct networks from
+esting questions regarding the functioning of the CDS market and             time series (i.e., linear (Pearson) correlation, correlation slope, non-
+the trading of risk within the financial system. The results also sug-       linear correlation, time-lagged Pearson correlation, Granger caus-
+gest that incorporating appropriate macroeconomic indicators in the          ality and drawups, see Methods).
+network measures could be a promising way to detect instabilities.              First, we study the evolution over time of the measure (number of
+                                                                             vertices), the density and the basic structure of the networks as mea-
+Results                                                                      sured by the average distance.
+Evolution of network topology. By looking at the daily time series of
+Credit Default Swaps (CDS) spread in Figure 1 (left), we observe that        Network measures. The size N (number of nodes) of the network is
+the period 2002–2007 is characterized by low values of the spreads           defined as the number of institutions that have at least one link to
+and low volatility (with some minor burst in 2005), while from               some other institution, i.e. by construction there are no disconnected
+the beginning of 2007 spreads rapidly increase reaching values               nodes. This means that the time series of an institution has to comove
+sometimes 10 or more times larger than they were before. The                 at a statistically significant level, according to the selected network
+same figure shows also the behaviour of the average market                   construction method, with the time series of at least another
+capitalization for the same set of companies. After a steady                 institution in order to be counted in the network. Because the
+increase in the period 2002–2006, from the beginning of 2007 the             definition of comovement varies across the methods, the various
+average value decreases steadily and by the end of 2008 drops by             measures may vary as well. Finally, by construction when we
+almost 50%. The point of inversion for the two curves occurs almost          discuss about a given year/period we are referring to the backward
+at the same time. For the sake of our successive analyses, we compare,       looking intervals e.g. 2007 is the period from 2006 to 2007. As shown
+in Figure 1 (right), the ratio of the house price index over the             in Figure 2 (top left), with methods (1–4) the network size increases
+household disposable income, denoted as HPI. The period under                steadily from values close to 10 in 2002 up to about 130 in 2010, with
+examination is about 30 years, from 1983 to 2011. Roughly                    a plateau in 2005.
+speaking, this ratio provides an estimate for the average price of a            The plot of the link density shows an increase in the measure
+house in terms of the average income available to households to              during the period 2007/2011 less evident for Drawups and lagged
+purchase a house (see more details in Methods). The beginning of             Pearson (that shows an almost constant link density during the
+2007 is also the moment when the HPI over income ratio reaches a             years). The average spanning tree path length is similar for all meth-
+peak of about 14 and starts to decrease after 15 years of upward trend.      ods except for the lagged Pearson that does not reproduces correctly
+The average value of the ratio over the 30 years period is 12. This          even the size of the network. This is probably due to the lack of
+latter indicator will become relevant in the final part of the analysis.     significant correlation between the curves after a few days i.e. the
+   We analyse the daily time series of CDS spreads using a rolling           lag destroys the correlation and makes the links weaker.
+window of 6 or 12 months (only for the Drawups/comovements                      Notice that the links in the network are directed in the cases of
+method) that moves in steps of 1 week. We represent institutions             time-lagged Pearson, Granger causality and Drawups methods, while
+associated with the CDS spreads with the nodes of a network. For             they are undirected in the three other cases.
+
+
+
+
+Figure 1 | (Left) The average CDS price for the 176 institutions (red) and the average market capitalization (black) of the same companies. (Right) The
+ratio of house price index over household disposable income.
+
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                               2
+                                                                                                   www.nature.com/scientificreports
+
+
+
+
+Figure 2 | The main network measures with several network construction methods. (Top Left) Network measure (i.e. number of nodes).
+(Top Right) Average degree. (Bottom Left) Link density. (Bottom Right) Minimum spanning tree average path length.
+
+Density. The density of the networks is simply the fraction of links         followed by a sharp and steady increase. In linear scale, the values
+that exists out of the number of possible links. As shown in Figure 2        in the period 2002–2007 would be almost invisible compared to
+(bottom left), the networks have in general high link density, from          those afterwards.
+20% to 50% depending on the network construction method and on                  As a second step of the analysis, we consider the links in the net-
+the time period. Notice that we consider only the links that are             works (originated as described in the previous section) as a proxy of
+statistically significant (see Methods). At the onset of the crisis the      the interdependencies among institutions and we carry out an exer-
+density increases. This implies that the number and the intensity of         cise of simulated stress-tests. It is worthwhile noticing that cross-
+the interdependences among nodes in the network increase; a feature          border exposures between top financial institutions in the world
+that is relevant for distress propagation, as we will see later on.          are undisclosed even to regulators. Furthermore also within-border
+                                                                             exposures are only partially known to regulators in certain countries.
+Average degree and average distance. Because many of the                     Therefore, proxies inferred from time series are a necessary instru-
+networks are very dense, in line with previous works on                      ment to investigate systemic risk.
+correlation networks17,18, we extract the minimum spanning tree                 We apply the computation of Group DebtRank to the networks
+(MST) of each undirected network. The average path among nodes               constructed as in the previous section in the case of a small shock
+in the MST is a measure of the distance among nodes in the network           hitting all the institutions. Group DebtRank is a measure introduced
+along a set of strong links. As shown in Figure 2 (bottom right), we
+                                                                             in a previous work24 that, assuming to know mutual exposures and
+observe a sharp increase of this quantity in the MST in 2003; after
+                                                                             levels of capital across banks, computes the impact of a shock hitting
+that it increases only slightly.
+                                                                             several banks taking into account the network effects (see Methods).
+   Although the statistical test to retain the links is the same, we
+                                                                             It measures the potential systemic loss, conditional to a given shock.
+notice substantial differences among the different methods when
+                                                                             Therefore, ceteris paribus, the higher the Group DebtRank, the
+we look both at the average degree and the density. Notice that the
+                                                                             higher the systemic risk (meant as probability of a systemic event,
+average degree equals N-1 times the density, where the network size
+                                                                             as shown in Methods).
+N varies in time.
+   The average degree (Figure 2, top right) is close to 10 in 2002,             Since the matrices of exposures among institutions over time
+reaches a first peak around 2005, drops slightly in 2006, increases          are not available, we need to analyse different scenarios. We are
+again until the first half of 2010 up to values twice as large as in 2005,   not aware of a consistent way to make the strength of the links
+and finally drops at the end of 2010. In general the directed networks       obtained with the various methods comparable among each
+(lagged Pearson, Granger, drawups) yields sparser networks. The              other. Actually, this is unsolved problem in the field. Here, we
+networks obtained with the Granger causality method show some                take the strength of the links computed with the various methods
+cyclic behavior over time in size and density. On average, we observe        and we rescale them all by a parameter a in order to have them
+a gradual growth over time of the number of nodes, the number of             varying in a comparable range. Therefore, the plots in Figure 3
+links and their weights. We also observe a structural change in the          (right) may use different values of a depending on the method.
+period 2005–2007 in the sense that the average degree and the density        The purpose of this plot is to illustrate the behaviour over time
+drop down. Notice that according to the rolling window method, the           across methods. While the spreads are a measure of individual
+interval is always backward-looking, e.g. 2007 means August 2006 to          default risk of institutions, Group DebtRank measures the sys-
+July 2007. This finding is relatively robust across methods.                 temic impact of a shock on all of them taking into account the
+                                                                             network effects. It is therefore interesting to compare the values
+Group DebtRank analysis. In Figure 3 (left) we report the values             of Group DebtRank (Figure 3, right) with the values of the
+of the CDS spreads over time in semi-log scale. We observe that              spreads from which they are derived (Figure 3 left). In both cases
+the minimum in the spread is reached in the beginning of 2007                the years 2005–2007 correspond the minimum of risk.
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                           3
+                                                                                                       www.nature.com/scientificreports
+
+
+
+
+Figure 3 | (Left) CDS spreads over time for the selected institutions (semi-log scale). The color of each line is assigned according to the average value of
+the spread for the single institution over the whole period. (Right) Evolution over time of Group Debt Rank (Group DebtRank), according to the
+various methods. The value of the parameter a for each method can slightly differ and has been set to emphasize the difference between the periods before
+and after the end of 2007.
+
+   Despite the differences in the absolute values of Group DebtRank,              It is true that prices did not drop in the space of weeks when the
+some findings are common to the six methods. First, relative to the            bubble burst (it actually took 3 years). However, what is similar to the
+values of Group DebtRank in the crisis period of 2008–2011, the                scenario depicted above is that as prices started to decrease they
+values of Group DebtRank are substantially lower than in the years             continued to do so and eventually dropped down to roughly the
+before. Second, all methods yield also a peak of Group DebtRank in             mentioned baseline value by the beginning of 2010. The moment
+2004–2005. With Granger causality and time-lagged Pearson cor-                 at which prices start to decrease would have been of course imposs-
+relation, such a peak is about 50% smaller than the values reached             ible to forecast. However, it seems reasonable to say that when the
+after 2008. Third, all methods show a clear drop of Group DebtRank             bubble bursts prices tend to fall down to the baseline value, although
+in the years 2005–2007. Remarkably, this means that, regardless of             it would be impossible to make precise statements on this. In this
+the method used to construct the network, the systemic risk esti-              paper, these considerations are simply a motivation to model the size
+mated from the network of CDS comovements was at a minimum                     of the shocks hitting the system. Essentially, we are coupling the
+right before the onset of the crisis. In summary, we observe a clear           network effects with a macroeconomic indicator reflecting housing
+increase of Group Debt Rank from the end of 2007, while before 2007            prices.
+the network constructed from the signal of the CDS market do not                  In Figure 4, the solid lines represent the values of Group
+indicate any building up of risk.                                              DebtRank, i.e. the systemic impact, obtained combining network
+                                                                               effects and macro shock. The dashed lines refer to the systemic
+Group DebtRank and house price index. As a last exercise, we want              impact of the macroeconomic shock alone, without the network
+to modulate the shock entering in the Group DebtRank computation               effect. Red lines refer to a scenario with a stronger shock (i.e. 20%
+with some macroeconomic indicator. Many practitioners agree that               of losses for each institution modulated by the external HPI levels, see
+the asset class related to the housing sector is often a good predictor        Methods), while blue lines refer to a smaller shock (10% of losses for
+of bubbles and crises. In particular, it was responsible for triggering        each node). Higher values of Group DebtRank stand for higher sys-
+the credit crisis in 20083 since most financial institutions had               temic risk. The baseline of the external shock (here the dashed lines)
+increasing amounts of mortgage-derived assets in their balance                 is a curve that shows an increase in the house price levels from a value
+sheets in the period before 2008. When they then tried to sell                 of about 12 (2002) to 14 (beginning 2007), i.e. a rise of about 15% and
+them, the price plummeted and eventually many of those in-                     finally a dramatic drop of about 30% to the end of 2011, see for
+stitutions had to rely on rescue emergency programs5.                          reference Fig. 1 (Right). In this plot the long-term average of that
+   The scenario we have in mind is the following. Assume that the              curve (11.9) is used as reference value (see also methods).
+financial institutions in the data set have a certain exposure to such            Figure 4 (left) shows the results we obtain with the networks
+class of assets in their balance sheets and assume that, if the bubble         constructed using the Pearson correlation. As in Figure 3 (right),
+bursts on day t, then prices drop rapidly down to a ‘‘baseline’’ value.        there is a build-up and a precursory peak in 2005, a tranquil
+We then ask the question: What would be the impact of such a shock             moment in 2006 and a sharp increase in 2007–2009. Figure 4
+to the system taking into account the network effects? (with the               (right) refers to the network constructed with the drawup method,
+caveats mentioned above). Then we vary the day t at which the shock            where we also observe a build-up of the values of Group
+occurs across the whole time range of the data set. In the exercise, we        DebtRank already several years before 2008. There is still a peak
+take the ratio of the house price index (HPI, corrected for inflation)         in 2005 and a minimum in 2006 but the increase in 2007–2009 is
+over household disposable income index, normalized in such a way               less sharp and follows an upward trend on a longer period. In
+that the long term average is the baseline for the 100% value (see             both cases the network effect can be very strong, as it amplifies the
+Methods). The aim is to have a rough estimate of the maximum                   effect of the macro shock by a factor of about 4 as in the scenario
+potential loss in value of the financial assets that depended on house         depicted in the figure. The build-up observed in Figure 4 can be
+prices in the US, such as mortgage-backed securities. Using a com-             explained in the following way: the deviation over time of the asset
+mon practice in economics in which an index is compared to its                 prices from the baseline keeps increasing from about 1999 until
+long-term average baseline, we take as the latter the average value            about 2008, translating into an increasing size of the shock that, in
+that prices had in the previous period.                                        our exercise, hits the system at any time t. On the one hand, the
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                                    4
+                                                                                                         www.nature.com/scientificreports
+
+
+
+
+Figure 4 | Values of GDR (Group DebtRank) for the Pearson method (Left) and the Drawups method (Right), for two levels of the intensity a of mutual
+exposures and two scenarios. The solid lines represents the values obtained combining network effects and macro shock. The dashed lines refer to the
+systemic impact of the macroeconomic shock alone, without the network effect. Red lines refer to a scenario with a stronger shock (i.e. 20% of losses for
+each institution modulated by the external HPI levels, see Methods), while blue lines refer to a smaller shock (10% of losses for each node).
+
+house price index decreases after 2008 and thus the size of the               impact curves that are closer to each other than to those obtained
+shock decreases accordingly. On the other hand, from 2007 the                 with the three methods yielding directed networks (time-lagged
+number of links increases (see Figure 2 bottom right) as well as              Pearson, Granger causality and drawups). However, the results we
+their weights (plot not shown). As a result of the combination of             find are not always coherent across methods.
+these two trends, the values of Group DebtRank keep increasing                   This last finding contributes some constructive criticism to a
+after 2007 because the network effects are stronger than the                  stream of recent works on the systemic importance of financial insti-
+decrease in shock size (see the dashed lines in figure 4 corres-              tutions, which use networks constructed using a single method –
+ponding to the case of no network effect).                                    typically undirected networks obtained with Pearson correlation,
+                                                                              or Granger causality30 and apply measures not specifically designed
+                                                                              to capture financial risk (e.g. eigenvector centrality).
+Conclusion
+                                                                                 Furthermore, our results also show that incorporating appropriate
+Overall, our results suggest that networks constructed solely from            macroeconomic indicators in the network measures could be a
+CDS time series are not able to capture the building up of systemic           promising way to detect the building-up of systemic instabilities in
+risk in the financial system. This is at odd with the idea that the CDS       the financial system as demonstrated by our exercise. Notice that
+market should be pricing the risk of distress of the institutions for         network effects in the financial system can amplify the impact of a
+which CDS are traded. The fact that CDS spreads themselves did not            macro-shock by several times. Thus, basing the computations on the
+show any early warning had attracted already some attention. Some             macroeconomic indicator alone would yield a substantial under-
+authors suggest that the increase of house prices all over the US was         estimation of systemic risk.
+anomalous and that there was no consensus on the consequences                    We also observe a large variance on the estimated systemic risk
+that the burst of the housing bubble could have2. In particular, there        depending on the severity of the scenario considered. This means
+was confidence that the new financial instruments, including the              that when fundamental information on exposures is undisclosed,
+CDS themselves, could mitigate the risk25. In principle, the networks         regulators are not in the position to make reliable estimates of sys-
+of CDS comovements could have carried additional information,                 temic risk based on network data reconstructed from time series. The
+which was not directly visible from the time series. Our findings             issue of how much data disclosure is necessary to improve this situ-
+indicate that this is not the case. We do not investigate here the            ation is going to be a challenging question for future research on
+reasons of this state of affairs, we only suggest that it may deserve         systemic risk.
+further attention.
+   Moreover, our findings show that reconstructing networks from              Methods
+time series poses a number of challenges. There are several methods           Datasets: HPI and CDS. The data of the house price index (HPI) are freely
+in the literature. It is not clear how (and maybe it is not even possible)    downloadable from the federal housing finance agency (http://www.fhfa.gov). HPI is
+                                                                              defined as the ratio of the house price index over the household disposable income26.
+to compare the values of the link weights across the various methods.
+                                                                              This captures by how many times the average cost of a house exceeds the yearly
+Therefore, it is not clear how to compare the results of a same stress        average income of a household. For more details see the reference above.
+test conducted on networks obtained with different methods. This is              The dataset we used for the CDS consists of 176 daily time series of CDS spreads
+a fundamental challenge if we aim at increasing the robustness of our         associated with top financial institutions in US and Europe with a maturity tenure of 5
+                                                                              years. The complete table of institutions names and tickers is reported in the
+assessments of systemic risk starting from time series data.                  Supplementary Information. The set refers to single entity CDS, denominated in
+   We observe that the three methods yielding undirected networks             euros and in dollars, curves are in basis points. Each time series ranges from 2nd
+(Pearson, Pearson slope, non-linear correlation) give systemic                January 2002 to 30th November 2011.
+
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                                             5
+                                                                                                                              www.nature.com/scientificreports
+
+     Missing data points and non-trading days are treated as follows.                           especially for the larger movements. The most important property of this measure is
+                                                                                                that a value of zero distance correlation implies that the two random variables are
+1.     we compute the fraction of non missing points in each segment of the rolling             independent, in contrast with the Pearson correlation where with a value of zero the
+       window. If in the current window this fraction is larger than 30%, the time series       two random variables could be still dependent. The mathematical formulation of this
+       is not considered and the cross-correlation of this time series with all the other       measure starts with the definition of the distance covariance. Let Xa(t), Xb(t) be two
+       series is set to 0.                                                                      time series.
+2.     if instead in a given window two series have less than 30% missing points then              We compute the Euclidean distances between all possible pairs of data points in the
+       the correlation between them is computed but using only those days when both             series:
+       CDS are simultaneously traded.                                                                                                     
+                                                                                                                                ajk ~ Xa tj {Xa ðtk Þ                               ð3Þ
+   We represent institutions associated with the CDS spreads with the nodes of a
+network. For each week, we then assign a link between a pair of institutions if the                                                          
+comovements/correlation of the two time series during the previous 6 months fulfil                                                  bjk ~ Xb tj {Xb ðtk Þ                               ð4Þ
+certain criteria described further below.
+   Because for each week, we need to be able to look into 6 or 12 months back in the            We now define the matrices A, B whose elements are:
+past, our results start from 1st July 2002 or 1st Jan 2003 (Drawups method). We have
+                                                                                                                                    Ajk ~ajk {aj {ak zajk                            ð5Þ
+noticed that, from the end of 2010, several CDS are not traded anymore or data points
+are missing in the dataset. To ensure that a time series is suitable to be used in the
+computation, we require that each window (182 days) has at least 30% of non-null                                                    Bjk ~bjk {bj {bk zbjk                            ð6Þ
+data points, that is 54 days with non null data points. The final part of the time series
+does not fulfil this requirement. Therefore, the computation ends on 16th May 2011.                                                               ak is its average on the k-th column, and
+                                                                                                 where aj is the average on the j-th row of aij, 
+Overall, we construct about 450 weekly networks. We repeat the construction pro-                bjk the average on the whole matrix. The distance covariance is then defined as:
+cedure using five different methods for measuring the comovements, as described in
+the following. The only exception to the use of the log-returns is the case of the                                                             1 X n
+                                                                                                                             dCovn2 ðXa ,Xb Þ~ 2      Ai,k Bj,k :                       ð7Þ
+method based on the e-drawups where the co-movements are extracted from the                                                                   n j,k~1
+original spread time series. The same method is also the only case in which we use a
+window of 12 months instead of 6 months.                                                        The definition of the distance correlation is
+   The original daily time series are transformed into daily log-returns,
+                                                                           commonly
+                                                                           as
+                                                                  Pðtz1Þ                                                                       dCovðXa ,Xb Þ
+done in the finance literature, according to the formula rt ~log              . The use of                             dCorrn2 ðXa ,Xb Þ~ pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ :     ð8Þ
+                                                                    Pðt Þ                                                                  dVar ðXa ÞdVar ðXb Þ
+the log-returns decreases the variance of the sample and makes easy the randomi-
+zation of the sample, used to build the confidence level tests.                                 The interesting property of this definition is that dCorr is bounded in the interval
+                                                                                                (0, 1) and it is higher when the dependence between Xa and Xb is stronger. We filter
+Network construction method based on Pearson correlation. There is a body of                    the dCorr with the same finite size test of the Pearson correlation. Using a significance
+works describing the construction of networks from time series by means of some                 level of 95% we obtain 0.4 as critical value for dCorr.
+variant of the basic definition of Pearson correlation17,18,20,27:
+                                                                                            Network construction method based on Granger Causality. Another approach is to
+                                                         j
+                                            i Þ Xj ðt Þ{X
+                                E ðXi ðt Þ{X
+                          rij ~                                ,              ð1Þ               use the Granger causality. We fit the time series Xi(t) with a vector whose elements are
+                                           si sj                                                defined as
+where Xi(t) and Xj(t) are two vectors of time series data points (e.g., [Xi(t1), Xi(t2), …,                                               X
+                                                                                                                                          N1
+
+Xi(tN)]) and si and sj are the respective standard deviations. A link is assigned                                            X1A ðt Þ~           at X1A ðt{tÞz ðt Þ:                    ð9Þ
+between the nodes i and j associated to the two time series if they show a significant                                                    t~1
+
+value, rij, of correlation (positive or negative). As we are using finite size time series (6   We ask if the time series Xi(t) can be ‘‘caused’’ by the time series Xj(t). To this end, let
+months 5 182 days) of at least 30% of 182 5 54 non null points, we need to ensure               us consider also for the series Xj(t) its fit through autoregression
+that the correlation level is significant for samples of size 54. For larger samples the
+acceptance level of the correlation is lower as the small sample effect tends to                                                           X
+                                                                                                                                           N2
+disappear. This limit is then the most conservative way to filter out the non spurious                                        X2A ðt Þ~          bt X2A ðt{tÞz ðt Þ                    ð10Þ
+correlation of the small samples, larger samples will be non randomly correlated at                                                        t~1
+
+that level. We create a simple statistical test to calculate the 95th quantile level of the r   where the N1 coefficients at are determined to fit Xi(t) and the N2 coefficients bt are
+distribution of samples (obtained randomly from the original, actual population of
+                                                                                                determined to fit Xj(t). The Granger causality measures the improvement in the error
+log-return prices) of size 54. With 10000 samples of length 54, the critical level of r at      estimation (measured as a variance gain) obtained fitting the series Xi(t) with a new
+the 95th quantile is 0.22. For this reason the correlation between two time series to be
+                                                                                                autoregression
+significant must be larger than 0.22 (or below 20.22 for the negative value). As the
+value of rij in Equation (1) ranges in the interval (21, 1), it is useful to remap it into                                  X
+                                                                                                                            N1                       X
+                                                                                                                                                     N2
+the interval (0, 1) following17 (with a slight modification):                                                   Y1A ðt Þ~         at X1A ðt{tÞz            bt X2A ðt{t{pÞz ðt Þ,       ð11Þ
+                                            rﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ                                                           t~1                      t~1
+
+                                               2 1{rij                                          where p measures a time delay. If the new fitting series Y1A has a lower error (smaller
+                                  wij ~1{                         :                       ð2Þ   variance) than the one of X1A , then we say that Xj(t) Granger-causes Xi(t).
+                                                   2
+                                                                                                  In order to measure the extent of the variance reduction, we use the classical
+The quantity wij is the weight of the link, which increases with the correlation.               coefficient of determination defined as:
+                                                                                                                                                       sexp
+Network construction method based on correlation. slope A variation of the                                                               R2 ~1{              ,                         ð12Þ
+previous method consists in performing a linear fit between the two time series under                                                                 sunexp
+examination. If the correlation is significant, the slope of the fitted line can be positive
+or negative depending from the orientation of the line. Since the slope is not limited to       where sexp is the ‘‘explained variance’’ (i.e. the variance of the joint model
+a finite interval, a cutoff must be selected according to the distribution of the slopes:       Y1A ~X1A zX2A ), while sunexp is the variance of X1A . If there is some variance reduction
+the interval (0, 2) is large enough to accommodate more than the 95% of points (see SI          with the joint model, i.e. 0 , sexp , sunexp, then R2 g (0, 1), with higher values of R2
+for the graph). Finally we rescaled linearly the weights from (0, 2) to (0, 1). In order to     implying higher likelihood of Xj(t) Granger-causing Xi(t).
+build the network we use the eq.(2) after having filtered out the non significant                  In our analysis, when we refer to networks constructed using the method based on
+correlation levels.                                                                             Granger-causality, we assign as weight wij of the link between institution i and j the
+                                                                                                coefficient of determination R2 computed between the time series of two CDS spreads
+Network construction method based on time-lagged Pearson correlation.                           for institutions i and j.
+Network construction method based on time-lagged Pearson correlation. The time-
+lagged Pearson correlation method consists in computing the ordinary Pearson                    Network construction method based on drawups. Finally, we also use a
+correlation as described above but with the two time series shifted by a variable time          modification of the e-drawup method23. This method allows to establish if two series
+interval (from 1 to 5 days). The correlation r(Xi(t), Xj(t))Dt is estimated between series      are co-moving during the same time window in a statistically significant way.
+Xi(t) and Xj(t 1 Dt) where 1 , Dt # 5 and averaged across the five values of Dt. This              Differently from the methods described above, we do not start from the time series
+value is then assigned as weight wij of the link between node i and j.                          of log-arithmic returns but from the original spread time series. An e-drawup is
+   Network construction method based on Brownian correlation Another method we                  defined as an upward movement (i.e. local minimum, local maximum and sub-
+use is based on a non-linear correlation measure known as Brownian correlation, or              sequent local minimum) in which the amplitude of the rebound (i.e, the difference
+distance correlation28. The Brownian correlation captures non linear contributions              between the local maximum and 2nd local minimum) is larger than a threshold e.
+
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                                                                    6
+                                                                                                                             www.nature.com/scientificreports
+
+This quantity is tuned as a function of the variance in a window of t days preceding            shock. Data can be downloaded from the Federal housing finance agency
+the drawup. In this paper, in order to avoid the necessity to choose a value for e, we          (http://www.fhfa.gov)
+introduce a peak detector.                                                                         As a final remark, we note that it would make sense to assign the market capital-
+   We first verify that in the time series the autocorrelation of the returns of the spread     ization as proxy of size to each institution if we want to estimate its impact on the
+become negligible already after 5 days (i.e. one working week). This means that local           market. However, the market capitalization is strongly varying during the crisis and it
+maxima that are away from each other by more than 5 days are not due to auto-                   can mask the other effects. In order to separate the network effects captured by the
+correlation. In order to select such maxima we apply a peak filtering algorithm that            prices from the effects induced by the capitalization we used here a constant value for
+smoothes out the local maxima within the 5 days interval and identifies the most                the node size.
+prominent peaks in a window of 5 days. The peak detector is a standard set of methods
+used in the Python library mlpy based on the work29 to find the extrema within a
+rolling window of length w. The code is conceived to avoid the initial selection of the         1. Haldane, A. G. Rethinking the financial network. Speech delivered at the Financial
+starting point, as it selects for the starting point of the rolling window (w 5 5) the              Student Association, Amsterdam, The Netherlands. Tech. Rep. (2009).
+initial, most prominent, peak.                                                                  2. Brunnermeier, M. K. Deciphering the Liquidity and Credit Crunch 2007–2008.
+   The drawups in the series i must be compared to the drawups of the series j. If a                J. of Ec. Persp. 23, 77–100 (2009).
+drawups occurs at time t in series i and another one is occurring in series j at time t 1       3. Alessi, L. & Detken, C. Quasi real time early warning indicators for costly asset
+dt, where dt , t 5 5 days, we say that at that moment i and j are co-moving. Two time               price boom/bust cycles: A role for global liquidity. Eur. J. of Pol. Ec. 27, 520–533
+series may have many co-movements, but these could be an effect of a random                         (2011).
+fluctuations.                                                                                   4. Andrew G. Haldane & Robert M. May. Systemic risk in banking ecosystems.
+   Therefore, we perform a permutation test to compute the probability of n random                  Nature 469, 351–355 (2011).
+co-movements between the two series. We say that the number of co-movements is                  5. Battiston, S., Puliga, M., Kaushik, R., Tasca, P. & Caldarelli, G. DebtRank: too
+significant if it exceeds the number of those occurring in the random case (with 95%                central to fail? Financial networks, the FED and systemic risk. Sci. Rep. 2, 541;
+of confidence). Dividing the number of co-movements with the maximum number of                      doi:10.1038/srep00541 (2012).
+weeks in the series (there is at most one drawup per week after the peak filtering) we          6. European Central Bank. Financial Networks and Financial Stability. Special
+obtain a number in (0, 1), which we assign as weight to the link between i and j.                   feature in the December financial stability report (2010).
+                                                                                                7. Amini, H., Cont, R. & Minca, A. Stress Testing the Resilience of Financial
+Group DebtRank. On the networks we applied the Group DebtRank methodology, a                        Networks (2010).
+variation of the DebtRank algorithm that allows to estimate a the systemic impact of a          8. Gai, P. & Kapadia, S. Contagion in financial networks. Proc. Roy. Soc. A 466,
+shock to a group of nodes in the network. In particular, we focus on small shocks                   2401–2423 (2010).
+hitting the whole network and we want to measure the final effect, due to the                   9. Roukny, T., Bersini, H., Pirotte, H., Caldarelli, G. & Battiston, S. Default Cascades
+reverberations through the network. We define the impact of node i on node j as a Wij,              in Complex Networks: Topology and Systemic Risk. Sci. Rep. 3, 759; doi:10.1038/
+where Wij is the weight of the link assigned using the various construction methods                 srep02759 (2013).
+described earlier and a is a parameter. Notice that the matrix W is, in general, neither        10. Huang, X., Vodenska, I., Havlin, S. H. E. & Stanley, H. E. Cascading Failures in
+column-stochastic nor row-stochastic. The impact of i on its first neighbours is                    Bi-partite Graphs: Model for Systemic Risk Propagation. Sci. Rep. 3, 1219;
+X
+      Wij vj , where, in general, vj could be a measure of the economic size of j. As               doi:10.1038/srep01219 (2013).
+    j                                                                                           11. Cont, R. Credit default swaps and financial stability. Banque de France, Fin. Stab.
+explained below, here we take vj 5 1 for all j. In order to take into account the impact            Rev. 14 (2010).
+of i on its indirect successors (that is, the nodes that can be reached from i and are at       12. Markose, S. M., Giansante, S., Gatkowski, M. & Rais Shaghaghi, A. Too
+distance 2 or more), we introduce the following process. To each node we associate                  interconnected to fail: financial contagion and systemic risk In network model of
+two state variables. hi is a continuous variable with hi g [0, 1]. Instead, si is a discrete        CDS and other credit enhancement obligations of US Banks. University of Essex,
+variable with 3 possible states, undistressed, distressed, inactive: si g {U, D, I}.                Econ. Discuss. Pap. 683 (2010).
+Denoting by Sf the set of nodes in distress at time 1, the initial conditions are:              13. Battiston, S., Caldarelli, G., Georg, C.-P., May, R. M. & Stiglitz, J. E. The complexity
+hi(1) 5 y ;i g Sf; hi(1) 5 0 ;i 1 Sf, and si(1) 5 D, ;i g Sf; si(1) 5 U ;i 1 Sf. The                of financial derivative networks. Nat. Phys. 9, 123–125 (2013).
+parameter y measures the initial level of distress: y g [0, 1], with y 5 1 meaning              14. Clerc, L., Gabrieli, S., Kern, S. & El Omari, Y. Assessing contagion risk through the
+default. The dynamics is defined as follows,                                                        network structure of CDS exposures on European reference entities. In AFSE
+                      (                                 )                                           Meet. 2013, (2013).
+                                       X
+          hi ðt Þ~min 1,hi ðt{1Þz           Wji hj ðt{1Þ , where j sj ðt{1Þ~D,         ð13Þ     15. Brunnermeier, M., Clerc, L. & Scheicher, M. Assessing contagion risks in the CDS
+                                          j                                                         market. Banque de France, Fin. Stab. Rev. 17, 23–134 (2013).
+                                                                                                16. Kullmann, L., Kertész, J. & Kaski, K. Time-dependent cross-correlations between
+                       8                                                                            different stock returns: A directed network of influence. Phys. Rev. E 66, 26125
+                       >
+                       <    D       if hi ðt Þw0 , si ðt{1Þ=I , si ðt{1Þ=D                          (2002).
+            si ðt Þ~        I       if si ðt{1Þ~D                                       ð14Þ    17. Bonanno, G., Caldarelli, G., Lillo, F. & Mantegna, R. N. Topology of correlation
+                       >
+                       :
+                           si ðt{1Þ otherwise                                                       based minimal spanning trees in real and model markets. Phys. Rev. E 68, 046130
+                                                                                                    (2003).
+for all i, where all variables hi are first updated in parallel, followed by un update in       18. Bonanno, G. et al. Networks of equities in financial markets. Eur. Phys. J. B 38, 1–9
+parallel of all variables si. After a finite number of steps T the dynamics stops and all           (2004).
+the nodes in the network are either in state U or I. The intuition is that a nodes goes in      19. Heise, S. & Kühn, R. Derivatives and credit contagion in interconnected networks.
+distress when a predecessor just went in distress and so on recursively. The fraction of            Eur. Phys. J. B 85, 115 (2012).
+propagated distress is given by the impact matrix Wij. Because Wij # 1 the longer the           20. Tumminello, M., Lillo, F. & Mantegna, R. N. Correlation, hierarchies, and
+path from the node i initially in distress and node j, the smaller is the indirect impact           networks in financial markets. Journ. Econ. Behav. & Org. 75, 40–58 (2008).
+on j. Notice that a node that goes in the D state, will move to the I state one step later.     21. Amaral, L. A. N. et al. Virtual round table on ten leading questions for network
+This means that if there is a cycle of length 2 the node will not be able to propagate              research. Eur. Phys. J. B 38, 143–145 (2004).
+impact to its successor more than once. This condition satisfies the requirement,               22. Caldarelli, G., Chessa, A., Pammolli, F., Gabrielli, A. & Puliga, M. Reconstructing a
+mentioned earlier, of excluding the walks in which an edge is repeated.                             credit network. Nat. Phys. 9, 125–126 (2013).
+   The DebtRank of the set Sf is then defined as                                                23. Kaushik, R. & Battiston, S. Credit default swaps drawup networks: too
+                                    X                X                                              interconnected to be stable? PloS one 8, e61815 (2013).
+                               R~        hj ðT Þvj {   hj ð1Þvj ,                     ð15Þ      24. Battiston, S., Di Iasio, G., Infante, L. & Pierobon, F. Capital and contagion in
+                                      j             j                                               financial networks. MPRA Work. pap. ser., no. 52141 (2013).
+                                                                                                25. Tatom, J. Is your bubble about to Burst? NFI Work. Pap., 2005-WP-02(4119),
+i.e., R measures the distressed induced in the system, excluding the initial distress. If Sf        (2005).
+is a single node the DebtRank measures the systemic impact of the node on the                   26. Calhoun, C. A. OFHEO house price indexes: HPI technical description (1996).
+network. In this case, it is of interest to set y 5 1 and to see the impact of a defaulting     27. Sewell, M. Characterization of Financial Time Series. UCL Res. Not. 1 (2011).
+node. If Sf is a set of nodes it can be interesting to compute the impact of a small shock      28. Szekely, G. J. & Rizzo, M. Brownian distance covariance. The Ann. of App. Stat. 3,
+on the group. Indeed, while it is trivial that the default of a large group would cause the         1266–1269 (2009).
+default of the whole network, it is not trivial to anticipate the effect of a little distress   29. Albanese, D. et al. mlpy: Machine learning python (2012).
+acting on the whole group.                                                                      30. Billio, M., Getmansky, M., Lo, A. W. & Pelizzon, L. J. of Fin. Econ. 104, 535–559
+   The Group debt rank is a version of the DebtRank that computed the overall                       (2012).
+distress of the network shocking all the nodes with an initial shock y. Here we link y
+to the ratio of the house price index over disposal income in the following way.
+                                   yðt Þ~g:HPI ðt Þ=hHPI i                              ð16Þ    Acknowledgments
+                                                                                                We thank Frank Schweitzer for his support since part of this work was carried out when S.B
+Where ÆHPIæ is the long term average of the house price index versus the household              and M.P. were employed at the Chair of Systems Design of ETH Zurich, directed by him.
+disposable income26 and g is an arbitrary constant that modulates the external                  S.B. acknowledges financial support from the Swiss National Science Foundation project
+
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                                                                    7
+                                                                                                                         www.nature.com/scientificreports
+
+‘‘OTC Derivatives and Systemic Risk in Financial Networks’’ (grant no. CR12I1-127000/1)    Competing financial interests: The authors declare no competing financial interests.
+and the Swiss National Science Foundation Professorship, grant no. PP00P1_144689/1. All
+                                                                                           How to cite this article: Puliga, M., Caldarelli, G. & Battiston, S. Credit Default Swaps
+the authors acknowledge the financial support from the following European projects:
+                                                                                           networks and systemic risk. Sci. Rep. 4, 6822; DOI:10.1038/srep06822 (2014).
+FET-Open ‘‘FOC’’ nr. 255987, FET IP ‘‘MULTIPLEX’’ nr. 317532, and FET ‘‘SIMPOL’’ nr.
+610704.
+                                                                                                          This work is licensed under a Creative Commons Attribution-NonCommercial-
+                                                                                                          NoDerivs 4.0 International License. The images or other third party material in
+Author contributions                                                                                      this article are included in the article’s Creative Commons license, unless indicated
+S.B. and G.C. designed and supervised the analyses. M.P. performed the data cleaning and                  otherwise in the credit line; if the material is not included under the Creative
+data analysis. All the authors contributed to editing the paper.                                          Commons license, users will need to obtain permission from the license holder
+                                                                                                          in order to reproduce the material. To view a copy of this license, visit http://
+                                                                                                          creativecommons.org/licenses/by-nc-nd/4.0/
+Additional information
+Supplementary information accompanies this paper at http://www.nature.com/
+scientificreports
+
+
+
+
+SCIENTIFIC REPORTS | 4 : 6822 | DOI: 10.1038/srep06822                                                                                                                                      8
+

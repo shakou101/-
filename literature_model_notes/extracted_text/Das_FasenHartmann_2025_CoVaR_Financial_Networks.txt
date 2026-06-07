@@ -1,0 +1,2580 @@
+                                                                          MEASURING RISK CONTAGION IN
+                                                                       FINANCIAL NETWORKS WITH COVAR
+
+                                                            B Y B IKRAMJIT DAS1,a                AND V ICKY FASEN -H ARTMANN 2,b
+                                                    1 Engineering Systems and Design, Singapore University of Technology and Design , a bikram@sutd.edu.sg
+
+                                                                2 Institute of Stochastics, Karlsruhe Institute of Technology, b vicky.fasen@kit.edu
+
+
+                                                                  The stability of a complex financial system may be assessed by mea-
+arXiv:2309.15511v3 [q-fin.RM] 22 May 2025
+
+
+
+
+                                                             suring risk contagion between various financial institutions with relatively
+                                                             high exposure. We consider a financial network model using a bipartite graph
+                                                             of financial institutions (e.g., banks, investment companies, insurance firms)
+                                                             on one side and financial assets on the other. Following empirical evidence,
+                                                             returns from such risky assets are modeled by heavy-tailed distributions,
+                                                             whereas their joint dependence is characterized by copula models exhibiting a
+                                                             variety of tail dependence behavior. We consider CoVaR, a popular measure
+                                                             of risk contagion and study its asymptotic behavior under broad model as-
+                                                             sumptions. We further propose the Extreme CoVaR Index (ECI) for capturing
+                                                             the strength of risk contagion between risk entities in such networks, which
+                                                             is particularly useful for models exhibiting asymptotic independence. The re-
+                                                             sults are illustrated by providing precise expressions of CoVaR and ECI when
+                                                             the dependence of the assets is modeled using two well-known multivariate
+                                                             dependence structures: the Gaussian copula and the Marshall-Olkin copula.
+
+
+                                               1. Introduction. The global financial crisis of 2007-2009 brought into immediacy the
+                                            need to understand risk contagion in order to assess the stability of a financial system. The
+                                            high level of inter-connectivity between various financial institutions has been argued to be
+                                            one of few key contributors to such systemic financial instability, see [1, 5, 8, 26, 29, 31] for
+                                            some compelling arguments on such network effects. Among the various frameworks pro-
+                                            posed to capture risk contagion in financial systems, a popular one has been to model the
+                                            financial system as a bipartite graph of financial institutions (e.g., banks, investment compa-
+                                            nies, insurance firms) on one side and overlapping financial assets where the banks invest, on
+                                            the other. We will use this bipartite network as our model which has been observed in many
+                                            financial markets; see the Chinese and Mexican financial system in Figure 1. This framework
+                                            has been used not only for modeling bank-asset risk sharing ([14, 28, 53]) but also bank-firm
+                                            credit network ([48]), claims in insurance markets ([41, 42]), etc.
+                                               To fix notations, consider a vertex set of banks/agents A = Iq = {1, . . . , q} and a vertex set
+                                            of assets/objects O = Id = {1, . . . , d}. Denote by Zj the risk attributed to the j -th object and
+                                            Z = (Z1 , . . . , Zd )⊤ forms the risk vector. Each bank/agent k ∈ A is connected to a number of
+                                            assets/objects j ∈ O and these connections may be modeled in a stochastic manner following
+                                            some probability distribution; see Figure 2 for a representative example of such a bipartite
+                                            network. A basic model assumes that k and j connect with probability
+                                                                             P(k ∼ j) = pkj ∈ [0, 1],             k ∈ A, j ∈ O.
+                                            The proportion of loss of asset/object j affecting bank/agent k is denoted by
+                                                                                      fk (Zj ) = 1(k ∼ j)Wkj Zj ,                                            (1.1)
+
+                                                AMS 2000 subject classifications: Primary 62G32, 91G45, 91G70; Secondary 60G70, 62H05.
+                                               Keywords and phrases: bipartite graph, copula models, CoVaR, financial network, heavy tails, Gaussian cop-
+                                            ula, risk contagion.
+                                                                                                         1
+2                                   B. DAS AND V. FASEN-HARTMANN
+
+
+
+
+F IGURE 1. (1) Left network: Bank-asset bipartite network of the Mexican financial system on a particular day.
+Nodes in the network represent banks (blue) and assets (red). Links between an asset and a bank exist if the bank
+holds the asset in its portfolio. (Courtesy: Poledna et al. [53]); (2) Right network: Bipartite network structure
+of common assets held by Chinese banks in 2021. The numbers and letters in the circles respectively represent
+identifiers for banks and industries (Courtesy: Fan and Hu [28])
+
+
+where Wkj > 0 denotes the proportional effect of the j -th object on the k -th agent. Defining
+the q × d adjacency matrix A by
+                                           Akj = 1(k ∼ j)Wkj ,                                             (1.2)
+the total exposure of the banks/agents (think of negative log-returns on market equity value)
+is given by X = (X1 , . . . , Xq )⊤ , where Xk = dj=1 fk (Zj ) can be represented as
+                                                P
+
+                                                  X = AZ.                                                  (1.3)
+We may assume that the graph creation process is independent of Z , i.e., A and Z are
+independent. Now the behavior of X will be governed by both the network represented by
+A and the underlying distribution of Z , the risk related to the assets/objects. The goal of this
+paper is to study risk contagion in terms of the extremal behavior of X under reasonable
+assumptions on Z and A.
+   In order to model Z , the returns from the asset, we note that financial returns have often
+been empirically observed to be heavy-tailed; see [3, 27, 38, 57, 60]. For this paper, we will
+model the distribution of Z to be heavy-tailed using the paradigm of multivariate regular vari-
+ation ([10, 27, 60]); further details are given in Section 2. To model the dependence between
+the components of Z , we resort to a few popular multivariate dependence structures, namely,
+the asymptotically strongly dependent case, the Gaussian dependence, an erstwhile popular
+model for dependence in many domains including finance ([30, 47]) and the Marshall-Olkin
+dependence often used in reliability/failure modeling in large systems ([49, 62]). Our key
+results are more generally applicable, and we only provide explicit expressions for the above
+examples. Interestingly the latter dependence structures, i.e., the Gaussian copula and the
+Marshall-Olkin copula possess the property of (pairwise) asymptotic independence in the
+tails, i.e., extreme values are less likely to occur simultaneously; see [20] for details. This
+property of asymptotic independence has also been empirically observed in international eq-
+uity markets ([11, 55, 56]).
+   We note as well that an affine linear dependence structure similar to (1.3) is also found
+in certain factor models. For example, in the popular single-index factor model, namely the
+                                  RISK CONTAGION IN NETWORKS                                            3
+
+
+                      BANKS OR AGENTS (B IG BANKS / F INANCIAL INSTITUTIONS )
+                                 A1           A2             A3
+
+
+
+
+                     B1             B2             B3             B4             B5
+
+                       A SSETS OR O BJECTS (A SSETS / F IRMS / S MALLER BANKS )
+
+
+F IGURE 2. A bipartite network with q = 3 banks (or agents) and d = 5 assets (or objects). We model inter-
+dependencies via a multivariate model for the assets and the bipartite network (which may be assumed to be
+random or fixed) connecting assets to banks.
+
+
+Capital Asset Pricing Model (CAPM), the rate of return of an asset is divided into a market
+return and an idiosyncratic risk of the return, which are assumed to be independent and the
+weights are the β ’s introduced in the CAPM (see [24, 37, 63] for details). If the idiosyncratic
+risks have heavier tails than the market returns of the assets, then the assets turn out to be
+asymptotically independent, which is again a modeling component of the present paper.
+    Finally, our key goal is to assess risk contagion in financial systems. Regulatory bodies
+like Basel Committee on Banking Supervision, Solvency II and the Swiss Solvency Test for
+insurance regulations have regularly recommended monitoring of individual measures of risk
+exposure like Value-at-Risk ([40]) and Expected Shortfall ([6]) for financial and insurance in-
+stitutions so that adequate capital is reserved to avoid catastrophic losses. It is apparent that
+for capturing risk contagion we need to assess the potential loss for entities/institutions of
+interest conditioning on an extreme loss event pertaining to one or more other financial insti-
+tution(s). In this regard, conditional risk measures like CoVaR ([4], [32]), Marginal Expected
+Shortfall (MES) ([2]), Marginal Mean Excess (MME) ([16, 17]), Systemic risk (SRISK)
+([13]) have become extremely popular in the years following the 2007-2009 crisis. In this
+paper, we focus on one particular measure of risk contagion, namely, CoVaR. Naturally,
+computing such risks requires an appropriate modeling of joint tail risks which captures the
+marginal risk behavior as well as inter-dependencies between financial entities.
+    We properly define this particular measure of risk contagion, CoVaR, in the following. For
+a random variable Y , the Value-at-Risk or VaR at level 1 − γ ∈ (0, 1) is defined as
+         VaRγ (Y ) := inf{y ∈ R : P(Y > y) ≤ γ} = inf{y ∈ R : P(Y ≤ y) ≥ 1 − γ}.                    (1.4)
+Note that we chose γ as the subscript instead of the usual 1 − γ for brevity and notational
+convenience. Now, given two random variables Y1 , Y2 , and constant levels 1 − γ1 , 1 − γ2 ∈
+(0, 1), we define the Conditional-VaR or Contagion-VaR (CoVaR) of Y1 (at level 1 − γ1 )
+given Y2 (at level 1 − γ2 ) as
+             CoVaRγ1 |γ2 (Y1 |Y2 ) = inf{y ∈ R : P(Y1 > y|Y2 > VaRγ2 (Y2 )) ≤ γ1 }.                 (1.5)
+Here, CoVaRγ1 |γ2 (Y1 |Y2 ) represents the VaR at level 1 − γ1 ∈ (0, 1) of Y1 given that Y2 is
+above its own VaR at level 1 − γ2 ∈ (0, 1). Although we concentrate on CoVaR throughout
+the paper, it is clear that other conditional risk measures like MES/MME ([2, 16]) and SRISK
+([13]) are viable options.
+4                                 B. DAS AND V. FASEN-HARTMANN
+
+   The risk measure CoVaR was introduced to capture risk contagion, as well as systemic
+risk by [4] where they used the conditioning event to be Y2 = VaRγ2 (Y2 ); this was later
+modified by [32] to Y2 > VaRγ2 (Y2 ) with the restriction that γ1 = γ2 ; this latter definition
+has been shown to have nicer properties for dependence modeling and is used widely for
+modeling and estimation ([33, 46, 52]). We will use the more general definition given in (1.5)
+following [32] but allowing γ1 and γ2 to not necessarily to be equal; see [9, 42, 58] for related
+work using this definition.
+   The computation of CoVaR under a bipartite network framework has been addressed in
+[42] where the authors have particularly concentrated on distributions of risk exposures that
+are either asymptotically co-monotone or asymptotically independent. In addition, some of
+their proofs in the asymptotic independent case are based on the i.i.d. assumption, and more
+importantly, may often lead to null estimates for the relevant measures. In this paper, we pro-
+vide an enhanced characterization of risk contagion using CoVaR, not only addressing the
+asymptotically strong dependent case (which includes the co-monotone case), but especially
+emphasizing on models with asymptotic independence which are natural and popular, and
+have not been particularly addressed before; here we use the characterization for tail asymp-
+totics of random linear functions of regularly varying vectors developed in [18]. Our results
+show that the asymptotic behavior of CoVaR is affected by both the structure of the bipartite
+network, as well as the strength of dependence of the underlying distribution of risk factors.
+   The paper is structured as follows. In Section 2, we characterize multivariate heavy-tailed
+models and in particular investigate Gaussian and Marshall-Olkin copula models with Pareto-
+type margins. In Section 3, we characterize the asymptotic behavior of CoVaRγg(γ)|γ (Y1 |Y2 )
+as γ ↓ 0 for some function g(γ) where Y1 is heavy-tailed (note that both margins need not be
+heavy-tailed). We also introduce here the Extreme CoVaR Index (ECI), which is a measure
+of the strength of risk contagion from Y1 to Y2 and is particularly useful when they are
+asymptotically independent. The bipartite network with asymptotically strongly dependent
+underlying assets is addressed in an example in this section as well. For the remainder of
+the paper, we investigate the more challenging case of asymptotically independent assets. In
+Section 4, we compute joint and conditional probabilities for extreme events pertaining to the
+banks/agents given by X = AZ and the asymptotic behavior of CoVaR as well as the ECI.
+This requires an appropriate understanding of transformations of various kinds of sets in the
+presence of the bipartite network model. We conclude in Section 5 with indications for future
+work. All proofs of relevant results are relegated to the appendix.
+
+   Notations. The following notations are used throughout the paper. We denote by
+Id = {1, . . . , d} an index set with d elements, the subscript is dropped when evident from
+the context. For a given vector z ∈ Rd and S ⊆ Id , we denote by z ⊤ the transpose of z and
+by z S ∈ R|S| the vector obtained by deleting the components of z in Id \S . Similarly, for
+non-empty I, J ⊆ Id , ΣIJ denotes the appropriate sub-matrix of a given matrix Σ ∈ Rd×d ;
+and we write ΣI for ΣII . Vector operations are understood component-wise, e.g., for vectors
+v = (v1 , . . . , vd )⊤ and z = (z1 , . . . , zd )⊤ , v ≤ z means vj ≤ zj ∀j . We also have the follow-
+ing notations for vectors on Rd : 0 = (0, . . . , 0)⊤ , 1 = (1, . . . , 1)⊤ , ∞ = (∞, . . . , ∞)⊤ and
+ej = (0, . . . , 1, . . . , 0)⊤ , j ∈ Id , where ej has only one non-zero entry 1 at the j -th co-ordinate.
+   For a random vector Z = (Z1 , . . . , Zd )⊤ , we write Z ∼ F if Z has distribution function F ;
+moreover, we understand that marginally Zj ∼ Fj for j ∈ Id . We call the random vector Z ∼
+F to be tail equivalent if for all j, ℓ ∈ Id , j ̸= ℓ, we have limt→∞ (1 − Fj (t))/(1 − Fℓ (t)) = cjℓ
+for some cjℓ > 0; moreover, if cjℓ = 1, ∀ j, ℓ ∈ Id , then we say Z is completely tail equivalent.
+Analogously we call the associated random variables Zj , Zℓ tail equivalent or completely tail
+equivalent. For functions f, g , we write f (t) ∼ g(t) as t → ∞ if limt→∞ f (t)/g(t) = 1. The
+cardinality of a set S ⊆ Id is denoted by |S|. The indicator function of an event A is denoted
+by 1A and for a constant t > 0 and a set A ⊆ Rd+ , we denote by tA := {tz : z ∈ A}.
+                                 RISK CONTAGION IN NETWORKS                                          5
+
+   2. Multivariate heavy tails. In this paper, the framework that we use for modeling
+heavy tails is that of multivariate regular variation. We start with a brief primer on multivari-
+ate regular variation, and then explicitly derive necessary model parameters, limit measures
+and their supports for our two primary model examples, the Gaussian and the Marshall-Olkin
+copula model.
+
+    2.1. Preliminaries: multivariate regular variation. Regular variation is a popular theo-
+retical framework for modeling heavy-tailed distributions; for the models in this paper, we
+assume this property for all our marginal risk variables.
+    A measurable function f : R+ → R+ is regularly varying (at +∞) with some fixed β ∈ R
+if limt→∞ f (tz)/f (t) = z β , ∀ z > 0. We write f ∈ RV β and if β = 0, then we call f a slowly
+varying function. A real-valued random variable Z ∼ F is regularly varying (at +∞) if the
+tail F := 1 − F ∈ RV −α for some α > 0. Alternatively, for Z ∼ F , F ∈ RV −α is equivalent
+to the existence of a measurable function b : R+ → R+ with b(t) → ∞ as t → ∞ such that
+                                                       t→∞
+                       t P(Z > b(t)z) = t F (b(t)z) −−−→ z −α ,       ∀ z > 0.
+                                                                                              ←
+Consequently, b ∈ RV 1/α and a canonical choice for b is b(t) = F ← (1 − 1/t) = F (1/t)
+where F ← (z) = inf{y ∈ R : F (y) ≥ z} is the generalized inverse of F . Well-known distri-
+butions like Pareto, Lévy, Fréchét, Student’s t which are used to model heavy-tailed data, are
+all in fact regularly varying; see [10, 27, 60, 61] for further details.
+   For multivariate risks, our interest is in high (positive) risk events, and hence we con-
+centrate on characterizing tail behavior on the positive quadrant Rd+ := [0, ∞)d ; risk events
+in any other quadrant can be treated similarly. Multivariate regular variation on such cones
+and their subsets are discussed in detail in [19, 22, 36, 45]. We briefly introduce the ideas,
+notations and tools here. We focus particularly on subcones of Rd+ of the following form:
+                (i)
+              Ed := Rd+ \ {z ∈ Rd+ : z(i) = 0} = {z ∈ Rd+ : z(i) > 0},           i ∈ Id ,
+                                                                                            (i)
+where z(1) ≥ z(2) ≥ . . . ≥ z(d) is the decreasing order statistic of z1 , . . . , zd . Here Ed repre-
+sents the subspace of Rd+ with all (i − 1)-dimensional co-ordinate hyperplanes removed; the
+0-dimensional hyperplane is the point {0}. Clearly,
+                                      (1)     (2)            (d)
+                                     Ed ⊃ Ed ⊃ . . . ⊃ Ed .                                       (2.1)
+The type of convergence we use here is called M-convergence of measures ([22, 36]), of
+                                         (i)
+which multivariate regular variation on Ed is only a special example; see [19, 45]. For a
+          (i)         (i)                                               (i)
+subspace Ed , let B(Ed ) denote the collection of Borel sets contained Ed .
+
+   D EFINITION 2.1. Let i ∈ Id . A random vector Z ∈ Rd is multivariate regularly varying
+             (i)
+(MRV) on Ed if there exists a regularly varying function bi ∈ RV 1/αi , αi > 0, and a non-
+null (Borel) measure µi which is finite on Borel sets bounded away from {z ∈ Rd+ : z(i) = 0}
+such that
+                                                   
+                                           Z
+                               lim t P           ∈ B = µi (B)                           (2.2)
+                              t→∞         bi (t)
+                      (i)
+for all sets B ∈ B(Ed ) which are bounded away from {z ∈ Rd+ : z(i) = 0} with µi (∂B) = 0.
+                                    (i)
+We write Z ∈ MRV(αi , bi , µi , Ed ), and some parameters may be dropped for convenience.
+6                                    B. DAS AND V. FASEN-HARTMANN
+
+   The limit measure µi defined in (2.2) turns out to be homogeneous of order −αi , i.e.,
+                                                                          (i)
+µi (λB) = λ−αi µi (B) for all λ > 0. Moreover, if Z ∈ MRV(αi , bi , µi , Ed ), ∀ i ∈ Id , then a
+direct conclusion from (2.1) is that
+                                            α1 ≤ α2 ≤ · · · ≤ αd                                              (2.3)
+                                                                                                        (i)
+implying that as i ∈ Id increases, the rate of decay of probabilities of tail sets in Ed either
+remains the same or becomes faster.
+
+   2.2. Regular variation under Gaussian copula. Probabilities of tail subsets of Rd+ for
+heavy-tailed models using the popular Gaussian dependence structure have been discussed in
+detail in [21]. Here, we concentrate on such models where the tails are asymptotically power-
+law (Pareto-like), this allows for explicit computations and insights into this model. First, to
+fix notations, if ΦΣ denotes the distribution function of a d-variate normal distribution with all
+marginal means zero, variances one and positive semi-definite correlation matrix Σ ∈ Rd×d ,
+and Φ denotes a standard normal distribution function, then
+             CΣ (u1 , . . . , ud ) = ΦΣ (Φ−1 (u1 ), . . . , Φ−1 (ud )),      0 < u1 , . . . , ud < 1,
+denotes the Gaussian copula with correlation matrix Σ. Next, we define the following model
+analogous to the RVGC model defined in [21] and analyze it’s MRV behavior.
+
+   D EFINITION 2.2. An Rd -valued random vector Z = (Z1 , . . . , Zd )⊤ ∼ F follows a
+Pareto-tailed distribution with Gaussian copula, index α > 0, scaling parameter θ > 0 and
+correlation matrix Σ, if the following holds:
+(i) The marginal distributions Fj of Zj are continuous and strictly increasing with tail
+    F j (t) := 1 − Fj (t) ∼ θt−α , ∀ j ∈ Id and some θ, α > 0.
+(ii) The joint distribution function F of Z is given by
+                      F (z) = CΣ (F1 (z1 ), . . . , Fd (zd )),    z = (z1 , . . . , zd )⊤ ∈ Rd ,
+     where CΣ is the Gaussian copula with positive-definite correlation matrix Σ ∈ Rd×d .
+We write Z ∈ P-GC(α, θ, Σ) where some parameters may be dropped for convenience.
+
+     R EMARK 2.3.       The structure assumed allows for a wide variety of distributional behavior.
+    (a) The tails of Pareto, Lévy, Student’s t and Fréchét distributions satisfy F j (t) ∼ θt−α
+     ([27, 51]) thus, allowing a few popular heavy-tailed marginals to be chosen from.
+    (b) A special case here is when the correlation matrix Σ = Id and all marginals Z1 , . . . , Zd
+     are identically Pareto distributed, thus covering the case with i.i.d. marginals as well.
+    (c) If the Gaussian dependence is defined by an equicorrelation matrix given by
+                                                              
+                                                1 ρ ... ρ
+                                              ρ 1 . . . ρ
+                                       Σρ :=  .. ..                                           (2.4)
+                                                              
+                                                         .. .. 
+                                              . .        . .
+                                                     ρ ... ... 1
+              1
+     with − d−1  < ρ < 1 (making Σρ positive definite), we write Z ∈ P-GC(α, θ, Σρ ). This
+     correlation matrix is naturally the only choice if d = 2.
+    (d) If Z ∈ P-GC(α, θ, Σ) then any sub-vector Z S , S ⊆ Id , satisfies Z S ∈ P-GC(α, θ, ΣS ).
+                                 RISK CONTAGION IN NETWORKS                                        7
+
+   For the P-GC model, although we have only assumed a Pareto-like tail for the marginal
+distributions, it turns out that along with the Gaussian dependence, this suffices for the ran-
+                                                                                 (i)
+dom vectors to admit multivariate regular variation on the various subcones Ed ⊂ Rd+ ; this
+was derived in further generality in [21]. We recall and reformulate some of the related re-
+sults. The following lemma is from [34, Proposition 2.5 and Corollary 2.7] and we require
+that notation for the presentation of regular variation in P-GC models.
+
+   L EMMA 2.4. Let Σ ∈ Rd×d be a positive-definite correlation matrix. Then the quadratic
+programming problem
+                                       PΣ−1 : min z ⊤ Σ−1 z                                     (2.5)
+                                                {z≥1}
+
+has a unique solution e∗ = e∗ (Σ) ∈ Rd such that
+                        γ := γ(Σ) := min z ⊤ Σ−1 z = e∗⊤ Σ−1 e∗ > 1.
+                                        {z≥1}
+
+Moreover, there exists a unique non-empty index set I := I(Σ) ⊆ {1, . . . , d} =: Id with
+J := J(Σ) := Id \ I such that the unique solution e∗ is given by
+         e∗I = 1I ,      and       e∗J = −[Σ−1 ]−1   −1                 −1
+                                                JJ [Σ ]JI 1I = ΣJI (ΣI ) 1I ≥ 1J ,
+
+and 1I Σ−1         ∗⊤ −1 ∗                         ⊤ −1 ∗      ⊤ −1
+         I 1I = e Σ e = γ > 1 as well as z Σ e = z I ΣI 1I for any z ∈ R . Also
+                                                                                      d
+                          ⊤  −1                                                   −1
+defining hi := hi (Σ) := ei ΣI 1I > 0 for i ∈ Id , we have hi > 0 for i ∈ I . If Σ 1 ≥ 0 then
+2 ≤ |I| ≤ d and e∗ = 1.
+
+  With the notations and definitions of Lemma 2.4, we can state the main result on MRV for
+P-GC models which summarizes [21, Theorems 3.1 and 3.4].
+
+   P ROPOSITION 2.5. Let Z ∈ P-GC(α, θ, Σ) where Σ is positive definite. Fix a non-empty
+set S ⊆ Id with |S| ≥ 2.
+ (i) Let γS := γ(ΣS ), IS := I(ΣS ), e∗S := e∗ (ΣS ), and hSs := hs (ΣS ), s ∈ IS , be defined as
+   in Lemma 2.4.
+ (ii) Let JS := Id \ IS . Define Y JS ∼ N (0JS , ΣJS − ΣJS IS Σ−1   IS ΣIS JS ) if JS ̸= ∅, and
+   Y JS = 0JS if JS = ∅.
+ (iii) If JS ̸= ∅ define lS := limt→∞ t(1JS − e∗JS ), a vector in R|JS | with components either
+   0 or −∞, and if JS = ∅ define lS := 0S .
+Let ΓzS = {v ∈ Rd+ : vs > zs , ∀s ∈ S} for z S = (zs )s∈S with zs > 0, ∀s ∈ S . Then as t → ∞,
+                                            γS                      γS −|IS | Y       S
+        P(Z ∈ tΓzS ) = (1 + o(1))ΥS (2π) 2 θγS t−αγS (2α log(t)) 2               zs−αhs ,
+                                                                                     s∈IS
+
+where ΥS = (2π)−|IS |/2 |ΣIS |−1/2 s∈S (hSs )−1 P(Y JS ≥ lS ). Moreover, the following holds.
+                                  Q
+
+                                             (1)
+ (a) We have Z ∈ MRV(α1 , b1 , µ1 , Ed ) with α1 = α, b1 (t) = (θt)1/α , t > 0 and
+  µ1 ([0, z]c ) = dj=1 zj−α , ∀ z ∈ Rd+ .
+                 P
+ (b) Let 2 ≤ i ≤ d. Define
+                     (                                              )
+                Si :=    S ⊆ Id : |S| ≥ i, 1IS Σ−1
+                                                IS 1 IS =      min        1ISe Σ−1
+                                                                                I e 1ISe    ,
+                                                                                 S
+                                                            e Id ,|S|≥i
+                                                            S⊆     e
+
+                Ii := arg min |IS |,
+                          S∈Si
+8                                B. DAS AND V. FASEN-HARTMANN
+
+                                                                                   (i)
+     where Ii is not necessarily unique. Then Z ∈ MRV(αi , bi , µi , Ed ) where
+                                           −1                                   −1
+                       γi = γ(ΣIi ) = 1⊤
+                                       Ii ΣIi 1Ii =          min       min z ⊤
+                                                                             S ΣS z S ,
+                                                        S⊆Id ,|S|≥i z S ≥1S
+                                                            γi                           |Ii |−γi
+                       αi = αγi ,  b←
+                                    i (t) = (2π)
+                                                 − 2 −γi αγi
+                                                    θ t (2α log(t))                           2     ,
+                             ( Q
+                                       −αhS
+                              ΥS s∈IS zs s , if S ∈ Si and |IS | = |Ii |,
+                 µi (ΓzS ) =                                                                            (2.6)
+                              0,               otherwise.
+
+   First, we note that in this model, the parameters or indices of regular variation in each
+            (i)
+subspace Ed are indeed all different. The proof of this result and the following results of
+this section are given in Appendix A.
+
+   P ROPOSITION 2.6. Let Z ∈ P-GC(α, θ, Σ) where Σ is positive definite and the assump-
+                                                                                (i)
+tions and notations of Proposition 2.5 hold. Then, with Z ∈ MRV(αi , bi , µi , Ed ), ∀ i ∈ Id ,
+we have
+                                       α1 < α2 < · · · < αd
+and in particular, bi (t)/bi+1 (t) → ∞ as t → ∞ for i = 1, . . . , d − 1.
+
+                                                      (i)
+   Thus, the rate of convergence of tail sets in Ed for different i ∈ Id are different. Next, we
+investigate the support of the limit measure µi .
+
+     E XAMPLE 2.7.      For any positive-definite correlation matrix Σ = (ρjℓ ), we have
+                                   −1                  2
+                           1⊤
+                            {j,ℓ} Σ{j,ℓ} 1{j,ℓ} =           ,      j ̸= ℓ ∈ Id ,
+                                                    1 + ρjℓ
+and the right-hand side above will not have the same value for all j ̸= ℓ ∈ Id unless Σ is
+an equicorrelation matrix. Hence, if Σ is not an equicorrelation matrix, using notation from
+Proposition 2.5, there exists a set S = {j ∗ , ℓ∗ } ∈
+                                                    / S2 , and,
+                     µ2 ({z ∈ Rd+ : zj > 0 ∀ j ∈ S, zℓ = 0 ∀ ℓ ∈ Id \S}) = 0.
+
+  In the following, we present a general result characterizing the support of the limit measure
+on each of the Euclidean subcones for the P-GC model.
+
+  P ROPOSITION 2.8.       Let the assumptions and notations of Proposition 2.5 hold and fix
+some i ∈ Id .
+    (a) Suppose that for all S ⊆ Id with |S| = i we have Σ−1                  ⊤ −1
+                                                               S 1S > 0S and 1S ΣS 1S = γi .
+                                                    (i)
+     Then the support of the limit measure µi on Ed as defined in (2.6) is
+                          [
+                              {z ∈ Rd+ : zj > 0 ∀ j ∈ S, zℓ = 0 ∀ ℓ ∈ Id \S}.
+                         S⊂Id
+                         |S|=i
+
+
+
+    (b) Suppose that for some S ⊆ Id with |S| = i, Σ−1                   ⊤ −1
+                                                    S 1S > 0S and γi ̸= 1S ΣS 1S . Then
+
+                       µi ({z ∈ Rd+ : zj > 0 ∀ j ∈ S, zℓ = 0 ∀ ℓ ∈ Id \S}) = 0.
+                                   RISK CONTAGION IN NETWORKS                                                  9
+
+   2.3. Regular variation under Marshall-Olkin copula. Another important example of
+multivariate tail risk modeling is the Marshall-Olkin copula. The Marshall-Olkin distribu-
+tion is often used in reliability theory to capture the dependence between the failure of sub-
+systems in an entire system and hence, is a candidate model for measuring systemic risk.
+We consider a particular type of Marshall-Olkin survival copula; cf. [44] and [19, Exam-
+ple 2.14]. Assume that for every non-empty set S ⊆ Id there exists a parameter λS > 0 and
+Λ := {λS : ∅ ̸= S ⊆ Id }. Then the generalized Marshall-Olkin survival copula with rate pa-
+rameter Λ is given by
+                                                   d Y ^
+                       bΛMO (u1 , . . . , ud ) =
+                                                   Y                ηS
+                       C                                           uj j ,   0 < uj < 1,                   (2.7)
+                                                   i=1 |S|=i j∈S
+
+where
+                                           λS
+                                    ηjS = P               ,   j ∈ S ⊆ Id .                                (2.8)
+                                                     λJ
+                                            J⊇{j}
+
+Similar to the P-GC model, we define a Pareto-Marshall-Olkin copula (P-MOC) model next.
+
+   D EFINITION 2.9. An Rd -valued random vector Z = (Z1 , . . . , Zd )⊤ ∼ F follows a
+Pareto-tailed distribution with Marshall-Olkin copula with index α > 0, scaling parameter
+θ > 0 and rate parameters Λ = {λS : ∅ ̸= S ⊆ Id }, if the following holds:
+(i) The marginal distributions Fj of Zj are continuous and strictly increasing with tail
+    F j (t) := 1 − Fj (t) ∼ θt−α , ∀ j ∈ Id and some θ, α > 0.
+(ii) The joint survival distribution function F of Z is given by
+                                         bΛMO (F 1 (z1 ), . . . , F d (zd )),
+   F (z) = P(Z1 > z, . . . , Zd > zd ) = C                                         z = (z1 , . . . , zd )⊤ ∈ Rd ,
+         b MO denotes the Marshall-Olkin survival copula with rate parameter set Λ.
+   where CΛ
+
+We write Z ∈ P-MOC(α, θ, Λ) where some parameters may be dropped for convenience.
+
+   It is also possible to show multivariate regular variation for any Z ∈ P-MOC(α, θ, Λ) on
+              (i)
+the cones Ed , but finding the exact parameters and limit measures requires some involved
+combinatorial computations; hence, we concentrate on two specific choices of Λ, cf. [19,
+Example 2.14]:
+(a) Equal parameter for all sets: Here, λS = λ for all non-empty sets S ⊆ Id where λ > 0.
+   We denote this model by P-MOC(α, θ, λ= ).
+(b) Parameters proportional to the cardinality of the sets: Here, λS = |S|λ for all non-empty
+   sets S ⊆ Id where λ > 0. We denote this model by P-MOC(α, θ, λ∝ ).
+  Note that in both of the cases the Marshall-Olkin copula and hence, the P-MOC model do
+not depend on the value of λ.
+
+   R EMARK 2.10. If Z ∈ P-MOC(α, θ, λ= ) then any sub-vector Z S with S ⊆ Id also satis-
+fies Z S ∈ P-MOC(α, θ, λ= ) implying a nested structure across dimensions. However, in the
+case of a Marshall-Olkin copula with proportional parameters, i.e., Z ∈ P-MOC(α, θ, λ∝ ),
+such a nested property does not hold anymore.
+
+   In each of these cases, we can explicitly compute all the relevant parameters of the multi-
+variate regular variation, and in fact, the regular variation limit measures have positive mass
+10                                B. DAS AND V. FASEN-HARTMANN
+
+on all feasible support regions in these cases. The result given next is adapted from [19, Ex-
+ample 2.14] and characterizes multivariate regular variation for the P-MOC models for the
+choices of equal rate parameters and proportional rate parameters. These are also known as
+Caudras-Auge copulas [15] and have been used in Lévy frailty models for survival analysis.
+
+     P ROPOSITION 2.11.      The following statements hold.
+                                                                     (i)
+(i) Let Z ∈ P-MOC(α, θ, λ= ). Then Z ∈ MRV(αi , bi , µi , Ed ) for i ∈ Id where
+                                                                       1     1
+                            αi = (2 − 2−(i−1) )α,          bi (t) = θ α t αi ,
+
+                   (d)
+     and for sets ΓzS = {v ∈ Rd+ : vs > zs , ∀ s ∈ S} with zs > 0, ∀s ∈ S ⊆ Id , |S| ≥ i, we have
+                                       
+                                         i
+                                        Q z −α2−(j−1) , if |S| = i,
+                                       
+                                 (d)        (j)
+                            µi (ΓzS ) = j=1
+                                       
+                                       0,                otherwise,
+     where z(1) ≥ . . . ≥ z(i) denote the decreasing order statistic of (zj )j∈S .
+                                                                      (i)
+(ii) Let Z ∈ P-MOC(α, θ, λ∝ ). Then Z ∈ MRV(αi , bi , µi , Ed ) for i ∈ Id where
+                                        
+                         α           d−i                       1  1
+                 αi =           2d − i−1 ,         bi (t) = θ α t αi ,
+                       d+1           2
+
+                   (d)
+     and for sets ΓzS = {v ∈ Rd+ : vs > zs , ∀ s ∈ S} with zs > 0, ∀s ∈ S ⊆ Id , |S| ≥ i, we have
+                                    
+                                      i          j−1
+                                     Q z −α(1− d+1
+                                                    )2−(j−1) ,             if |S| = i,
+                              (d)        (j)
+                         µi (ΓzS ) = j=1
+                                    
+                                    0,                                    otherwise.
+In both cases we have α1 < α2 < · · · < αd and in particular, bi (t)/bi+1 (t) → ∞ as t → ∞
+for i = 1, . . . , d − 1.
+
+   It is easy to check that if Z ∈ P-MOC(α, θ, Λ), where the rate parameters are either all
+equal or are proportional (to the size of the sets) as in Proposition 2.11, and the marginals
+are identically distributed, then Z is an exchangeable random vector ([25]). This justifies the
+fact that in these two cases µi actually puts positive mass on
+                            {z ∈ Rd+ : zj > 0 ∀ j ∈ S, zℓ = 0 ∀ ℓ ∈ Id \S}
+for all S ⊆ Id with |S| = i for any fixed i ∈ Id .
+
+   3. Measuring CoVaR. Risk contagion is often assessed using conditional measures of
+risk, and in this regard, CoVaR has turned out to be both reasonable and popular; cf. Section 1,
+also see [9, 42] for computations of CoVaR in various set-ups. By definition it measures
+the effect of severe stress of one risk factor, say Y2 , on the risk behavior of another factor,
+say Y1 . To facilitate the computation of CoVaR in the bipartite network set-up as described
+previously, first, we provide a result on its asymptotic behavior for a bivariate random vector
+assuming appropriate multivariate tail behavior, i.e., multivariate regular variation. Proofs of
+the results in this section are given in Appendix B.
+                                RISK CONTAGION IN NETWORKS                                      11
+
+   T HEOREM 3.1. Let Y = (Y1 , Y2 )⊤ be a bivariate random vector with margins F1 and
+                                                                                (i)
+F2 , respectively. Suppose Y ′ := (Y1 , F1← ◦ F2 (Y2 ))⊤ ∈ MRV(αi , bi , µ′i , E2 ) for i = 1, 2.
+Define the functions h, hγ : (0, ∞) → (0, ∞) as
+                 h(y) := µ′2 ((y, ∞) × (1, ∞)),
+                hγ (y) := γb←
+                            2 (VaRγ (Y1 ))P (Y1 > y VaRγ (Y1 )|Y2 > VaRγ (Y1 )))
+
+for fixed 0 < γ < 1. By the MRV assumptions we have hγ (y) → h(y) as γ ↓ 0 for y ∈ (0, ∞)
+and h is decreasing with limy↑∞ h(y) = 0. Further, assume the following:
+(i) Let limy↓0 h(y) = r ∈ (0, ∞] and for some l ≥ 0, we have h : (l, ∞) → (0, r) is strictly
+    decreasing and continuous with inverse h−1 .
+(ii) Let g : (0, 1) → (0, ∞) be a measurable function with g(γ)γb←
+                                                                 2 (VaRγ (Y1 )) ∈ (0, r).
+
+Now let one of the following conditions hold:
+ (a) Either,
+               0 < lim inf g(γ)γb←                              ←
+                                 2 (VaRγ (Y1 )) ≤ lim sup g(γ)γb2 (VaRγ (Y1 )) < r,          (3.1)
+                     γ↓0                              γ↓0
+
+ (b) or,
+                                   lim g(γ)γb←
+                                             2 (VaRγ (Y1 )) = 0,
+                                   γ↓0
+
+  and h←        −1
+         γ (v)/h (v) → 1 uniformly on (0, R] as γ ↓ 0 for some 0 < R < r ,
+ (c) or,
+                                   lim g(γ)γb←
+                                             2 (VaRγ (Y1 )) = r,
+                                   γ↓0
+
+  and h←      −1
+       γ (v)/h (v) → 1 uniformly on [L, r) as γ ↓ 0 for some 0 < L < r .
+
+  Then for any 0 < υ < 1,
+           CoVaRυg(γ)|γ (Y1 |Y2 ) ∼ VaRγ (Y1 )h−1 (υg(γ)γb←
+                                                          2 (VaRγ (Y1 ))),       γ ↓ 0.
+
+  R EMARK 3.2.       A few remarks below may aid in understanding the assumptions and
+consequences of the above result.
+(a) If F2 is continuous, then F2 (Y2 ) is uniform on (0, 1). Hence the tail behavior of Y2 has
+   no influence on the asymptotic behavior of CoVaRυg(γ)|γ (Y1 |Y2 ), as is expected.
+                                                                                     (i)
+(b) If F 1 ∈ RV −α , then the condition (Y1 , F1← ◦F2 (Y2 ))⊤ ∈ MRV(αi , bi , µ′i , E2 ), i = 1, 2,
+   can be formulated as a condition on the survival copula C     b of (Y1 , Y2 ). Necessary and
+   sufficient conditions on Cb are given in [17, Theorem 3.11 and Theorem 3.12].
+                      ⊤                         (i)
+(c) Suppose (Y1 , Y2 ) ∈ MRV(αi , bi , µi , E2 ) for i = 1, 2 and P(Y2 > t) ∼ K P(Y1 > t) as
+                                                                                           (i)
+   t → ∞ for some K > 0. Then Y ′ := (Y1 , F1← ◦ F2 (Y2 ))⊤ ∈ MRV(αi , bi , µ′i , E2 ) for
+   i = 1, 2 and
+                    h(y) = µ′2 ((y, ∞) × (1, ∞)) = µ2 ((y, ∞) × (K 1/α , ∞)).                (3.2)
+(d) The assumption 0 < υ < 1 is only sufficient and not necessary. Indeed, if r = ∞ and
+   g(γ) → 0 as γ ↓ 0 (which is the standard case) then for any υ ∈ (0, ∞) we have υg(γ) ∈
+   (0, 1) for small γ and thus, υ ∈ (0, ∞) is allowed as well.
+12                                B. DAS AND V. FASEN-HARTMANN
+
+(e) In general, we cannot guarantee that as γ ↓ 0, we have h←          −1
+                                                               γ (v)/h (v) converging uni-
+   formly to 1 on bounded, yet non-compact intervals; nevertheless, such uniform conver-
+   gence does hold for compact intervals; cf. Lemma 3.3. The need for assuming uniform
+   convergence on non-compact intervals is evident from the proof of Proposition 3.12(a)(i),
+   thus providing a justification for the additional assumptions in Theorem 3.1(b,c).
+
+   L EMMA 3.3. Let the assumptions of Theorem 3.1 hold. Then for any closed interval
+[a1 , a2 ] ⊂ (0, r) we have as γ ↓ 0,
+                                                 h←
+                                                  γ (v)
+                                         sup      −1
+                                                        − 1 → 0.
+                                     v∈[a1 ,a2 ] h (v)
+
+
+   E XAMPLE 3.4. Prior to discussing further implications of Theorem 3.1, it is instructive
+to note the behavior of CoVaR when Y1 = Y2 a.s. and when Y1 , Y2 are independent. For
+convenience, assume that Y1 , Y2 are identically Pareto(α1 ) distributed and g : (0, 1) → (0, 1)
+is a measurable function. Using the notations defined in Theorem 3.1 we have the following.
+ (a) If Y1 = Y2 a.s. then (α1 , b1 , µ1 ) = (α2 , b2 , µ2 ) and hγ (y) = h(y) = max(y, 1)−α1 . For
+  any 0 < υ < 1 we have
+                                               − α1                        − α1
+           CoVaRυg(γ)|γ (Y1 |Y2 ) = (υg(γ))       1   VaRγ (Y1 ) = (υγg(γ))      1   ,   0 < γ < 1.
+     In particular, if g(γ) = γ , then
+                            CoVaRυγ|γ (Y1 |Y2 ) = VaRυγ 2 (Y1 ),     0 < γ < 1,
+     and if g(γ) = 1 then
+                 CoVaRυ|γ (Y1 |Y2 ) = VaRυγ (Y1 ) = υ −1/α1 VaRγ (Y1 ),       0 < γ < 1.              (3.3)
+ (b) If Y1 , Y2 are independent then α2 = 2α1 , and a canonical choice is b←         ←
+                                                                           2 (t) = (b1 (t))
+                                                                                           2
+
+  making hγ (y) = h(y) = y −α1 . Hence, for 0 < υ < 1,
+                         CoVaRυg(γ)|γ (Y1 |Y2 ) = VaRυg(γ) (Y1 ),     0 < γ < 1.
+     In particular, if g(γ) = γ , then
+                 CoVaRυγ|γ (Y1 |Y2 ) = VaRυγ (Y1 ) = υ −1/α1 VaRγ (Y1 ),          0 < γ < 1.          (3.4)
+
+   Comparing (3.3) and (3.4) we observe that for different levels of strength of dependence
+between Y1 and Y2 there exist different choices of g(γ) allowing for the following asymptotic
+behavior:
+                         CoVaRυg(γ)|γ (Y1 |Y2 ) = υ −1/α1 VaRγ (Y1 ),    γ ↓ 0.
+Such a characterization may be obtained for a variety of dependence behavior and hence, we
+define the following quantity.
+
+  D EFINITION 3.5. Let Y = (Y1 , Y2 )⊤ be a bivariate random vector. Suppose for some
+measurable function g : (0, 1) → (0, 1), where g(t−1 ) ∈ RV −β , β ≥ 0, we have for 0 < υ < 1,
+                          CoVaRυg(γ)|γ (Y1 |Y2 ) = O(VaRγ (Y1 )),       γ ↓ 0.                        (3.5)
+Then we call β −1 the Extreme CoVaR Index of Y1 given Y2 , or, ECI(Y1 |Y2 ) in short.
+
+   R EMARK 3.6.     ECI(Y1 |Y2 ) provides a value to assess the strength of risk contagion
+from Y2 to Y1 and may take any value between 0 and ∞, including both values.
+                                RISK CONTAGION IN NETWORKS                                       13
+
+(a) In Example 3.4, we observed that for Y1 and Y2 strongly dependent, the level required
+   for CoVaRυg(γ)|γ (Y1 |Y2 ) = O(VaRγ (Y1 )) is in fact g(γ) = γ 0 = 1 and hence, the ECI is
+   1/0 = ∞. On the other hand, if Y1 and Y2 are independent the required rate for having
+   CoVaRυg(γ)|γ (Y1 |Y2 ) = O(VaRυγ (Y1 )) is g(γ) = γ 1 and hence, the ECI(Y1 |Y2 ) = 1.
+(b) The ECI of Y1 given Y2 provides a measure of risk contagion between Y1 and Y2 , in par-
+   ticular for systemic risks. Given Y2 has a value larger than its VaR at level γ , ECI allows us
+   to compute the level g(γ) = O(γ 1/ECI ) for Y1 which will make the CoVaRυg(γ)|γ (Y1 |Y2 )
+   to be of the same order as VaRγ (Y1 ). Lower values of ECI reflect lower values of
+   CoVaRγ|γ (Y1 |Y2 ).
+
+                                                         (i)
+   If Y ′ := (Y1 , F1← ◦ F2 (Y2 ))⊤ ∈ MRV(αi , bi , µi , E2 ) for i = 1, 2, the choice of a function
+g(·) satisfying (3.1), must also satisfy g(t−1 ) ∈ RV −β with β = α2 /α1 − 1 and hence, (3.5)
+is satisfied. Let us summarize this result.
+
+   P ROPOSITION 3.7. Let Y = (Y1 , Y2 )⊤ be bivariate random vector with margins F1 and
+                                                                               (i)
+F2 , respectively. Suppose Y ′ := (Y1 , F1← ◦ F2 (Y2 ))⊤ ∈ MRV(αi , bi , µi , E2 ) for i = 1, 2.
+Then
+                                                       α1
+                                   ECI(Y1 |Y2 ) =
+                                                   α2 − α1
+where α1 /0 := ∞.
+                                                                         (i)
+   R EMARK 3.8. Note that for (Y1 , Y2 )⊤ ∈ MRV(αi , bi , µi , E2 ), i = 1, 2, α2 is of-
+ten called the parameter of hidden regular variation in bivariate regularly varying models
+([50, 59]), and is closely related to the coefficient of tail dependence η , which is defined in
+[43] under the assumption α1 = 1. If α1 = 1 and Y1 , Y2 are tail-equivalent then we have the
+relation η = 1/α2 = ECI(Y1 |Y2 )/(1 + ECI(Y1 |Y2 )). An important difference is as well that
+                                                          (i)
+we only require the MRV of (Y1 , F1← ◦ F2 (Y2 ))⊤ on E2 for i = 1, 2 and not of (Y1 , Y2 )⊤ .
+
+   R EMARK 3.9. Suppose (Y1⊥ , Y2⊥ )⊤ is a bivariate random vector with independent com-
+ponents but with the same marginal distribution as (Y1 , Y2 )⊤ , which satisfies the assumptions
+of Proposition 3.7. Then by the definition of the ECI and the function g(·) in Definition 3.5,
+and Remark 3.6(a), we have
+         CoVaRg(γ)|γ (Y1 |Y2 ) = O(VaRγ (Y1 )) = O(CoVaRγ|γ (Y1⊥ |Y2⊥ )),         γ ↓ 0.
+Thus the value of g(γ) helps in assessing the probability or confidence with which
+CoVaR(Y1 |Y2 ) will have the same asymptotic behavior as the CoVaR of the independent
+model, i.e., CoVaR(Y1⊥ |Y2⊥ ). In other words, higher values of ECI (and hence, g(γ)) im-
+ply a higher risk contagion of Y2 on Y1 ; by definition this also means that with probability
+1 − g(γ) the value of CoVaRg(γ)|γ (Y1 |Y2 ) is sufficient to cover the losses of Y1 if the value of
+Y2 is already above VaRγ (Y2 ). Clearly, larger values of α2 result in weaker tail dependence
+between Y1 and Y2 , and a smaller ECI.
+   A similar phenomenon may be observed also for the popular systemic risk measures
+Marginal-Mean-Excess (MME) and Marginal-Expected-Shortfall (MES) ([2, 16]) which are
+defined as
+                  MMEγ (Y1 |Y2 ) := E((Y1 − VaRγ (Y2 ))+ |Y2 > VaRγ (Y2 )),
+
+and,
+
+                   MESγ (Y1 |Y2 ) := E(Y1 |Y2 > VaRγ (Y2 ))
+14                            B. DAS AND V. FASEN-HARTMANN
+
+respectively. We know from [16, 17] that under some mild assumptions,
+       g(γ)−1 MMEγ (Y1 |Y2 ) = O(VaRγ (Y1 )) = O(γ −1 MMEγ (Y1⊥ |Y2⊥ )),      γ ↓ 0.
+We can check that for example, the P-GC and the P-MOC model satisfy these assumptions.
+Moreover, under some stronger (moment) assumptions, we also have that
+        g(γ)−1 MESγ (Y1 |Y2 ) = O(VaRγ (Y1 )) = O(γ −1 MESγ (Y1⊥ |Y2⊥ )),    γ ↓ 0.
+These stronger assumptions are unfortunately not satisfied by the P-GC model. To sum-
+marise, under some regularity conditions, for increasing values of ECI and hence g(·), the
+MME (and MES) increase as well to attain the same confidence level 1 − γ as in the inde-
+pendent model, implying higher risk contagion of Y2 on Y1 . In particular, a conclusion of
+the asymptotic behavior of CoVaR, MES and MME is that although the underlying models
+exhibit asymptotic independence there is still a certain amount of dependence on the tails
+which will have an influence on risk contagion, and this strength of tail dependence is mea-
+sured using the function g(·) and finally reflected in the ECI.
+
+   3.1. Measuring CoVaR under different model assumptions. In this section, we show the
+direct consequences of Theorem 3.1 for various underlying distributions discussed in this
+paper, in particular asymptotically dependent, Gaussian copula, and Marshall-Olkin copula
+models. These models provide a flavor of expected results, although computations for com-
+plex networks are more complicated, as we will see in Section 4.
+   First, we consider the asymptotically dependent case where α1 = α2 and the result is a
+direct consequence of Theorem 3.1 and Equation (3.2).
+
+   P ROPOSITION 3.10 (Asymptotic dependence). Let Y = (Y1 , Y2 )⊤ ∈ R2 be a bivari-
+                                                         (1)                 (2)
+ate tail-equivalent random vector with Y ∈ MRV(α, b, µ, E2 ) ∩ MRV(α, b, µ, E2 ) and
+h(y) = µ((y, ∞) × (K 1/α , ∞)) with
+                      µ(R+ × (1, ∞))
+                K=                          and       c = µ((1, ∞) × R+ )
+                      µ((1, ∞) × R+ )
+Suppose h : (l, ∞) → (0, r) is strictly decreasing and continuous for some r, l > 0. Then for
+0 < υ < min(r/c, 1) we have
+                     CoVaRυ|γ (Y1 |Y2 ) ∼ h−1 (υc)VaRγ (Y1 ),   γ ↓ 0.
+Moreover, ECI(Y1 |Y2 ) = ∞.
+
+   For the bipartite network model of Section 1 where Z has asymptotically dependent pairs
+we obtain directly the following result, some restricted versions of which have been shown
+in [41, 42].
+
+   E XAMPLE 3.11 (Bipartite network with asymptotically dependent objects ). Let Z ∈ Rd+
+be a random vector, A ∈ R2×d +   be a random matrix, and X = AZ . Now also assume
+                    (1)                    (2)
+Z ∈ MRV(α, b, µ, Ed ) ∩ MRV(α, b, µ, Ed ) and Z has completely tail equivalent mar-
+gins. Then due to Basrak, Davis and Mikosch [7, Proposition A.1], which generalizes
+                                                                                   (1)
+Breiman’s Theorem to the multivariate setup, we have X = AZ ∈ MRV(α, µ, E2 ) ∩
+             (2)
+MRV(α, µ, E2 ) with µ(·) = E µ(A−1 (·)) . Define h(y) = µ((y, ∞) × (K 1/α , ∞)) where
+                                          
+
+                      µ(R+ × (1, ∞))
+                K=                           and      c = µ((1, ∞) × R+ )
+                      µ((1, ∞) × R+ )
+                                RISK CONTAGION IN NETWORKS                                       15
+
+Suppose h : (l, ∞) → (0, r) is strictly decreasing and continuous for some r, l > 0. Then a
+conclusion of Proposition 3.10 is that for 0 < υ < min(r/c, 1),
+                     CoVaRυ|γ (X1 |X2 ) ∼ h−1 (υc)VaRγ (X1 ),          γ ↓ 0.
+Moreover, ECI(X1 |X2 ) = ∞.
+  In [41, 42], the authors investigate the asymptotically co-monotone case µ([0, x]c ) =
+maxj=1,...,d (Kj x−α                            ⊤   d
+                  j ) for x = (x1 , . . . , xd ) ∈ R+ with positive constants K1 , . . . , Kd > 0,
+our result turns out to be more general.
+
+   In the next two results, we investigate the asymptotically independent case α1 < α2 , where
+the dependence is modeled by a Marshall-Olkin copula and a Gaussian copula, respectively.
+
+   P ROPOSITION 3.12 (Marshall-Olkin copula).           Let Y = (Y1 , Y2 )⊤ ∈ R2 be a random vec-
+tor and 0 < υ < 1.
+(a) Let Y ∈ P-MOC(α, θ, λ= ) for λ > 0.
+                                                                       ←        ←
+   (i) Suppose either (i) β = 1/2, or (ii) β > 1/2 and as γ ↓ 0, v α F 1 (vγ)/F 1 (γ) converges
+       uniformly to 1 on (0, 1]. Then
+                                                         1   1
+                      CoVaRυγ β |γ (Y1 |Y2 ) ∼ (υγ β )− α γ 2α VaRγ (Y1 ),   γ ↓ 0.
+                                                    ←            ←
+  (ii) Suppose 0 ≤ β < 1/2 and as γ ↓ 0, v α F 1 (vγ)/F 1 (γ) converges uniformly to 1 on
+      [1, ∞). Then
+                                                         2   1
+                      CoVaRυγ β |γ (Y1 |Y2 ) ∼ (υγ β )− α γ α VaRγ (Y1 ),    γ ↓ 0.
+    Moreover, ECI(Y1 |Y2 ) = 2.
+(b) Let Y ∈ P-MOC(α, θ, λ∝ ) for λ > 0.
+                                                                       ←        ←
+   (i) Suppose either (i) β = 1/3, or (ii) β > 1/3 and as γ ↓ 0, v α F 1 (vγ)/F 1 (γ) converges
+       uniformly to 1 on (0, 1]. Then
+                                                         1   1
+                      CoVaRυγ β |γ (Y1 |Y2 ) ∼ (υγ β )− α γ 3α VaRγ (Y1 ),   γ ↓ 0.
+                                                    ←            ←
+  (ii) Suppose 0 ≤ β < 1/3 and as γ ↓ 0, v α F 1 (vγ)/F 1 (γ) converges uniformly to 1 on
+      [1, ∞). Then
+                                                         3   1
+                      CoVaRυγ β |γ (Y1 |Y2 ) ∼ (υγ β )− α γ α VaRγ (Y1 ),    γ ↓ 0.
+   Moreover, ECI(Y1 |Y2 ) = 3.
+
+  R EMARK 3.13.
+                                                                                      ←      ←
+ (a) For Y ∈ P-MOC as in Proposition 3.12, the uniform convergence of v α F j (vγ)/F j (γ)
+  on some set I ⊂ (0, ∞) is necessary and sufficient for the uniform convergence of
+                                                                    ←         ←
+  h←        −1
+    γ (v)/h (v) on I . However, we can check that even if F j (vγ)/F j (γ) converges
+  uniformly to v −α on [1, ∞), it may not necessarily converge uniformly on (0, 1]
+  (counterexamples exist). Nevertheless, exactly Pareto(α) distributed margins satisfy
+        ←        ←
+  v α F j (vγ)/F j (γ) = 1 for any v > 0 and γ small, and hence, the asymptotic behavior of
+  the CoVaR holds for Pareto margins and any β ≥ 0 without any additional assumption.
+ (b) For bivariate random vectors Y = ∈ P-MOC(α, θ, λ= ) and Y ∝ ∈ P-MOC(α, θ, λ∝ ),
+  Proposition 3.12 implies that ECI(Y1∝ |Y2∝ ) > ECI(Y1= |Y2= ). Thus, the risk contagion in
+  the P-MOC(α, θ, λ= ) model is higher than in the P-MOC(α, θ, λ∝ ) model if the CoVaR
+  is used as risk measure. Even though both models exhibit asymptotic independence, the
+  result shows that there is still some dependence on the tails influencing the CoVaR.
+16                                  B. DAS AND V. FASEN-HARTMANN
+
+  P ROPOSITION 3.14 (Gaussian copula). Let Y = (Y1 , Y2 )⊤ ∈ P-GC(α, θ, Σρ ) with ρ ∈
+                     1−ρ             ρ
+(−1, 1) and g(γ) = γ 1+ρ (− log γ)− 1+ρ . Then for 0 < υ < 1 and as γ ↓ 0,
+                                                                    1+ρ
+                             CoVaRυg(γ)|γ (Y1 |Y2 ) ∼ B ∗ · υ − α VaRγ (Y1 )
+                                          ρ         3(1+ρ)               1+ρ
+     where B ∗ = B ∗ (ρ, α) = (4π)− α (1 + ρ)         2α     (1 − ρ)− 2α . Finally, ECI(Y1 |Y2 ) = 1+ρ
+                                                                                                   1−ρ .
+
+     R EMARK 3.15.
+ (a) Although the logarithm is a slowly varying function, log(vt)/ log(t) converges uni-
+  formly only on compact intervals. Hence, for the Gaussian dependence case, it seems that
+  h←         −1
+    γ (v)/h (v) may not converge uniformly on intervals of the form (0, R] or [L, ∞) for
+  any L, R > 0, thus we do not attempt verifying conditions (b) or (c) in Theorem 3.1.
+                                     2
+ (b) The measure ECI(Y1 |Y2 ) = 1−ρ    − 1 is increasing in ρ suggesting, not quite surprisingly
+  that, as the Gaussian correlation ρ increases, the risk contagion measured by the CoVaR
+  increases as well; in fact as ρ increases from −1 to 1, ECI increases from 0 to ∞.
+
+    4. Risk contagion in a bipartite network with asymptotically independent objects.
+Recall the bipartite network structure defined in Section 1 where the risk exposure of q en-
+tities of a financial system given by X ∈ Rq+ is captured using the risk exposure of the
+underlying assets Z ∈ Rd+ and the bipartite network is defined via the matrix A ∈ Rq×d+ . In
+this section, we derive asymptotic tail probabilities of the risk exposure X = AZ where the
+objects in Z are asymptotically independent, the case of pairwise asymptotically dependent
+objects was already covered in Example 3.11. We are particularly interested in tail probabil-
+ities of rectangular sets
+                                    (q)
+                                   ΓxS = {v ∈ Rq+ : vs > xs , ∀s ∈ S}                                 (4.1)
+where xs > 0 for all s ∈ S ⊆ Iq and xS = (xs )s∈S , as these help us first in computing con-
+ditional probabilities and eventually conditional risk measures like CoVaR. In the bivariate
+setup, the rectangular sets are of the form [0, x]c and (x, ∞), x ∈ R2+ . The proofs for the
+results in this section are given in Appendix C.
+   Before stating the results, we need some definitions and notations following [18]. Recall
+that we denote the set of agents/entities by A = Iq and the set of assets/objects by O = Id .
+
+     D EFINITION 4.1.    For k ∈ Iq and i ∈ Id the functions τ(k,i) : Rq×d
+                                                                       + → R+ are defined as
+
+                                                            (Az)(k)
+                                      τ(k,i) (A) = sup              .                                 (4.2)
+                                                     z∈E
+                                                        (i)   z(i)
+                                                         d
+
+
+                                                                           q×d
+   The functions τ(k,i) are meant to be like norms for the matrices A ∈ R+     . Although the
+τ(k,i) ’s are not necessarily norms (or even semi-norms) on the induced vector space (see [35,
+Section 5.1]), they do admit some useful properties; cf. [18, Lemma 3.4].
+
+  D EFINITION 4.2.           Let A ∈ Rq×d
+                                      +   be a random matrix. For k ∈ Iq and ω ∈ Ω, define
+Aω := A(ω) and
+                               ik (Aω ) := max{j ∈ Id : τ(k,j) (Aω ) < ∞},
+                                              (k)
+which creates a partition Ω(k) (A) = (Ωi (A))i=1,...,d of Ω given by
+                         (k)        (k)
+                        Ωi     := Ωi (A) := {ω ∈ Ω : ik (Aω ) = i},            i ∈ Id .
+             (k)                   (k)        (k)
+We write Pi ( · ) := P( · ∩ Ωi ) and Ei [ · ] := E[ · 1Ω(k) ].
+                                                                     i
+                                  RISK CONTAGION IN NETWORKS                                  17
+
+   Now we are ready to characterize the asymptotic probabilities of X = AZ for various tail
+sets C of Rq+ ; cf. [18, Theorem 3.4 and Proposition 3.2] and the details in Appendix C.
+
+  T HEOREM 4.3. Let Z ∈ Rd+ be a random vector, A ∈ Rq×d +    be a random matrix,
+                                                  (k)
+and X = AZ . Also for fixed k ∈ Iq , let C ⊂ Eq be a Borel set bounded away from
+{x ∈ Rq+ : x(k) = 0}. Now also assume the following:
+                                (i)
+(i) Z ∈ MRV(αi , bi , µi , Ed ) for all i ∈ Id with limt→∞ bi (t)/bi+1 (t) = ∞ for
+    i = 1, . . . , d − 1.
+(ii) A has almost surely no trivial rows and is independent of Z .
+        (k)
+(iii) Ei [µi (∂A−1 (C))] = 0 for all i ∈ Id .
+                             (k) 
+(iv) For all i ∈ Id we have Ei (τ(k,i) (A))αi +δ < ∞ for some δ = δ(i, k) > 0.
+                                                 
+
+Then the following holds:
+                                             (k)
+ (a) Define i∗k := arg min{i ∈ Id : P(Ωi ) > 0}. Then we have
+                                 (k) 
+         b←                                −1
+                                                  
+          i∗k (t)P(X ∈ tC) → Ei∗k µi∗k (A (C)) = µi∗k ,k (C) =: µk (C),              t → ∞.
+                                                                             (k)
+  Moreover, if µk is a non-null measure then AZ ∈ MRV(αi∗k , µk , Eq ).
+ (b) Define
+                                                               (k)
+                ῑ = ῑC := min{d, inf{i ∈ {i∗k , . . . , d} : Ei [µi (A−1 (C))] > 0}}.
+                                                    (k)
+  Suppose for all i = i∗k , . . . , ῑ − 1 and ω ∈ Ωi     that A−1
+                                                                ω (C) = ∅. Then we have
+                                             (k)
+            P(X ∈ tC) = (b←      −1          −1           ←      −1
+                          ῑ (t)) Eῑ [µῑ (A (C))] + o((bῑ (t)) ),               t → ∞.
+
+  R EMARK 4.4.
+ (a) For both Z ∈ P-GC(α, θ, Σ) with Σ positive definite (cf. Proposition 2.6) and Z ∈
+  P-MOC(α, θ, λ= ) or Z ∈ P-MOC(α, θ, λ∝ ), respectively (cf. Proposition 2.11) assump-
+  tion (i) of Theorem 4.3 is satisfied.
+ (b) Assumption (i) in Theorem 4.3 excludes the asymptotically dependent case
+                        (i)                     (2)
+  Z ∈ MRV(α, b, µ, Ed ) for i = 1, 2, where µ(Ed ) > 0. But in this case, we can use
+  the well-known Breiman’s Theorem generalized to the multivariate setup in [7, Proposi-
+  tion A.1], see Example 3.11.
+
+  R EMARK 4.5.        If A = A0 is a deterministic matrix, we have a few direct consequences.
+                                       (k)
+ (a) First, i∗k = ik (A0 ) and also Ωj = ∅ for all j ̸= i∗k .
+               (q)      (k)                                                        (q)
+ (b) If C = ΓxS ⊂ Eq is a rectangular set then the intersection of A−1  0 (ΓxS ) with the sup-
+  port of µi∗k is a finite union of rectangular sets; however clearly, it is not necessarily a
+  rectangular set itself ([18, Example 3.2]). When d is large, the number of sets in this union
+  might be quite large and hence, it may be computationally expensive not only to get an
+                                 (q)                                   (q)
+  explicit expression for µk (ΓxS ), but even to assess whether µk (ΓxS ) > 0. Nevertheless,
+  it turns out that there are reasonable sufficiency conditions under which we can guarantee
+        (q)
+  µk (ΓxS ) > 0 where |S| = k ; see the next lemma which is a conclusion of [18, Proposi-
+  tion 3.1].
+
+  L EMMA 4.6.        Suppose the assumptions of Theorem 4.3 hold. For any rectangular set
+ (q)                          (q)                                           d
+                                                                              
+ΓxS with |S| = k we have µk (ΓxS ) > 0 with |S| = k if µi∗k has mass on alli∗ coordinate k
+                        (i∗ )
+hyperplanes comprising Ed k .
+18                             B. DAS AND V. FASEN-HARTMANN
+
+    R EMARK 4.7. With regard to Lemma 4.6, the following examples will satisfy
+      (q)                              (q)
+µk (ΓxS ) > 0 for any rectangular set ΓxS with |S| = k ≥ 2 and random matrix A with non-
+trivial rows.
+(i) Z is exchangeable (including independence),
+(ii) Z ∈ P-GC(α, θ, Σρ ) where ρ ∈ (−1/(d − 1), 1),
+(iii) Z ∈ P-MOC(α, θ, λ= ),
+(iv) Z ∈ P-MOC(α, θ, λ∝ ).
+Note that the distributions of Z in (ii)-(iv) are close to exchangeability (they become ex-
+changeable if we assume that the marginals are identically distributed instead of completely
+tail equivalent).
+
+   For a P-GC(α, θ, Σ) model, Proposition 2.8 gives sufficient criteria on the correlation
+                                                                                   (i)
+matrix Σ such that µi has mass on all di coordinate hyperplanes comprising Ed , naturally
+                                         
+indicating that there exist PG-C models which may not satisfy this criterion, see Example 2.7.
+Yet, if Z ∈ P-GC(α, θ, Σ), we are often able to use a technique of dimension reduction, as
+exhibited in the proof of Proposition 4.15 to obtain the correct tail probability rates.
+
+   4.1. Risk contagion between two portfolios. In the context of risk contagion, an impor-
+tant task is to understand the probability of an extremely large loss for a single asset or a
+linear combination of assets given an extremely large loss for some other asset or a linear
+combination of assets. This allows us to concentrate on A ∈ Rq×d    + where q = 2. For a partic-
+ular type of event, we would also concentrate on risk exposures of pairs of financial entities
+that may invest in disjoint sets of assets, yet because of the dependence of the underlying
+variables, the joint probability is not necessarily a product measure. First, we obtain a gen-
+eral result for such joint tail probabilities characterizing limit measures µ1 and µ2 as obtained
+in Theorem 4.3.
+                                                                                         (i)
+   P ROPOSITION 4.8. Let Z ∈ Rd+ be a random vector with Z ∈ MRV(αi , bi , µi , Ed ) for
+                                                         2×d
+all i = 1, 2 and b1 (t)/b2 (t) → ∞ as t → ∞. Let A ∈ R+      be a random matrix with almost
+surely no trivial rows independent of Z . With the notations from Theorem 4.3, the following
+holds for µ1 and µ2 :
+ (a) Suppose E∥A∥α1 +ϵ < ∞ for some ϵ > 0. Then i∗1 = 1 and for x ∈ R2+ ,
+                            d                                     
+                            X                         a1ℓ a2ℓ
+            µ1 ([0, x]c ) =   E µ1  z ∈ Rd+ : max        ,      zℓ > 1     .
+                                                      x1 x2
+                            ℓ=1
+
+ (b) Suppose maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) > 0 and E∥A∥α1 +ϵ < ∞ for some ϵ > 0. Then
+  i∗2 = 1 and for x ∈ (0, ∞),
+                            d                                      
+                           X
+                                              d        a1ℓ a2ℓ
+             µ2 ((x, ∞)) =    E µ1      z ∈ R+ : min      ,      zℓ > 1     .
+                                                       x1 x2
+                             ℓ=1
+
+ (c) Suppose maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0 and E∥A∥α2 +ϵ < ∞ for some ϵ > 0. Then
+  i∗2 = 2 and for x ∈ (0, ∞),
+                              d                                       
+                            X
+                                               d a1ℓ          a2j
+              µ2 ((x, ∞)) =     E µ2      z ∈ R+ :    zℓ > 1,     zj > 1     .
+                                                   x1         x2
+                             ℓ,j=1
+
+In particular, if Z is exchangeable then each measure in (a), (b), (c) is non-zero.
+                                    RISK CONTAGION IN NETWORKS                                          19
+                                                                                                (i)
+    Note in this proposition it is sufficient to assume Z ∈ MRV(αi , bi , µi , Ed ) for i = 1, 2
+instead of i = 1, . . . , d as in Theorem 4.3 because X is a bivariate random vector.
+    Next, we provide sufficient conditions for the limit measures in Proposition 4.8 to be pos-
+itive so that our probability approximations for X = AZ belonging to some extreme rect-
+angular set are non-trivial. These approximations turn out to be sufficient for obtaining the
+asymptotic behavior of CoVaR under the given assumptions as well.
+
+   P ROPOSITION 4.9. Let the assumptions of Proposition 4.8 hold. Let α := α1 . Suppose
+further that Z is completely tail equivalent and E∥A∥α+ϵ < ∞ for some ϵ > 0. Then the
+following hold:
+                                                                  (1)
+ (a) We have X = (X1 , X2 )⊤ ∈ MRV(α, b1 , µ1 , E2 ) where
+                                          d
+                            µ1 ([0, 1]c ) X         a1ℓ a2ℓ α
+                                                          
+                       c
+             µ1 ([0, x] ) =                 E max      ,       ,                      x ∈ R2+ .
+                                 d                  x1 x2
+                                                   ℓ=1
+                                                                                          (2)
+ (b) If maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) > 0, then X ∈ MRV(α, b1 , µ2 , E2 ) where
+                                        d
+                         µ1 ([0, 1]c ) X            a1ℓ a2ℓ α
+                                                          
+           µ2 ((x, ∞)) =                  E min        ,       , x ∈ (0, ∞).
+                                d                   x1 x2
+                                              ℓ=1
+
+  Moreover, as t → ∞,
+                                                   d                    d
+                                                                     ,X
+                                                             a1ℓ a2ℓ α
+                                                   X      
+           P(X1 > tx1 |X2 > tx2 ) ∼ xα2                                   E aα2ℓ .
+                                                                            
+                                                     E min      ,                                     (4.3)
+                                                             x1 x2
+                                                   ℓ=1                                ℓ=1
+
+  With
+                                           d
+                               µ([0, 1]c ) X         a1ℓ a2ℓ α
+                                                             
+                        h(y) =               E min      ,
+                                   d                  y K 1/α
+                                                    ℓ=1
+
+  where
+                       d
+                                    , d                                               d
+                       X             X                                     µ([0, 1]c ) X α
+                 K=          aα2ℓ           aα1ℓ          and           c=              a1ℓ
+                                                                               d
+                       ℓ=1            ℓ=1                                           ℓ=1
+
+  we receive for 0 < υ < min(h(0)/c, 1), that
+                      CoVaRυ|γ (X1 |X2 ) ∼ h−1 (υc)VaRγ (X1 ),                   γ ↓ 0.
+  Additionally, if the non-zero components of A have a bounded support, bounded away
+  from zero, then there exists υ ∗ ∈ (0, 1) such that for all 0 < υ < υ ∗ we have as γ ↓ 0,
+                                                                   1
+                               CoVaRυ|γ (X1 |X2 ) ∼ υ − α VaRγ (X1 ).                                 (4.4)
+  Finally, ECI(X1 |X2 ) = ∞.
+
+  R EMARK 4.10.
+                                                            (1)
+(a) The multivariate regular variation of X on E2 is a direct consequence of the multivari-
+   ate version of Breiman’s Theorem [12] in [7, Proposition A.1]; see as well [41, Proposi-
+   tion 3.1].
+20                             B. DAS AND V. FASEN-HARTMANN
+
+(b) If Z1 , . . . , Zd are completely tail equivalent with the marginals being exactly Pareto dis-
+                                                                       (1)
+   tributions and Z = (Z1 , . . . , Zd )⊤ ∈ MRV(α1 = α, b1 , µ1 , E2 ) with µ1 having only
+   mass on the axes (which is satisfied if α1 < α2 ), statement (4.3) is a special case of
+   [42, Corollary 2.6] and (4.4) of [42, Theorem 3.4]. The CoVaR results obtained in [42]
+   address the specific case where ECI(X1 |X2 ) = ∞.
+(c) If bank/agent 1 (with risk variable X1 ) is connected to object j (with risk variable Zj ),
+   then by defining X2 = Zj we can directly apply Proposition 4.9 to obtain the tail be-
+   havior of (X1 , Zj ) and (Zj , X1 ) respectively. Hence we can get the asymptotic behavior
+   of CoVaRυ|γ (X1 |Zj ) and CoVaRυ|γ (Zj |X1 ); in other words, we are able to measure the
+   risk contagion between agents and theirs connected objects. If additional new objects are
+   introduced into the market (i.e., d increases), this has no impact on the CoVaR behavior
+   between the agent and the object even if it connects to this new object.
+
+   Incidentally, if maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0, reflecting that the two banks/agents
+are not connected to same asset/object at the same time, the right-hand side of (4.3) turns out
+to be 0, ECI(X1 |X2 ) becomes finite leading to the asymptotically independent model and
+the CoVaR approximation of Proposition 4.9 is not valid anymore. In the next few results,
+we concentrate on the case where maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0, which relates to a
+scenario where the aggregate returns of financial entities are represented by disjoint sets of
+assets. For example, this covers as well the case where we want to understand the influence
+of an asset/object on a bank/agent with which it is not connected. Note that although the two
+banks/agents may be represented by almost surely disjoint assets, yet they are related by the
+dependence assumption on the underlying set of assets whose risk is given by Z . We provide
+explicit tail rates and eventually also CoVaR computations under such a setup, assuming
+different dependence structures for the underlying random vector Z .
+
+   P ROPOSITION 4.11 (i.i.d. case). Let Z ∈ Rd+ be a random vector with i.i.d. components
+Z1 , . . . , Zd with distribution function Fα where F α ∈ RV −α , α > 0, b1 (t) = Fα← (1 − 1/t)
+                                                 2×d
+and b←               ←     i
+         i (t) = (b1 (t)) . Further, let A ∈ R+      be a random matrix with almost surely
+no trivial rows, independent of Z and suppose maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0 and
+                                                                           (2)
+E∥A∥2α+ϵ < ∞ for some ϵ > 0. Then (X1 , X2 )⊤ ∈ MRV(2α, b2 , µ2 , E2 ) where
+                                             d
+                                             X
+                  µ2 ((x, ∞)) = (x1 x2 )−α           E aα1ℓ aα2j ,
+                                                               
+                                                                      x ∈ (0, ∞).
+                                             ℓ,j=1
+
+Moreover, as t → ∞,
+                                                          d
+                                                                            , d
+                                                          X         α α X
+                                          −1 −α
+         P(X1 > tx1 |X2 > tx2 ) ∼ (b←                                           E aα2j .
+                                                                                  
+                                    1 (t))  x1                    E a1ℓ a2j
+                                                          ℓ,j=1                j=1
+
+Additionally, for 0 < υ < 1 we have as γ ↓ 0,
+                                                                    !1
+                                                   d
+                                                   P        α α α
+                                                          E a1ℓ a2j
+                                        1         ℓ,j=1
+            CoVaRυγ|γ (X1 |X2 ) ∼ υ − α                                  ! 1 VaRγ (X1 ).
+                                             d           d  h i            α
+                                                    P
+                                                  E aα1ℓ   E aα2j
+                                             P
+                                            ℓ=1             j=1
+
+Finally, ECI(X1 |X2 ) = 1.
+                                RISK CONTAGION IN NETWORKS                                              21
+
+   R EMARK 4.12. The arrival of new independent assets/objects on the financial market
+has no influence on the ECI and the asymptotic behavior of CoVaR. Regardless of whether
+the new asset/object connects to one of the banks/agents, we still have CoVaRυγ,γ (X1 |X2 ) =
+O(VaRγ (X1 )) as γ ↓ 0. If at least one agent/bank happens to connect to this new object, only
+the finite positive limit limγ↓0 CoVaRυγ|γ (X1 |X2 )/VaRγ (X1 ) may change.
+
+  P ROPOSITION 4.13 (Marshall-Olkin dependence). Let Z ∈ P-MOC(α, θ, Λ) and
+A ∈ R2×d
+      +   be a random matrix with almost surely no trivial rows, independent of Z and
+maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0.
+                                                                      3α
+ (a) Suppose Z ∈ P-MOC(α, θ, λ= ) and E∥A∥ 2 +ϵ < ∞ for some ϵ > 0. Then
+                               (2)                           1  2
+  X = AZ ∈ MRV(α2 , b2 , µ2 , E2 ) where α2 = 3α
+                                               2 , b2 (t) = θ t
+                                                             α 3α and
+
+
+                    d
+                       "                                     #
+                                 a1ℓ a2j α         a1ℓ a2j α/2
+                    X                         
+      µ2 ((x, ∞)) =   E min         ,      max          ,         , x ∈ (0, ∞).
+                                 x1 x2             x1 x2
+                      ℓ,j=1
+
+  Moreover, as t → ∞,
+                                                                                   d
+                                                 −α         1
+                                                                                  X    −1
+             P(X1 > tx1 |X2 > tx2 ) ∼ (θt               )   2   xα2 µ2 ((x, ∞))      E aα2j   .
+                                                                                    j=1
+
+  Additionally, if the non-zero components of A have bounded support, bounded away from
+  zero, then there exists a 0 < υ1∗ < υ2∗ < ∞ such that for all 0 < υ < υ1∗ we have as γ ↓ 0,
+                                                                  !1
+                                                 d
+                                                 P     α α/2  α
+                                                     E a1ℓ a2j
+                                           1                ℓ,j=1
+          CoVaRυγ 21 |γ (X1 |X2 ) ∼ υ − α                                          ! 1 VaRγ (X1 ),
+                                                         1
+                                                                               α  2α
+                                                d                         d
+                                                P  α α                   P
+                                                   E a1ℓ                     E a2j
+                                                ℓ=1                        j=1
+
+  and for all υ2∗ < υ < ∞ we have as γ ↓ 0,
+                                                                              !2
+                                                                d
+                                                                P     α/2 α  α
+                                                                    E a1ℓ a2j
+                                           2                ℓ,j=1
+          CoVaRυγ 12 |γ (X1 |X2 ) ∼ υ − α                                          ! 2 VaRγ (X1 ).
+                                                         1
+                                                                               α α
+                                                d                         d
+                                                P  α α                   P
+                                                   E a1ℓ                     E a2j
+                                                ℓ=1                        j=1
+
+  Finally, ECI(X1 |X2 ) = 2.
+                                          α 3d+2 +ϵ
+ (b) Suppose Z ∈ P-MOC(α, θ, λ∝ ) and E∥A∥ 2(d+1) < ∞ for some ϵ > 0. Then
+                                                                                               2(d+1)
+                                     (2)         3d+2                                      1
+  X = AZ ∈ MRV(α2 , b2 , µ2 , E2 ) where α2 = α 2(d+1) , b2 (t) = θ α t (3d+2)α and
+                 d
+                    "                                      d #
+                               a1ℓ a2j α         a1ℓ a2j α 2(d+1)
+                 X                          
+   µ2 ((x, ∞)) =   E min          ,       max       ,                  , x ∈ (0, ∞).
+                               x1 x2             x1 x2
+                    ℓ,j=1
+
+  Moreover, as t → ∞,
+                                                                                     d
+                                               −α
+                                                           d
+                                                                                    X    −1
+           P(X1 > tx1 |X2 > tx2 ) ∼ (θt             )   2(d+1)    xα2 µ2 ((x, ∞))      E aα2j   .
+                                                                                     j=1
+22                                     B. DAS AND V. FASEN-HARTMANN
+
+     Additionally, if the non-zero components of A have bounded support, bounded away from
+     zero, then there exists a 0 < υ1∗ < υ2∗ < ∞ such that for all 0 < υ < υ1∗ we have as γ ↓ 0,
+                                                                       !1
+                                                    Pd             dα
+                                                           α 2(d+1)   α
+                                                        E a1ℓ a2j
+                                               1          ℓ,j=1
+         CoVaR           d        (X1 |X2 ) ∼ υ − α  d                              VaRγ (X1 ),
+                 υγ   2(d+1)   |γ                    P  α  α1  P
+                                                                   d            d
+                                                                       α  2(d+1)α
+                                                        E a1ℓ        E a2j
+                                                    ℓ=1               j=1
+
+     and for all υ2∗ < υ < ∞ we have as γ ↓ 0,
+                                                                              ! 2(d+1)
+                                                              d        dα         dα
+
+                                                                  E a1ℓ aα2j
+                                                              P     2(d+1)  
+                                              2(d+1)      ℓ,j=1
+        CoVaR          d        (X1 |X2 ) ∼ υ − dα  d                           VaRγ (X1 ).
+               υγ   2(d+1)   |γ                     P  α  α1  P
+                                                                  d   α 2 d+1
+                                                                              dα
+                                                       E a1ℓ        E a2j
+                                                        ℓ=1              j=1
+
+     Finally, ECI(X1 |X2 ) = 2 + d2 .
+
+     R EMARK 4.14.
+ (a) If Z ∈ P-MOC(α, θ, λ∝ ), then as the number of assets/objects, i.e. d, increases,
+  ECI(X1 |X2 ) = 2+2/d decreases and hence, the rate of convergence of CoVaRγ,γ (X1 |X2 )
+  to infinity as γ ↓ 0 becomes slower. In this case, the dependence of X1 and X2 in the
+  tails gets weaker as the network becomes more diversified. It is important to note here
+  that the P-MOC(α, θ, λ∝ ) model does not have a nested structure in contrast to the
+  P-MOC(α, θ, λ= ) which is nested. In the P-MOC(α, θ, λ= ) model, the increase in the
+  value of d has no influence on the ECI value.
+ (b) Under the assumption of independent objects ECI(X1 |X2 ) = 1 is less than ECI(X1 |X2 ) =
+  2 if the objects have a Marshall-Olkin dependence structure with equal parameters (Propo-
+  sition 4.13(a)) which is again less than the ECI(X1 |X2 ) = 2 + 2/d for the Marshall-Olkin
+  copula with proportional parameters (Proposition 4.13(b)), reflecting that the dependence
+  in the tails gets progressively stronger.
+ (c) Note that the degree of tail dependence plays a role only if A contains a column with all
+  entries zero, otherwise the entries of A do not influence ECI. In other words, although it
+  is important to know if agents are connected to the same object, the weights or magnitude
+  of the connections are not essential for the value of ECI. However, this is not always the
+  case as the following example of a Gaussian copula shows where the location (index) of
+  the zero column is important as well. Note that if Z ∈ P-GC(α, θ, Σ) and Σ is not an
+  equicorrelation matrix, then Z is not exchangeable in contrast to the other examples above
+  (assuming identical margins).
+
+   P ROPOSITION 4.15 (Gaussian copula). Let Z ∈ P-GC(α, θ, Σ) with Σ = (ρℓj )1≤ℓ,j≤d
+positive definite. Suppose A ∈ R2×d
+                                +   is a random matrix with almost surely no trivial rows,
+independent of Z and maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0. Also, define
+                 ρ∨ = max {ρℓj : ℓ, j ∈ Id , ℓ ̸= j} ,
+                 ρ∗ = max {ρℓj : ℓ, j ∈ Id , ℓ ̸= j and P(min(a1ℓ , a2j ) > 0) > 0} .
+                                                   2α
+ (a) Suppose ρ∗ = ρ∨ and E∥A∥ 1+ρ∨ +ϵ < ∞ for some ϵ > 0. Then we have
+                               (2)
+  X = AZ ∈ MRV(α2 , b2 , µ2 , E2 ) with
+                    2α                                     2
+                                                    −α − 1+ρ∨
+                                                                       ρ∨
+              α2 =     ∨
+                         ,      b←          ∨
+                                 2 (t) = C(ρ , α)(θt  )       (log t) 1+ρ∨ ,
+                   1+ρ
+                                  RISK CONTAGION IN NETWORKS                                                23
+                                                                  α
+               µ2 ((x, ∞)) = D(ρ∨ , α, A)(x1 x2 )− 1+ρ∨ ,                     x ∈ (0, ∞),
+
+ where for ρ ∈ (−1, 1), α > 0, θ > 0 and A ∈ R2×d
+                                              + , we define
+                                                1            ρ
+                         C(ρ, α) = (2π)− 1+ρ (2α) 1+ρ ,
+                                          1 (1 + ρ)3/2            X               α
+                                                                                1+ρ   α 
+                                                                                      1+ρ
+                                                                                                          (4.5)
+                    D(ρ, α, A) =                                              E a1ℓ  a2j  .
+                                         2π (1 − ρ)1/2
+                                                         (ℓ,j): ρℓj =ρ
+
+ Moreover, as t → ∞,
+         P(X1 > x1 t|X2 > x2 t)
+                             1−ρ∨              ρ∨    −   α            αρ∨
+                                                                             C(ρ∨ , α)−1 D(ρ∨ , α, A)
+                  ∼ (θt−α ) 1+ρ∨ (log t)− 1+ρ∨ x1 1+ρ x21+ρ
+                                                             ∨          ∨
+
+                                                                                     d
+                                                                                                      .
+                                                                                           α
+                                                                                     P
+                                                                                       E[a2j ]
+                                                                                           j=1
+                                  1−ρ∨                       ρ∨
+ Additionally, with g(γ) = γ 1+ρ∨ (−α−1 log γ)− 1+ρ∨ and 0 < υ < ∞ we have as γ ↓ 0,
+                                                                      1+ρ∨
+                                   − 1+ρ
+                                         ∨ C(ρ∨ , α)−1 D(ρ∨ , α, A) α
+        CoVaRυg(γ)|γ (X1 |X2 ) ∼ υ α        Pd          d            1 VaRγ (X1 ).
+                                                                       α
+                                                    αP         α
+                                                  E a1ℓ      E[a2j ]
+                                                     ℓ=1                     j=1
+                                                                                   ∨
+                                                        1+ρ
+ Finally, g(t−1 ) ∈ RV − 1−ρ∨ and hence, ECI(X1 |X2 ) = 1−ρ∨.
+                          1+ρ∨
+                                         2α
+(b) Suppose ρ∗ < ρ∨ and E∥A∥ 1+ρ∗ +ϵ < ∞ for some ϵ > 0. Then µ     2 as defined in Theo-
+                                                                          (2)
+ rem 4.3 is identically zero. But we have X = AZ ∈ MRV(α2∗ , b∗2 , µ∗2 , E2 ) with
+                         2α                                  −α − 1+ρ∗
+                                                                                       2         ρ∗
+               α2∗ =          ,          b∗←         ∗
+                                          2 (t) = C(ρ , α)(θt  )       (log t) 1+ρ∗ ,
+                       1 + ρ∗
+                                                                  α
+               µ∗2 ((x, ∞)) = D(ρ∗ , α, A)(x1 x2 )− 1+ρ∗ ,                    x ∈ (0, ∞),
+ and, as t → ∞,
+         P(X1 > x1 t|X2 > x2 t)
+                                1−ρ∗            ρ∗   −   α            αρ∗
+                                                                             C(ρ∗ , α)−1 D(ρ∗ , α, A)
+                  ∼ (θt−α ) 1+ρ∗ (log t)− 1+ρ∗ x1 1+ρ x21+ρ
+                                                             ∗           ∗
+
+                                                                                     d
+                                                                                                      ,
+                                                                                           α
+                                                                                     P
+                                                                                       E[a2j ]
+                                                                                           j=1
+
+ where C(·) and D(·) are as defined in (4.5).
+                                  1−ρ∗                     ρ∗
+ Additionally, with g(γ) = γ 1+ρ∗ (−α−1 log γ)− 1+ρ∗ and 0 < υ < ∞ we have as γ ↓ 0,
+                                              ∗ , α)−1 D(ρ∗ , α, A)
+                                                                     1+ρ∗
+                                     1+ρ∗ C(ρ                           α
+
+        CoVaRυg(γ)|γ (X1 |X2 ) ∼ υ − α     P d          d            1 VaRγ (X1 ).
+                                                                       α
+                                                    αP         α
+                                                  E a1ℓ      E[a2j ]
+                                                     ℓ=1                 j=1
+                                                                                   ∗
+                                                         1+ρ
+ Finally, g(t−1 ) ∈ RV − 1−ρ∗∗ and hence, ECI(X1 |X2 ) = 1−ρ ∗.
+                          1+ρ
+
+
+
+ R EMARK 4.16.
+24                              B. DAS AND V. FASEN-HARTMANN
+
+ (a) Suppose ρ∗ < ρ∨ . Then there exists ℓ∗ , j ∗ ∈ I with ℓ∗ ̸= j ∗ and
+                                      ρ∗ < ρℓ∗ m∗ = ρm∗ ℓ∗ ≤ ρ∨ .
+     By definition of ρ∗ we have
+                      P(min(a1ℓ∗ , a2j ∗ ) > 0) = 0 = P(min(a1j ∗ , a2ℓ∗ ) > 0)
+  resulting in a1ℓ∗ = a1j ∗ = a2ℓ∗ = a2j ∗ = 0 a.s. Hence, the ℓ-th and j -th column of
+  A ∈ R2×d
+         + are a.s. zero columns.
+                                            1+ρ∗
+ (b) Both values, ρ∗ and ECI(X1 |X2 ) = 1−ρ     ∗ , depend on the one hand, on the location
+
+  of the non-zero entries of A, and on the other hand, on the dependence structure of the
+  underlying object Z modeled by the correlation matrix Σ. Naturally, the dependence in the
+  network becomes stronger if either the pairwise correlations in Σ increases or if the zero
+  components of A are replaced by non-zero components, i.e., we have more connections
+  between the agents and the objects. Both effects might increase as well the tail dependence
+  of the agents and the ECI.
+ (c) If additional objects are introduced on the market, that are not connected to the agents,
+  they have no influence on the CoVaR behavior. However, if one agent is connected to that
+  object the change in the CoVaR behavior depends on the correlation of this object with the
+  other objects connected to the other agent in the Gaussian copula model.
+
+   R EMARK 4.17. Note that the limit measures µ1 and µ2 found in Propositions 4.11-4.15
+are all non-zero measures and hence, the conditional probabilities computed are asymptoti-
+cally non-trivial as well.
+
+   4.2. Risk contagion between various aggregates. In Section 4.1 we obtained asymptotic
+conditional tail probabilities with two portfolios in a bipartite structure. For a financial insti-
+tution with more than two portfolios, it is also interesting to assess systemic risk between the
+entire system and a part of the system in terms P of aggregate risks. Given that the aggregate
+of a few risks, say for a set T ⊆ Iq , given by m∈T Xm are abovePtheir VaR, say at level γ ,
+given a measurable function g : (0, 1) → (0, 1), what is the VaR of k∈S Xk for some S ⊆ Iq
+at level υg(γ):
+                                             X         X        
+                               CoVaRυg(γ)|γ        Xk        Xm .
+                                                k∈S      m∈T
+Of course, the following special cases will be of particular interest:
+• CoVaR of the k -th entity at level υg(γ) given the aggregate of the system at level γ :
+                                                    Xq     
+                                 CoVaRυg(γ)|γ Xk         Xm ,
+                                                        m=1
+• CoVaR of the aggregate of the system at level υg(γ) given a particular entity k at level γ :
+                                             X q         
+                               CoVaRυg(γ)|γ        Xm Xk .
+                                                   m=1
+Incidentally, the results obtained in the previous sections suffice for computations of both the
+CoVaR asymptotics as well as for computing ECI. Indeed by defining eS ∈ Rq as eSS := 1S
+and eSS c := 0S c , which is a vector containing only 1 and 0 (similarly eT ∈ Rq ), and finally,
+by defining A∗ := (eS , eT )⊤ A, we obtain
+                                                 !⊤
+                                 X       X
+                (Y1 , Y2 )⊤ :=      Xk ,      Xm     = (eS , eT )⊤ AZ = A∗ Z.
+                                k∈S      m∈T
+                               RISK CONTAGION IN NETWORKS                                      25
+
+Thus, if A∗ and Z satisfy the assumptions of Section 4.1, we can directly apply the associated
+tail probability results and CoVaR asymptotics. Since
+                                                     (                   )     !
+                                                       X          X
+          max P(min{a∗1ℓ , a∗2ℓ } > 0) = max P min         a∗kℓ ,    a∗mℓ > 0 ,
+           ℓ∈Id                            ℓ∈Id
+                                                            k∈S    m∈T
+
+the essential characteristic maxℓ∈Id P(min{a∗1ℓ , a∗2ℓ } > 0) = 0 (or > 0) for determining the
+           (2)
+MRV on E2 and hence, the CoVaR rate and ECI, is equivalent to
+                    max max max P (min {akℓ , amℓ } > 0) = 0 (or > 0).
+                     ℓ∈Id k∈S m∈T
+
+Thus, subject to the above conditions, the rest of the results follow directly.
+
+   4.3. Risk contagion in more than two portfolios. In this section, for a financial system
+with two or more portfolios, we assess the risk of one financial entity performing poorly given
+that at least one other entity in the system is under stress; alternatively given an individual
+entity has high negative returns, what is the effect of this to the entire system? We use the
+ideas from the results in the bivariate structure developed previously in Section 4.1 to obtain
+the asymptotics here. Clearly, the sparsity of the matrix defining the bipartite network given
+by A has a role to play. For this section, we concentrate on Z ∈ Rd+ which are completely
+tail equivalent.
+
+   P ROPOSITION 4.18. Let Z ∈ Rd+ be a completely tail-equivalent random vector and
+                        (i)
+Z ∈ MRV(αi , bi , µi , Ed ), ∀ i ∈ Id with bi (t)/bi+1 (t) → ∞ as t → ∞ for i = 1, . . . , d − 1.
+Let A ∈ Rq×d
+           + be a random matrix with almost surely no trivial rows and independent of Z .
+Moreover, let E||A||α+ϵ < ∞ where α := α1 . Define X = AZ . Then the following holds for
+a fixed k ∈ Iq and Y := (Y1 , Y2 )⊤ := (Xk , maxm∈Iq \{k} Xm ).
+                              (1)
+ (a) Y ∈ MRV(α, b1 , µ∗1 , E2 ) where
+                                    d                           α 
+                      µ1 ([0, 1]c ) X
+                                                        
+        ∗        c                            akℓ           amℓ
+       µ1 ([0, x] ) =                 E max       , max               ,           x ∈ R2+ .
+                           d                  x1 m∈Iq \{k} x2
+                                     ℓ=1
+                                                                                              (2)
+ (b) If maxm∈Iq \{k} maxℓ∈Id P(min(akℓ , amℓ ) > 0) > 0, then Y ∈ MRV(α, b1 , µ∗2 , E2 )
+  where
+                                 d                             α 
+                   µ1 ([0, 1]c ) X
+                                                   
+       ∗                                               akℓ amℓ
+     µ2 ((x, ∞)) =                 E max        min       ,          , x ∈ (0, ∞).
+                        d            m∈Iq \{k}         x1 x2
+                                    ℓ=1
+
+  Moreover, as t → ∞,
+                                           d    h            n   n             ooα i
+                                               E maxm∈Iq \{k} min axkℓ1 , axmℓ
+                                           P
+                                                                            2
+
+            P(Y1 > tx1 |Y2 > tx2 ) ∼ xα2 ℓ=1          d
+                                                                                       ,
+                                                                           
+                                                        E maxm∈Iq \{k} aαmℓ
+                                                      P
+                                                      ℓ=1
+                                           d      h          n   n             ooα i
+                                               E maxm∈Iq \{k} min axkℓ1 , axmℓ
+                                           P
+                                                                            2
+
+            P(Y2 > tx2 |Y1 > tx1 ) ∼ xα1 ℓ=1                d
+                                                                                       .
+                                                                
+                                                              E aαkℓ
+                                                            P
+                                                            ℓ=1
+26                               B. DAS AND V. FASEN-HARTMANN
+
+     Additionally, if the non-zero components of A have a bounded support, bounded away
+     from zero, then there exist 0 < υ1∗ , υ2∗ < 1 such that for all 0 < υ < υ1∗ we have as γ ↓ 0,
+                                                         1
+                                CoVaRυ|γ (Y1 |Y2 ) ∼ υ − α VaRγ (Y1 ),
+     and for all 0 < υ < υ2∗ we have as γ ↓ 0,
+                                                         1
+                                CoVaRυ|γ (Y2 |Y1 ) ∼ υ − α VaRγ (Y2 ),
+     Finally, ECI(Y1 |Y2 ) = ECI(Y2 |Y1 ) = ∞.
+
+   The first part of the proof is a direct application of Theorem 4.3 and the mapping theorem
+in [45, Theorem 2.3]. The second part of the proof follows then from Theorem 3.1. Hence,
+the detailed proof of this proposition is omitted.
+
+     R EMARK 4.19.     Note that if for fixed k ∈ Iq we have
+                               max max P(min(akℓ , amℓ ) > 0) > 0,                           (4.6)
+                             m∈Iq \{k} ℓ∈Id
+
+                                                                                              (1)
+then the measure µ∗2 in Proposition 4.18 is defined via µ1 , the limit measure of Z on Ed .
+On the other hand, if
+                               max max P(min(akℓ , amℓ ) > 0) = 0,
+                             m∈Iq \{k} ℓ∈Id
+
+                                                               (2)
+then µ∗2 will as well involve µ2 , the limit measure of Z on Ed ; thus, the dependence structure
+of Z plays a role here. The CoVaR and ECI results for Z with a i.i.d, P-GC and P-MOC
+dependence structure are provided in Appendix D and follow a similar pattern to the results
+obtained in Section 4.1.
+
+   5. Conclusion. The goal of the paper has been to understand the tail risk behavior in
+complex financial network models and use this knowledge to provide asymptotic approxima-
+tions for conditional risk measures like CoVaR. We have used the framework of a bipartite
+network to assess risk contagion in this regard. In our study, we have managed to accomplish
+a few things.
+(i) For modeling via bipartite networks, it is natural to assume that various banks will in-
+    vest in different assets, possibly non-overlapping, yet the exposure of these assets to the
+    market may still make them dependent (regardless of whether they are asymptotically de-
+    pendent or independent). We have shown that modeling via such distributions still allows
+    us to compute conditional tail probabilities, which erstwhile computations have shown
+    to be negligible. Moreover, the CoVaR measures computed can be drastically different
+    depending on the nature of the behavior of the joint distribution of the assets.
+(ii) We have proposed the Extreme CoVaR Index which measures the strength of risk conta-
+    gion between entities in a system, this is especially useful when the risks of underlying
+    objects are asymptotically independent.
+We have restricted to CoVaR measures but we surmise that other conditional risk measures
+like Mean Expected Shortfall (MES), Mean Marginal Excess (MME) and Systemic Risk
+(SRISK) can also be computed under such models; we have briefly discussed some connec-
+tions with MME and MES. We have also particularly focused on Pareto or Pareto-like tails
+in this paper for convenience, naturally, some of the results can be extended to general reg-
+ularly varying marginal tails as well. For Gaussian copulas with regularly varying tails, we
+still need certain restrictions on the marginal tail behavior (see [21] for details); on the other
+                                    RISK CONTAGION IN NETWORKS                                             27
+
+hand, for Marshall-Olkin copulas, assuming tail-equivalent regularly varying marginals will
+lead to similar results. In this paper, we focused on these particular copula models because of
+their flexibility and inherent connections with risk, reliability and specifically systemic risk.
+Clearly, our results need not be restricted to these copulas only. Although bivariate copula
+families are usually popular, [39, Chapter 4] lists multiple extensions of bivariate copulas to
+general high dimensions. We believe many such copulas can be explored for creating models
+with particular levels of asymptotic independence as necessitated by the context. Finally, we
+have left model calibration and statistical estimation to be pursued in future work.
+
+   Acknowledgement. We would like to thank the Editor, the Associate Editor and both
+referees for giving us valuable and informative comments which helped us in improving the
+quality of the paper.
+
+                                             REFERENCES
+ [1] ACEMOGLU , D., O ZDAGLAR , A. and TAHBAZ -S ALEHI , A. (2015). Systemic risk and stability in financial
+          networks. American Economic Review 105 564–608.
+ [2] ACHARYA , V. V., P EDERSEN , L. H., P HILIPPON , T. and R ICHARDSON , M. (2017). Measuring Systemic
+          Risk. Rev. Financ. Stud. 30 2-47.
+ [3] A DLER , R., F ELDMAN , R. and TAQQU , M. S. (1998). A Practical Guide to Heavy Tails: Statistical Tech-
+          niques for Analysing Heavy Tailed Distributions. Birkhäuser, Boston.
+ [4] A DRIAN , T. and B RUNNERMEIER , M. K. (2016). CoVaR. Am. Econom. Rev. 106 1705-41.
+ [5] A LLEN , F. and G ALE , D. (2000). Financial Contagion. Journal of Political Economy 108 1–33.
+ [6] A RTZNER , P., D ELBAEN , F., E BER , J. M. and H EATH , D. (1999). Coherent measures of risk. Math. Fi-
+          nance 9 203–228.
+ [7] BASRAK , B., DAVIS , R. A. and M IKOSCH , T. (2002). Regular variation of GARCH processes. Stochastic
+          Process. Appl. 99 95–115.
+ [8] B ENOIT, S., C OLLIARD , J.-E., H URLIN , C. and P ÉRIGNON , C. (2016). Where the Risks Lie: A Survey on
+          Systemic Risk. Rev. Finance 21 109-152.
+ [9] B IANCHI , M. L., D E L UCA , G. and R IVIECCIO , G. (2023). Non-Gaussian models for CoVaR estimation.
+          Int. J. Forecast. 39 391-404.
+[10] B INGHAM , N. H., G OLDIE , C. M. and T EUGELS , J. L. (1989). Regular Variation. Encyclopedia of Math-
+          ematics and its Applications 27. Cambridge University Press, Cambridge.
+[11] B RADLEY, B. O. and TAQQU , M. S. (2004). An extreme value theory approach to the allocation of multiple
+          assets. International Journal of Theoretical and Applied Finance 07 1031-1068.
+[12] B REIMAN , L. (1965). On some limit theorems similar to the arc-sin law. Theory Probab. Appl. 10 323–331.
+[13] B ROWNLEES , C. and E NGLE , R. F. (2016). SRISK: A Conditional Capital Shortfall Measure of Systemic
+          Risk. Rev. Financ. Stud. 30 48-79.
+[14] C ACCIOLI , F., S HRESTHA , M., M OORE , C. and FARMER , J. D. (2014). Stability analysis of financial
+          contagion due to overlapping portfolios. J. Bank. Finance 46 233–245.
+[15] C UADRAS , C. M. and AUGÉ , J. (1981). A continuous general multivariate distribution and its properties.
+          Comm. Statist. Theory Methods 10 339–353.
+[16] DAS , B. and FASEN -H ARTMANN , V. (2018). Risk contagion under regular variation and asymptotic tail
+          independence. J. Multivariate Anal. 165 194–215.
+[17] DAS , B. and FASEN -H ARTMANN , V. (2019). Conditional excess risk measures and multivariate regular
+          variation. Statistics and Risk Modeling 36 1-23.
+[18] DAS , B., FASEN -H ARTMANN , V. and K LÜPPELBERG , C. (2022). Tail probabilities of random linear func-
+          tions of regularly varying random vectors. Extremes 25 721-758.
+[19] DAS , B. and FASEN -H ARTMANN , V. (2023). Aggregating heavy-tailed random vectors: from finite sums
+          to Lévy processes. Submitted. https://arxiv.org/abs/2301.10423
+[20] DAS , B. and FASEN -H ARTMANN , V. (2024a). On asymptotic tail independence. In preparation.
+[21] DAS , B. and FASEN -H ARTMANN , V. (2024b). On heavy-tailed risks under Gaussian copula: the effects of
+          marginal transformation. J. Multivariate Anal. 202 Paper No. 105310, 17.
+[22] DAS , B., M ITRA , A. and R ESNICK , S. I. (2013). Living on the multidimensional edge: seeking hidden
+          risks using regular variation. Adv. in Appl. Probab. 45 139–163.
+[23] DE H AAN , L. and F ERREIRA , A. (2006). Extreme Value Theory: An Introduction. Springer-Verlag, New
+          York.
+28                                  B. DAS AND V. FASEN-HARTMANN
+
+[24] DE V RIES , C. and H YUNG , N. (2002). Portfolio diversification effects and regular variation in financial
+            data. Allgemeines Statistisches Archiv, Journal of the German Statistical Society 86 69–82.
+[25] D URRETT, R. T. (2010). Random Graph Dynamics. Cambridge Series in Statistical and Probabilistic Math-
+            ematics. Cambridge University Press, Cambridge.
+[26] E ISENBERG , L. and N OE , T. (2001). Systemic risk in financial systems. Manag. Sci. 47 236-249.
+[27] E MBRECHTS , P., K LÜPPELBERG , C. and M IKOSCH , T. (1997). Modelling Extreme Events for Insurance
+            and Finance. Springer-Verlag, Berlin.
+[28] FAN , H. and H U , C. (2024). Research on systemic risk of China’s bank-asset bipartite network. Heliyon 10
+            e26952.
+[29] F EINSTEIN , Z., RUDLOFF , B. and W EBER , S. (2017). Measures of Systemic Risk. SIAM J. Financial Math.
+            8 672-708.
+[30] F ISCHER , M., KOECK , C., S CHLUETER , S. and W EIGERT, F. (2009). An empirical analysis of multivariate
+            copula models. Quantitative Finance 9 839-854.
+[31] G AI , P. and K APADIA , S. (2010). Contagion in financial networks. Proceedings of the Royal Society A:
+            Mathematical, Physical and Engineering Sciences 466 2401–2423.
+[32] G IRARDI , G. and E RGÜN , A. T. (2013). Systemic risk measurement: Multivariate GARCH estimation of
+            CoVaR. J. Bank. Finance 37 3169–3180.
+[33] H ÄRDLE , W. K., WANG , W. and Y U , L. (2016). TENET: Tail-Event driven NETwork risk. J. Econom. 192
+            499-513.
+[34] H ASHORVA , E. and H ÜSLER , J. (2002). On asymptotics of multivariate integrals with applications to
+            records. Stoch. Models 18 41–69.
+[35] H ORN , R. A. and J OHNSON , C. R. (2013). Matrix Analysis, Second ed. Cambridge University Press, Cam-
+            bridge.
+[36] H ULT, H. and L INDSKOG , F. (2006). Regular variation for measures on metric spaces. Publ. de l’Institut
+            Math. 80 121–140.
+[37] H USCHENS , S. and K IM , J.-R. (2000). A stable CAPM in the presence of heavy-tailed distributions. In
+            Measuring Risk in Complex Stochastic Systems (J. F RANKE, G. S TAHL and W. H ÄRDLE, eds.) 175–
+            188. Springer New York, New York, NY.
+[38] I BRAGIMOV, R. and P ROKHOROV, A. (2017). Heavy tails and copulas: topics in dependence modelling in
+            economics and finance. World Scientific Publishing Co. Pte. Ltd.
+[39] J OE , H. (2015). Dependence modeling with copulas 134. CRC Press, Boca Raton, FL.
+[40] J ORION , P. (2006). Value at Risk: The New Benchmark for Measuring Financial Risk, 3rd ed. McGraw-Hill,
+            New York.
+[41] K LEY, O., K LÜPPELBERG , C. and R EINERT, G. (2016). Risk in a large claims insurance market with
+            bipartite graph structure. Oper. Res. 64 1159–1176.
+[42] K LEY, O., K LÜPPELBERG , C. and R EINERT, G. (2018). Conditional risk measures in a bipartite market
+            structure. Scand. Actuar. J. 2018 328-355.
+[43] L EDFORD , A. W. and TAWN , J. A. (1996). Statistics for near independence in multivariate extreme values.
+            Biometrika 83 169–187.
+[44] L IN , J. and L I , X. (2014). Multivariate Generalized Marshall–Olkin Distributions and Copulas. Methodol.
+            Comput. Appl. Probab. 53–78.
+[45] L INDSKOG , F., R ESNICK , S. I. and ROY, J. (2014). Regularly varying measures on metric spaces: hidden
+            regular variation and hidden jumps. Probab. Surv. 11 270–314.
+[46] M AINIK , G. and S CHAANNING , E. (2014). On dependence consistency of CoVaR and some other systemic
+            risk measures. Stat. Risk Model. 31 49–77.
+[47] M ALEVERGNE , Y. and S ORNETTE , D. (2003). Testing the Gaussian copula hypothesis for financial assets
+            dependences. Quant. Finance 3 231–250.
+[48] M AROTTA , L., M ICCICHE , S., F UJIWARA , Y., I YETOMI , H., AOYAMA , H., G ALLEGATI , M. and M AN -
+            TEGNA , R. N. (2015). Bank-firm credit network in Japan: an analysis of a bipartite network. PloS one
+            10 e0123079.
+[49] M ARSHALL , A. W. and O LKIN , I. (1967). A Multivariate Exponential Distribution. Journal of the Ameri-
+            can Statistical Association 62 30–44.
+[50] M AULIK , K. and R ESNICK , S. I. (2005). Characterizations and examples of hidden regular variation. Ex-
+            tremes 7 31–67.
+[51] NAIR , J., W IERMAN , A. and Z WART, B. (2022). The Fundamentals of Heavy Tails: Properties, Emergence,
+            and Estimation. Cambridge University Press.
+[52] N OLDE , N., Z HOU , C. and Z HOU , M. (2022). An extreme value approach to CoVaR estimation. Submitted.
+            https://arxiv.org/abs/2201.00892
+[53] P OLEDNA , S., M ARTÍNEZ -JARAMILLO , S., C ACCIOLI , F. and T HURNER , S. (2021). Quantification of
+            systemic risk from overlapping portfolios in the financial system. J. Financ. Stab. 52 100808.
+                                     RISK CONTAGION IN NETWORKS                                               29
+
+[54] P ÓLYA , G. (1920). Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung und das Momenten-
+          problem. Math. Z. 8 171–181.
+[55] P OON , S. H., ROCKINGER , M. and TAWN , J. (2001). New extreme-value dependence measures and finance
+          applications. University of Strathclyde, 100 Cathedral Street, Glasgow G40LN, UK.
+[56] P OON , S. H., ROCKINGER , M. and TAWN , J. (2003). Modelling extreme-value dependence in international
+          stock markets. Statist. Sinica 13 929–953.
+[57] R ACHEV, S. T., ed. (2003). Handbook of Heavy Tailed Distributions in Finance. Elsevier.
+[58] R EBOREDO , J. C. and U GOLINI , A. (2015). Systemic risk in European sovereign debt markets: A CoVaR-
+          copula approach. J. Int. Money Finance 51 214–244.
+[59] R ESNICK , S. I. (2002). Hidden regular variation, second order regular variation and asymptotic indepen-
+          dence. Extremes 5 303–336.
+[60] R ESNICK , S. I. (2007). Heavy Tail Phenomena: Probabilistic and Statistical Modeling. Springer Series in
+          Operations Research and Financial Engineering. Springer, New York.
+[61] R ESNICK , S. I. (2008). Extreme Values, Regular Variation and Point Processes. Springer Series in Opera-
+          tions Research and Financial Engineering. Springer, New York. Reprint of the 1987 original.
+[62] Y UGE , T., M ARUYAMA , M. and YANAGI , S. (2016). Reliability of a k-out-of-n system with common-
+          cause failures using multivariate exponential distribution. In Knowledge-Based and Intelligent In-
+          formation and Engineering Systems: Proceedings of the 20th International Conference KES-2016
+          (R. H OWLETT, L. JAIN, B. G ABRYS, C. T ORO and C. L IM, eds.). Procedia Computer Science 96
+          968-976.
+[63] Z HOU , C. (2010). Dependence structure of risk factors and diversification effects. Insurance Math. Econom.
+          46 531–540.
+
+                              APPENDIX A: PROOFS OF SECTION 2
+  For the proof of Proposition 2.6 we use the following auxiliary result given in [20, Lemma
+A.2]
+
+  L EMMA A.1.          Let Σ ∈ Rd×d be positive definite and γ(Σ), I(Σ) be defined as in
+Lemma 2.4.
+(a) Suppose Σ−1 1 > 0. Then for any S ⊆ Id with S ̸= Id , the following inequality holds:
+                                                γ(Σ) > γ(ΣS ).
+(b) Suppose Σ−1 1 ≯ 0. Then I(Σ) ̸= I           d and for any set S ̸= Id with I(Σ) ⊆ S ⊆ Id we have
+                                     γ(Σ) = γ(ΣS ).
+                    c
+   For S ⊆ Id with S ∩ I(Σ) ̸= ∅ we have I(Σ) = I(ΣS ) and
+                                                γ(Σ) > γ(ΣS ).
+
+   P ROOF OF P ROPOSITION 2.6. Note that
+                                                                  −1
+                                     γi =      min       min z ⊤
+                                                               S ΣS z S
+                                            S⊆Id ,|S|≥i z S ≥1S
+
+by definition (see Proposition 2.5). Hence, there exists a set S ⊆ Id with |S| ≥ i and
+                     −1
+γi = minzS ≥1S z ⊤
+                 S ΣS z S . However, due to Lemma A.1 there exists as well a set M ⊆ S
+with |M | = |S| − 1 ≥ i − 1 and
+                                     γi = γ(ΣS ) > γ(ΣM ) ≥ γi−1
+and finally, αi = αγi > αγi−1 = αi−1 and bi (t)/bi−1 (t) → ∞ as t → ∞ for i = 2, . . . , d.
+
+   P ROOF OF P ROPOSITION 2.8.
+(a) Suppose that for all S ⊆ Id with |S| = i we have Σ−1                     ⊤ −1
+                                                           S 1S > 0S and 1S ΣS 1S = γi .
+                                      ⊤   −1
+Then I(ΣS ) = IS = S and γ(ΣS ) = 1S ΣS 1S = γi . Thus, Si = {S ⊆ Id : |S| = i} and the
+statement follows directly from Proposition 2.5.
+(b) Suppose that for some S ⊆ Id with |S| = i, Σ−1                           ⊤ −1
+                                                    S 1S > 0S and γi ̸= 1S ΣS 1S . Then
+                   ⊤   −1
+IS = S but γi ̸= 1IS ΣIS 1IS giving S ∈ / Si and finally, the statement follows again from
+Proposition 2.5.
+30                               B. DAS AND V. FASEN-HARTMANN
+
+                          APPENDIX B: PROOFS OF SECTION 3
+   P ROOF OF T HEOREM 3.1.
+                                                                                             (i)
+(a) Case 1. Suppose F1 = F2 . Then VaRγ (Y1 ) = VaRγ (Y2 ) and Y = Y ′ ∈ MRV(αi , bi , µi , E2 )
+for i = 1, 2. For 0 < γ < 1 and 0 < υ < 1, we receive
+CoVaRυg(γ)|γ (Y1 |Y2 ) = inf{y ∈ R : P(Y1 > y|Y2 > VaRγ (Y2 )) ≤ υg(γ)}
+                        = VaRγ (Y1 ) inf{y ∈ R : P(Y1 > y VaRγ (Y1 )|Y2 > VaRγ (Y1 )) ≤ υg(γ)}
+                        = VaRγ (Y1 ) inf {y ∈ R : hγ (y) ≤ υg(γ)γb←
+                                                                  2 (VaRγ (Y1 ))}
+
+                        = VaRγ (Y1 )h←         ←
+                                     γ (υg(γ)γb2 (VaRγ (Y1 )).
+
+Due to our assumption, there exist constants 0 < a1 < a2 < r such that
+           a1 < lim inf g(γ)γb←                              ←
+                              2 (VaRγ (Y1 )) ≤ lim inf g(γ)γb2 (VaRγ (Y1 )) < a2 ,
+                  γ↓0                                        γ↓0
+
+and hence, there exists a γ0 ∈ (0, 1) such that
+                                                            
+                                         a1 a2 + min(r, a2 )
+             g(γ)γb← 2 ( VaR  (Y
+                             γ 1 )) ∈      ,                   ,             ∀ 0 < γ < γ0 .
+                                         2        2
+Due to Lemma 3.3, h←      −1
+                   γ (y)/h (y) → 1 uniformly as γ ↓ 0 on [a1 /2, (a2 + min(r, a2 ))/2]
+and thus,
+                                   h←          ←
+                                    γ (υg(γ)γb2 (VaRγ (Y1 ))
+                             lim                              = 1.
+                               γ↓0 h−1 (υg(γ)γb←
+                                               2 (VaRγ (Y1 ))
+Therefore, we have
+                CoVaRυg(γ)|γ (Y1 |Y2 )              h←          ←
+                                                     γ (υg(γ)γb2 (VaRγ (Y1 ))
+     lim                                      = lim                            = 1.
+     γ↓0 VaRγ (Y1 )h−1 (υg(γ)γb←
+                               2 (VaRγ (Y1 ))   γ↓0 h−1 (υg(γ)γb←
+                                                                2 (VaRγ (Y1 ))
+
+Case 2. Suppose F2 is arbitrary. Define Y ′ := (Y1′ , Y2′ ) := (Y1 , F1← ◦ F2 (Y2 )); by assumption
+                                        (i)                             d
+we have Y ′ ∈ MRV(αi , bi , µi , E2 ), i = 1, 2, and Y1′ = Y2′ . Since F1← ◦ F2 is an increasing
+function, we have
+                        CoVaRυg(γ)|γ (Y1 |Y2 ) = CoVaRυg(γ)|γ (Y1′ |Y2′ )
+and we can directly apply Case 1 to CoVaRυg(γ)|γ (Y1′ |Y2′ ) and obtain the statement.
+(b,c) By the assumption that h←         −1
+                               γ (v)/h (v) converges uniformly on appropriate intervals,
+the proof follows analogously as the proof of (a).
+
+  P ROOF OF L EMMA 3.3.
+                                                 (1)                       (2)
+From (Y1 , F1← ◦ F2 (Y2 )) ∈ MRV(α1 , b1 , µ1 , E2 ) ∩ MRV(α2 , b2 , µ2 , E2 ) and the conti-
+nuity of h, it follows that VaRγ (Y1 ) → ∞ as γ ↓ 0 and for any y > 0,
+                                        hγ (y) → h(y),           γ ↓ 0.
+Since h is continuous and decreasing we know from [23, Lemma 1.1.1] (taking −h, which is
+increasing) that for any v ∈ (0, r),
+                                     h←        −1
+                                      γ (v) → h (v),                γ ↓ 0.                    (B.1)
+Note that h−1 is a strictly decreasing, continuous function due to (i) such that
+             0 < h−1 (a2 ) =      inf         h−1 (v) ≤     sup h−1 (v) = h−1 (a1 ) < ∞.
+                               v∈[a1 ,a2 ]                v∈[a1 ,a2 ]
+                                             RISK CONTAGION IN NETWORKS                                        31
+
+Therefore, it is sufficient to prove that
+                                       sup             h←        −1
+                                                        γ (v) − h (v) → 0,           γ ↓ 0,                  (B.2)
+                                   v∈[a1 ,a2 ]
+
+or equivalently with v = w−1 ,
+                                 sup                  h←   −1    −1 −1
+                                                       γ (w ) − h (w ) → 0,              γ ↓ 0.
+                                 −1         −1
+                            w∈[a 2     ,a   1    ]
+
+Define
+                           h←    −1
+                            γ (w )                                      h−1 (w−1 )
+            Fγ (w) =                                  and     F (w) =                  for w ∈ [a−1   −1
+                                                                                                 2 , a1 ],
+                            h←
+                             γ (a1 )                                     h−1 (a1 )
+with Fγ (w) = F (w) = 1 for w > a−1                                         −1
+                                      1 and Fγ (w) = F (w) = 0 for w < a2 . Then Fγ and
+F are distribution functions (in particular Fγ is right continuous with left limits since h←
+                                                                                           γ
+is left continuous with right limits) and due to (B.1) we have as well limγ↓0 Fγ (w) = F (w)
+for every w ∈ R. Since F is continuous, Polya’s Theorem [54] actually gives the uniform
+convergence
+                            h←γ (v)    h−1 (v)
+            lim sup                  −           = lim    sup        |Fγ (w) − F (w)| = 0.
+            γ↓0 v∈[a1 ,a2 ] h←
+                             γ (a1 )   h−1 (a1 )   γ↓0 w∈[a−1 ,a−1 ]
+                                                           2    1
+
+
+Finally,
+           sup      h←        −1
+                     γ (v) − h (v)
+      v∈[a1 ,a2 ]
+
+                                               h←
+                                                γ (a1 )                       h←
+                                                                               γ (a1 )
+            ≤       sup      h←
+                              γ (v) − h −1
+                                           (v)  −1
+                                                        +   sup       h−1
+                                                                          (v)  −1
+                                                                                       − h−1 (v)
+                 v∈[a1 ,a2 ]                   h (a1 )    v∈[a1 ,a2 ]         h (a1 )
+                                       h← γ (v)     h−1 (v)     h←γ (a1 )
+            = h←
+               γ (a1 ) sup               ←
+                                                  −  −1
+                                                              +  −1
+                                                                          − 1 sup |h−1 (v)|
+                           v∈[a1 ,a2 ] h γ (a 1 )   h   (a1 )   h   (a1 )    v∈[a1 ,a2 ]
+
+            γ↓0
+            → 0,
+which gives the statement.
+
+   P ROOF OF P ROPOSITION 3.12.
+(a)(i) First of all,
+                    hγ (y) := b←
+                               2 (VaRγ (Y1 ))P (Y1 > y VaRγ (Y1 ), Y2 > VaRγ (Y1 )))
+
+and due to Proposition 2.11 we have h(y) = y −α for y ≥ 1 and h−1 (v) = v −1/α for v ∈ (0, 1].
+Define η = 12 . Since
+                          b←
+                           2 (t) = θ
+                                     −(η+1) (η+1)α
+                                           t       ∼ (F 1 (t)F 2 (t)η )−1 ,                   t → ∞,
+we take w.l.o.g. b←                      η −1
+                  2 (t) = (F 1 (t)F 2 (t) ) . Then we have for y ≥ 1,
+
+         b←                          ←    b MO                      ←
+          2 (t)P(Y1 > yt, Y2 > t) = b2 (t)CΛ (F 1 (yt), F 2 (t)) = b2 (t)F 1 (yt)F 2 (t)
+                                                                                        η
+
+                                                         F 1 (yt)
+                                                     =               ht (y).
+                                                                  =: e
+                                                         F 1 (t)
+Moreover,
+                                            ←                           ←               ←
+                       h←
+                       e
+                         t (v)         F 1 (vF 1 (t))             F (vF 1 (t)) F 1 (F 1 (t))
+                             1     =                     1      = − 11 ←                     .
+                          v− α                       v− α t      v α F 1 (F 1 (t))  t
+32                             B. DAS AND V. FASEN-HARTMANN
+
+The first factor converges uniformly to 1 on (0, 1] as t → ∞ by our assumption, and the
+second factor converges to 1 as t → ∞ as well. Hence, eh←       −1
+                                                         t (v)/h (v) converges uniformly
+                                   ←       −1
+to 1 on (0, 1] as t → ∞. Finally, hγ (v)/h (v) converges uniformly to 1 on (0, 1] as γ ↓
+0 such that the assumption in Theorem 3.1(b) is satisfied. Since υγ β+1 b←
+                                                                         2 (VaRγ (Y1 )) ∼
+   β−η              −1   β+1  ←                 − α1 − β−η
+υγ     , we have h (υγ       b2 (VaRγ (Y1 )) ∼ υ γ α as γ ↓ 0. The final statement is
+then an application of Theorem 3.1(b).
+                                                                                       1
+(a)(ii) For 0 < y ≤ 1 we have h(y) = y −αη and for v ∈ [1, ∞) we have h−1 (v) = v − αη .
+Furthermore,
+                       b←                          ←            η
+                        2 (t)P(Y1 > yt, Y2 > t) = b2 (t)F 1 (yt) F 2 (t).
+
+The rest of the proof follows analogously as the proof of (i) using Theorem 3.1(c).
+(b) The proof of (b) is analogous to that of part (a) by taking η = 1/3.
+                                                                                2
+  P ROOF OF P ROPOSITION 3.14. In the bivariate case we have I2 = {1, 2}, γ2 = 1+ρ ,
+      2α      S    1
+α2 = 1+ρ and hs = 1+ρ for S = {1, 2}; cf. [21, Example 3.8]. Define
+                                                                                     1
+
+                                   −α − 1+ρ
+                                             2                  ρ    (1 − ρ)
+                                                                         ρ           2
+                       b←
+                        2 (t) = (θt  )      (2α log(t)) 1+ρ (2π) 1+ρ         3 ,
+                                                                             (1 + ρ) 2
+                                             α
+                  µ2 ((z, ∞)) = (z1 z2 )−   1+ρ   ,   z = (z1 , z2 )⊤ ∈ R2+ ,
+                                     1+ρ
+                      h−1 (v) = v − α ,      v > 0.
+                                                                                         (2)
+  A conclusion of Proposition 2.5 is that (Y1 , Y2 )⊤ ∈ MRV(α2 , b2 , µ2 , E2 ) (note that the
+constant Υ{1,2} is moved to b2 ). The proof follows now by applying the forms of b2 , µ2 to
+Theorem 3.1(a).
+
+                           APPENDIX C: PROOFS OF SECTION 4
+     P ROOF OF T HEOREM 4.3. Define b∗i (t) = FZ←(i) (1 − 1/t). Then
+                        b←i (t)
+                    lim  ∗←     = lim b←
+                                       i (t)P(Z(i) > t)
+                    t→∞ b   (t)  t→∞
+                         i
+
+                                 = µi ({z ∈ Rd+ : z(i) > 1}) =: ci ∈ (0, ∞).                               (C.1)
+                                  (i)                                                                (i)
+Thus, Z ∈ MRV(αi , bi , µi , Ed ) is equivalent to Z ∈ MRV(αi , b∗i , µ∗i , Ed ) with
+µ∗i = c1i µi . Furthermore, due to (C.1) we have as well b∗i (t)/b∗i+1 (t) → ∞ as t → ∞,
+i = 1, . . . , d − 1. Thus, (a) is a consequence of [18, Theorem 3.4] and (b) of [18, Propo-
+                                                                    (i)
+sition 3.2] in combination with (C.1) and Z ∈ MRV(αi , b∗i , µ∗i , Ed ) for all i ∈ Id .
+
+   P ROOF OF P ROPOSITION 4.8.
+                                                                                  (1)
+(a) First of all, τ(1,1) (A) < ∞ and τ(1,2) (A) = ∞ a.s. such that i∗1 = 1 and P(Ω1 ) = 1.
+                     (1)
+Since [0, x]c ∈ B(E2 ) we obtain by the definition of µ1 that
+                             µ1 ([0, x]c ) = E(µ1 (A−1 ([0, x]c ))).                                       (C.2)
+                                                                                                            (i)
+Furthermore, from [18, Remark 7], we already know that due to Z ∈ MRV(αi , bi , µi , Ed ),
+i = 1, 2, with b1 (t)/b2 (t) → ∞ the support of µ1 is restricted to
+n                  o       d n
+                           [                                         o   d
+                                                                         [
+ z ∈ Rd+ : z(2) = 0 \{0} =    z ∈ Rd+ : zℓ > 0, zj = 0, ∀ j ∈ Id \{ℓ} =:   Tℓ ,                            (C.3)
+                               ℓ=1                                                             ℓ=1
+                                         RISK CONTAGION IN NETWORKS                                       33
+
+ which is a disjoint union. Together with (C.2) this implies that
+                                                                      d
+                                                                      X
+                                                 −1
+                        c
+              µ1 ([0, x] ) = E(µ1 (A                        c
+                                                      ([0, x] ))) =         E(µ1 (A−1 ([0, x]c ) ∩ Tℓ )
+                                                                      ℓ=1
+                                  d
+                                  X  h n                                     oi
+                              =     E µ1 z ∈ Rd+ : a1ℓ zℓ > x1 or a2ℓ zℓ > x2
+                                  ℓ=1
+                                d                                 
+                                X
+                                            d         a1ℓ a2ℓ
+                              =   E µ1 z ∈ R+ : max      ,      zℓ > 1     .
+                                                      x1 x2
+                                  ℓ=1
+                                  (2)
+ (b) The set (x, ∞) ∈ B(E2 ). When k = 2 we have
+                                                                 
+             (2)                                (2)
+          Ω1 = min{a1ℓ , a2ℓ } > 0      and Ω2 = min{a1ℓ , a2ℓ } = 0 .
+                       ℓ∈Id                                                      ℓ∈Id
+                            (2)
+ Now by our assumption P(Ω1 ) > 0 and hence, i∗2 = 1. A consequence of the definition of
+                     (2)
+ µ2 and (x, ∞) ∈ B(E2 ) is then
+                                             (2)
+         µ2 ((x, ∞)) = E(µ1 (A−1 ((x, ∞)) ∩ Ω1 ))
+                          d  h n                                  o       i
+                                                                       (2)
+                          X
+                                      d
+                        =   E µ1 z ∈ R+ : a1ℓ zℓ > x1 , a2ℓ zℓ > x2 ∩ Ω1
+                              ℓ=1
+                          d                                        
+                          X
+                                      d         a1ℓ a2ℓ              (2)
+                        =   E µ1 z ∈ R+ : min      ,      zℓ > 1 ∩ Ω 1
+                                                x1 x2
+                              ℓ=1
+                              d                                  
+                              X                      a1ℓ a2ℓ
+                        =       E µ1 z ∈ Rd+ : min      ,      zℓ > 1     .
+                                                     x1 x2
+                              ℓ=1
+                                           (2)                                          (2)
+(c) By assumption we have P(Ω1 ) = 0 such that i∗2 = 2 and P(Ω2 ) = 1. Hence, the defini-
+ tion of µ2 implies that
+                                                                      (2)
+             µ2 ((x, ∞)) = E(µ2 (A−1 ((x, ∞)) ∩ Ω2 )) = E(µ2 (A−1 ((x, ∞)))).
+ Again from [18, Remark 7], we already know that the support of µ2 is restricted to
+        n                    o/n                     o
+          z ∈ Rd+ : z(3) = 0      z ∈ Rd+ : z(2) = 0
+                     [ n                                                        o
+               =             z ∈ Rd+ : zℓ > 0, zj > 0, zm = 0, ∀ m ∈ Id \{ℓ, j}
+                   1≤ℓ<j≤d
+                        [
+                 =:               Tℓ,j ,
+                      1≤ℓ<j≤d
+ such that
+                                          X
+               µ2 ((x, ∞)) =                      E(µ2 (A−1 ((x, ∞)) ∩ Tℓ,j ))
+                                    1≤ℓ<j≤d
+
+                                    d                                       
+                                    X
+                                                     d a1ℓ          a2j
+                                  =       E µ2  z ∈ R+ :    zℓ > 1,     zj > 1
+                                    ℓ,j=1
+                                                         x1         x2
+                                        ℓ̸=j
+
+
+ completing the proof.
+34                               B. DAS AND V. FASEN-HARTMANN
+
+     P ROOF OF P ROPOSITION 4.9. Since Z1 , . . . , Zd are completely tail equivalent, we have
+                  µ1 ({z ∈ Rd+ : zℓ > 1}) = µ1 ({z ∈ Rd+ : z1 > 1}),              ℓ ∈ Id ,
+and by the choice of b1
+                               d                  d
+                                          !
+                               [                  X
+µ1 ([0, 1]c ) = µ1 [0, 1]c ∩         Tℓ       =         µ1 ({z ∈ Rd+ : zℓ > 1}) = dµ1 ({z ∈ Rd+ : z1 > 1}).
+                               ℓ=1                ℓ=1
+
+This implies
+                                            µ1 ([0, 1]c )
+                        µ1 ({z ∈ Rd+ : zℓ > 1}) =         , ℓ ∈ Id .               (C.4)
+                                                 d
+Furthermore, µ1 is homogeneous of order −α such that together with Proposition 4.8(a) we
+receive
+                          d                                        
+                     c
+                          X
+                                          d            a1ℓ a2ℓ
+           µ1 ([0, x] ) =   E µ1     z ∈ R+ : max          ,     zℓ > 1
+                                                       x1 x2
+                             ℓ=1
+                            d
+                                      a1ℓ a2ℓ α
+                            X                n                o
+                          =   E max      ,      µ1 z ∈ Rd+ : zℓ > 1
+                                      x1 x2
+                             ℓ=1
+                                          d
+                            µ1 ([0, 1]c ) X         a1ℓ a2ℓ α
+                                                          
+                          =                 E max      ,       .
+                                 d                  x1 x2
+                                                  ℓ=1
+
+Finally, the almost surely non-zero rows of A imply that the right-hand side above is strictly
+positive, and hence, µ1 is a non-null measure. From i∗1 = 1 and Theorem 4.3 we then conclude
+                                       (1)
+that (X1 , X2 )⊤ ∈ MRV(α1 , b1 , µ1 , E2 ).
+(b) From Proposition 4.8(b) we already know that i∗2 = 2 and
+                              d                                       
+                            X
+                                                d          a1ℓ a2ℓ
+             µ2 ((x, ∞)) =      E µ1       z ∈ R+ : min       ,      zℓ > 1     .
+                                                           x1 x2
+                             ℓ=1
+
+Again the homogeneity of µ1 of order −α and (C.4) gives
+                                              d
+                                µ1 ([0, 1]c ) X         a1ℓ a2ℓ α
+                                                              
+                µ2 ((x, ∞)) =                   E min      ,       ,
+                                     d                  x1 x2
+                                                          ℓ=1
+
+which is strictly positive because of maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) > 0. Then a consequence
+                                                    (2)
+of Theorem 4.3 is (X1 , X2 )⊤ ∈ MRV(α1 , b1 , µ2 , E2 ). Finally,
+                                     P(X1 > tx1 , X2 > tx2 )          µ2 ((x, ∞))
+       P(X1 > tx1 |X2 > tx2 ) =                              ∼
+                                         P(X2 > tx2 )          µ1 ([0, ∞) × (x2 , ∞))
+                                                                    d     h    n           oα i
+                                                                       E min ax1ℓ1 , ax2ℓ2
+                                                                   P
+
+                                                             = xα2 ℓ=1      d
+                                                                                                ,
+                                                                            P    α
+                                                                              E a2ℓ
+                                                                                  ℓ=1
+
+as t → ∞ by the former results. The asymptotic behavior of the CoVaR is then a consequence
+of Theorem 3.1(a) and (3.2).
+                                 RISK CONTAGION IN NETWORKS                                        35
+
+   P ROOF OF P ROPOSITION 4.11. First, note that
+                 µ2 ({v ∈ Rd+ : vℓ > zℓ , vj > zj }) = (zℓ zj )−α ,               z ∈ (0, ∞).
+Plugging this in Proposition 4.8(c) results in
+                 d                                                   d
+                                                                            a1ℓ a2j α
+                                                              X             
+                X                       a1ℓ          a2j
+µ2 ((x, ∞)) =       E µ2      z ∈ Rd+ :      zℓ > 1,     zj > 1    =   E               ,
+                                         x1          x2                     x1 x2
+                ℓ,j=1                                                                      ℓ,j=1
+
+where we used in the last step the assumption maxℓ∈Id P(min{a1ℓ , a2ℓ } > 0) = 0. Further-
+more, b←                      ←                2
+       1 (t) = 1/F α (t) and b2 (t) = 1/F α (t) such that as t → ∞,
+                                             b←      ←
+                                              1 (t) b2 (t)P(X1 > tx1 , X2 > tx2 )
+                P(X1 > tx1 |X2 > tx2 ) =
+                                             b←
+                                              2 (t)      b←
+                                                          1 (t)P(X2 > tx2 )
+                                                           µ2 (x, ∞)
+                                          ∼ F α (t)
+                                                      µ1 ((x1 , ∞) × R+ )
+                                                           d     h          α i
+                                                               E ax1ℓ1 ax2j2
+                                                          P
+                                                            ℓ,j=1
+                                          = F α (t)xα2              d       h          i     .
+                                                                                aα2j
+                                                                    P
+                                                                        E
+                                                                j=1
+
+Again the asymptotic behavior of the CoVaR follows then from Theorem 3.1(a) and (3.2)
+with similar arguments as in Proposition 4.9.
+
+   P ROOF OF P ROPOSITION 4.13. Similarly, as in Proposition 4.11, the proof of the MRV
+is a combination of Proposition 4.8(c) and Proposition 2.11, and the asymptotic behavior of
+the CoVaR can be derived by Theorem 3.1(a).
+
+   P ROOF OF P ROPOSITION 4.15. For any set S = {ℓ, j} ⊆ Id with |S| = 2 we have
+                                                     
+                            −1      1        1 −ρjℓ
+                          ΣS =                          ,
+                                 1 − ρ2ℓj −ρℓj 1
+
+Σ−1              ⊤ −1          2
+  S 1S > 0S and 1S ΣS 1S = 1+ρℓj . Thus, the set S2 as defined in Proposition 2.5 is equal
+to
+                                              
+                                 2        2
+          S2 = {ℓ, j} ⊆ Id :         =           = {{ℓ, j} ⊆ Id : ρℓj = ρ∨ },
+                             1 + ρℓj   1 + ρ∨
+                                          2
+|I(ΣS )| = |IS | = |S| = 2 and γS = 1+ρ     ∨ for any S ∈ S2 . Finally, with α2 , b2 as given above,
+
+zℓ , zj > 0, and
+                                                                          α
+                                             (
+                                                 1 (1+ρ∨ )3/2         − 1+ρ
+                 d                              2π (1−ρ∨ )1/2 (zℓ zj )
+                                                                            ℓj , if ρℓj = ρ∨ ,
+       µ2 ({v ∈ R+ : vℓ > zℓ , vj > zj }) =
+                                               0,                                otherwise,
+                                                                                (2)
+we have due to Proposition 2.5 that Z ∈ MRV(α2 , b2 , µ2 , Ed ). The representation of µ2
+and Proposition 4.8(c) imply that for x ∈ (0, ∞), we have
+                         1 (1 + ρ∨ )3/2     X        h α
+                                                        1+ρ∨
+                                                                 α
+                                                               1+ρ∨
+                                                                    i               α
+                                                                                − 1+ρ
+         µ2 ((x, ∞)) =                             E  a 1ℓ   a 2j     (x 1 x 2 )      ∨
+                                                                                        . (C.5)
+                        2π (1 − ρ∨ )1/2          ∨
+                                            (ℓ,j): ρℓj =ρ
+
+(a) If ρ∗ = ρ∨ , then of course µ2 ((x, ∞)) > 0 and from Theorem 4.3, it follows that
+                                  (2)
+(X1 , X2 )⊤ ∈ MRV(α2 , b2 , µ2 , E2 ). Finally, the asymptotic behavior of the conditional
+36                            B. DAS AND V. FASEN-HARTMANN
+
+probability can be calculated as in the previous statements and the CoVaR asymptotics follow
+from Theorem 3.1(a).
+(b) If ρ∗ < ρ∨ , then (C.5) results in µ2 ((x, ∞)) = 0. Then define
+                             M := {ℓ ∈ Id : ρℓj ≤ ρ∗ ∀ j ∈ Id }.
+For any ℓ ∈ Id \M there exists an j ∈ Id , j ̸= ℓ with ρℓj > ρ∗ and hence, Remark 4.16 gives
+that the ℓ-th column of A is a.s. a zero column. Therefore, we define A{1,2},M by deleting
+the ℓ-th columns in A for all ℓ ∈ Id \M and similarly, we define Z M . Then
+                                 X = AZ = A{1,2},M Z M .
+But Z M ∈ P-GC(α, θ, ΣM ) and ρ∗ = maxℓ,j∈M,ℓ̸=j ρℓj . Hence, the model X = A{1,2},M Z M
+satisfies the assumption of (a) and an application of (a) gives the statement.
+
+     APPENDIX D: RISK CONTAGION WITH MORE THAN TWO PORTFOLIOS
+   In Section 4.3 we obtained asymptotic conditional tail probabilities and CoVaR asymp-
+totics comparing the risk of high negative returns for one single entity in the system vs. the
+worst (or at least one other entity in the entire system) having poor returns for a general
+regularly varying underlying distribution Z . In this section, we detail results for particular
+choices of Z .
+
+  P ROPOSITION D.1 (i.i.d. case). Let Z ∈ Rd+ be a random vector with i.i.d. com-
+ponents Z1 , . . . , Zd with distribution function Fα where F α ∈ RV −α , α > 0, b1 (t) =
+                                                           q×d
+Fα← (1 − 1/t) and b←             ←    i
+                        i (t) = b1 (t) . Further, let A ∈ R+   be a random matrix with al-
+most surely no trivial rows, independent of Z and suppose for fixed k ∈ Iq we have
+maxm∈Iq \{k} maxℓ∈Id P(min(akℓ , amℓ ) > 0) = 0 and E∥A∥2α+ϵ < ∞ for some ϵ > 0. De-
+                                                                                                 (2)
+fine X = AZ . Then Y = (Y1 , Y2 )⊤ = (Xk , maxm∈Iq \{k} Xm )⊤ ∈ MRV(2α, b2 , µ∗2 , E2 )
+where
+                                   d   h
+                                   X                 α i
+         µ∗2 ((x, ∞)) = (x1 x2 )−α   E aαkℓ max       amj , x ∈ (0, ∞).
+                                                m∈Iq \{k}
+                                    ℓ,j=1
+
+Moreover, as t → ∞,
+                                                      d       h                          i
+                                                             E aαkj maxm∈Iq \{k} {aαmℓ }
+                                                      P
+                                          −1 −α      ℓ,j=1
+         P(Y1 > tx1 |Y2 > tx2 ) ∼ (b←
+                                    1 (t))  x1            d
+                                                                                             ,
+                                                                               
+                                                            E maxm∈Iq \{k} aαmℓ
+                                                          P
+                                                          ℓ=1
+                                                      d       h                          i
+                                                             E aαkj maxm∈Iq \{k} {aαmℓ }
+                                                      P
+                                          −1 −α      ℓ,j=1
+         P(Y2 > tx2 |Y1 > tx1 ) ∼ (b←
+                                    1 (t))  x2                     d
+                                                                                             .
+                                                                       
+                                                                     E aαkj
+                                                                   P
+                                                                   j=1
+
+Additionally, for 0 < υ < 1 we have as γ ↓ 0,
+                                                                           1
+                                       d   h                            i     α
+                                               α                   α
+                                     P
+                                         E  a kj max m∈Iq \{k} {a mℓ }     
+                           − α1 
+                                   ℓ,j=1                                   
+   CoVaRυγ|γ (Y1 |Y2 ) ∼ υ                                                !   VaRγ (Y1 ),
+                                   d     h P    d                        
+                                 P        α
+                                       E akj       E maxm∈Iq \{k} amℓ  α    
+                                   j=1         ℓ=1
+                                  RISK CONTAGION IN NETWORKS                                 37
+                                       d
+                                        h                        i  α1
+                                          α                 α
+                                        P
+                                      E akj maxm∈Iq \{k} {amℓ } 
+                          − α1  ℓ,j=1
+   CoVaRυγ|γ (Y2 |Y1 ) ∼ υ  d                                       VaRγ (Y2 ).
+                                                                    
+                               P  αP     d                    
+                                                                α
+                                                                    
+                                    E akj     E maxm∈Iq \{k} amℓ
+                                      j=1        ℓ=1
+
+Finally, ECI(Y1 |Y2 ) = ECI(Y2 |Y1 ) = 1.
+
+   P ROPOSITION D.2 (Marshall-Olkin dependence). Let Z ∈ P-MOC(α, θ, Λ) and
+A ∈ Rq×d
+       +    be a random matrix with almost surely no trivial rows, independent of Z and for
+fixed k ∈ Iq we have maxm∈Iq \{k} maxℓ∈Id P(min(akℓ , amℓ ) > 0) = 0. Further, let X = AZ
+and Y = (Y1 , Y2 )⊤ = (Xk , maxm∈Iq \{k} Xm )⊤ .
+                                                           3α
+ (a) Suppose Z ∈ P-MOC(α, θ, λ= ) and E∥A∥ 2 +ϵ < ∞ for some ϵ > 0. Then
+                           (2)                            1  2
+  Y ∈ MRV(α2 , b2 , µ∗2 , E2 ) where α2 = 3α              α 3α and for x ∈ (0, ∞), we have
+                                            2 , b2 (t) = θ t
+                 d
+                        "                           α                           α #
+                 X               a kℓ           a mj             a kℓ            amj    2
+  µ∗2 ((x, ∞)) =    E min             , max                max        , max                 .
+                                 x1 m∈Iq \{k} x2                 x1 m∈Iq \{k} x2
+                 ℓ,j=1
+
+  Moreover, as t → ∞,
+                                                                 d
+                                             1
+                                                                X            −1
+         P(Y1 > tx1 |Y2 > tx2 ) ∼ (θt−α ) 2 xα2 µ∗2 ((x, ∞))       E max aαmj
+                                                                    
+                                                                                   ,
+                                                                           m∈Iq \{k}
+                                                                 j=1
+
+                                                                 d
+                                             1
+                                                                X   −1
+         P(Y2 > tx2 |Y1 > tx1 ) ∼ (θt−α ) 2 xα1 µ∗2 ((x, ∞))       E aαkℓ  .
+                                                                 ℓ=1
+  Additionally, if the non-zero components of A have bounded support, bounded away from
+  zero, then there exists 0 < υ1∗ < υ2∗ < ∞ such that for all 0 < υ < υ1∗ , as γ ↓ 0 we have
+                                                                               1
+                                                                                  α
+                                            d   h                       i
+                                          P       α                 α/2
+                                 
+                                              E akℓ maxm∈Iq \{k} amj           
+                                                                                
+                             − 1        ℓ,j=1
+   CoVaRυγ 2 |γ (Y1 |Y2 ) ∼ υ                                                      VaRγ (Y1 ),
+             1                 α
+                                                                                
+                                                                            !1 
+                                  d   d                                   2 
+                                                                          
+                                        E aαkℓ      E maxm∈Iq \{k} aαmj
+                                 P              P                              
+                                      ℓ=1          j=1
+
+  and for all υ2∗ < υ < ∞, as γ ↓ 0, we have
+                                                                               2
+                                                                                  α
+                                           d    h                       i
+                                         P         α/2               α
+                                 
+                                              E akℓ maxm∈Iq \{k} amj           
+                                                                                
+                             − 2       ℓ,j=1
+  CoVaRυγ 21 |γ (Y1 |Y2 ) ∼ υ α                                                VaRγ (Y1 ).
+                                                                                
+                                                 1                            !
+                                  d Eaα            d
+                                  P            2                              
+                                                     P                   α
+                                                                             
+                                            kℓ          E  max m∈Iq \{k} amj
+                                                                                
+                                       ℓ=1               j=1
+
+  Finally, ECI(Y1 |Y2 ) = ECI(Y2 |Y1 ) = 2.
+                                            α 3d+2 +ϵ
+ (b) Suppose Z ∈ P-MOC(α, θ, λ∝ ) and E∥A∥ 2(d+1) < ∞ for some ϵ > 0. Then
+                                                                           2(d+1)
+                            (2)                                        1
+  Y ∈ MRV(α2 , b2 , µ∗2 , E2 ) where α2 = α 2(d+1)
+                                             3d+2
+                                                   , b2 (t) = θ α t (3d+2)α and for x ∈ (0, ∞),
+  we have
+                 d
+                      "                          α                                 α d #
+                 X             a kℓ           a mj                a  kℓ             a mj     2(d+1)
+  µ∗2 ((x, ∞)) =    E min           , max                 max           , max                       ,
+                                x1 m∈Iq \{k} x2                    x1 m∈Iq \{k} x2
+                 ℓ,j=1
+38                                  B. DAS AND V. FASEN-HARTMANN
+
+     Moreover, as t → ∞,
+                                                                                  d
+                                                      d
+                                                                                 X            −1
+         P(Y1 > tx1 |Y2 > tx2 ) ∼ (θt−α ) 2(d+1) xα2 µ∗2 ((x, ∞))                   E max aαmj
+                                                                                     
+                                                                                                    ,
+                                                                                             m∈Iq \{k}
+                                                                                   j=1
+
+                                                                                  d
+                                           −α
+                                                       d
+                                                                                 X   −1
+         P(Y2 > tx2 |Y1 > tx1 ) ∼ (θt           )   2(d+1)    xα1 µ∗2 ((x, ∞))      E aαkℓ  .
+                                                                                   ℓ=1
+
+Additionally, if the non-zero components of A have bounded support, bounded away from
+zero, then there exists 0 < υ1∗ < υ2∗ < ∞ such that for all 0 < υ < υ1∗ , as γ ↓ 0, we have
+                                                                                      1
+                                                                                         α
+                                             d
+                                                                        αd
+                                                                              
+                                                     α max
+                                           P                           2(d+1)
+                                    
+                                               E  a kℓ              a
+                                                            m∈Iq \{k} mj
+                                                                                       
+                                                                                       
+                               − α1      ℓ,j=1
+CoVaR 2(d+1)      (Y1 |Y2 ) ∼ υ                                                        VaRγ (Y1 ),
+                                                                                       
+            d
+                                                                                   d
+        υγ     |γ                    d                                       !
+                                                                                2(d+1) 
+                                    P  α P      d                       
+                                                      E maxm∈Iq \{k} aαmj
+                                                                                       
+                                        E akℓ
+                                        ℓ=1                     j=1
+
+and for all υ2∗ < υ < ∞, as γ ↓ 0, we have
+                                                                                                                     2(d+1)
+                                                              d
+                                                                     αd                                                dα
+                                                                                           α
+                                                              P       2(d+1)
+                                                                  E akℓ     maxm∈Iq \{k} amj
+                                                                               
+                             − 2(d+1)
+                                         ℓ,j=1                                
+CoVaR 2(d+1)
+         d      (Y1 |Y2 ) ∼ υ dα                  1
+                                                                                                                               VaRγ (Y1 ).
+     υγ      |γ                         d
+                                                 2(d+1) d
+                                                                               
+                                       P  α           P                α
+                                                                              
+                                          E akℓ            E maxm∈Iq \{k} amj
+                                                    ℓ=1                     j=1
+
+Finally, ECI(X1 |X2 ) = ECI(Y2 |Y1 ) = 2 + d2 .
+
+   P ROPOSITION D.3 (Gaussian copula). Let Z ∈ P-GC(α, θ, Σ) with Σ = (ρℓj )1≤ℓ,j≤d
+positive definite. Suppose A ∈ Rq×d
+                                  +   is a random matrix with almost surely no trivial rows,
+independent of Z , and for fixed k ∈ Iq we have
+                                max max P(min(akℓ , amℓ ) > 0) = 0.
+                              m∈Iq \{k} ℓ∈Id
+
+Also, define
+                                                                                                                
+           ∗
+          ρ = max ρℓj : ℓ, j ∈ Id , ℓ ̸= j and                    max P(min(akℓ , amj ) > 0) > 0 .
+                                                              m∈Iq \{k}
+                      2α
+Suppose E∥A∥ 1+ρ∗ +ϵ < ∞ for some ϵ > 0 and let X = AZ . Then we have
+                                                                    (2)
+Y = (Y1 , Y2 )⊤ = (Xk , maxm∈Iq \{k} Xm )⊤ ∈ MRV(α2∗ , b∗2 , µ∗2 , E2 ) with
+                           2α                               −α − 1+ρ∗
+                                                                                     2            ρ∗
+                 α2∗ =          ,      b∗←       ∗ ∗
+                                        2 (t) = C (ρ , α)(θt  )       (log t) 1+ρ∗ ,
+                         1 + ρ∗
+                                                                       α
+                 µ∗2 ((x, ∞)) = D∗ (ρ∗ , α, A)(x1 x2 )− 1+ρ∗ ,                 x ∈ (0, ∞),
+
+where for ρ ∈ (−1, 1), α > 0, θ > 0 and A ∈ R2×d
+                                             + , we define
+                                       1                  ρ
+                 C ∗ (ρ, α) = (2π)− 1+ρ (2α) 1+ρ ,
+                              1 (1 + ρ)3/2
+                                                                        α                               
+                                                              X                                     α
+                ∗                                                        1+ρ
+               D (ρ, θ, A) =                                          E akℓ        max {amj }      1+ρ       .
+                             2π (1 − ρ)1/2                                       m∈Iq \{k}
+                                                      (ℓ,j): ρℓj =ρ
+                                RISK CONTAGION IN NETWORKS                                                          39
+
+Moreover, as t → ∞,
+                                         1−ρ∗          ρ     −   α           αρ∗
+                                                                                      C ∗ (ρ∗ , α)−1 D∗ (ρ∗ , α, A)
+  P(Y1 > x1 t|Y2 > x2 t) ∼ (θt−α ) 1+ρ∗ (log t)− 1+ρ x1 1+ρ x21+ρ
+                                                                     ∗          ∗
+
+                                                                                       d
+                                                                                                                    ,
+                                                                                      P                       α
+                                                                                                                  
+                                                                                           E maxm∈Iq \{k} amj
+                                                                                      j=1
+
+                                         1−ρ∗          ρ
+                                                              αρ∗
+                                                                         −    α
+                                                                                      C ∗ (ρ∗ , α)−1 D∗ (ρ∗ , α, A)
+  P(Y2 > tx2 |Y1 > tx1 ) ∼ (θt−α ) 1+ρ∗ (log t)− 1+ρ x11+ρ x2 1+ρ
+                                                                 ∗                ∗
+
+                                                                                                 d
+                                                                                                                    .
+                                                                                                P     α
+                                                                                                   E akℓ
+                                                                                              ℓ=1
+                              1−ρ∗                      ρ∗
+Additionally, with g(γ) = γ     (−α−1 log γ)− 1+ρ∗ and 0 < υ < 1 we have as γ ↓ 0,
+                              1+ρ∗
+
+
+
+                                          ∗ (ρ∗ , α)−1 D ∗ (ρ∗ , α, A)
+                                                                        1+ρ∗
+                               1+ρ∗     C                                 α
+
+   CoVaRυg(γ)|γ (Y1 |Y2 ) ∼ υ − α                                              ! 1 VaRγ (Y1 ),
+                                    d              d                             α
+                                          αP                               
+                                                     E maxm∈Iq \{k} aαmj
+                                    P
+                                       E akℓ
+                                           ℓ=1          j=1
+
+
+and
+                                                                               1+ρ∗
+                                  1+ρ∗           C ∗ (ρ∗ , α)−1 D∗ (ρ∗ , α, A) α
+   CoVaRυg(γ)|γ (Y2 |Y1 ) ∼ υ −    α
+                                                                              ! 1 VaRγ (Y2 ).
+                                            d          d                        α
+                                            P      αP                 α
+                                                                            
+                                                 E akℓ   E maxm∈Iq \{k} amj
+                                           ℓ=1          j=1
+                                                                                                 ∗
+                                                                       1+ρ
+Finally, g(t−1 ) ∈ RV − 1−ρ∗∗ and hence, ECI(Y1 |Y2 ) = ECI(Y2 |Y1 ) = 1−ρ ∗.
+                        1+ρ
+

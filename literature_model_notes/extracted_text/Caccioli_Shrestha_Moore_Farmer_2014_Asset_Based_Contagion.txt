@@ -1,0 +1,1947 @@
+           Asset-based Contagion Models for Systemic Risk∗
+
+                                              Chen Chen
+                           Industrial Engineering and Operations Research
+                                        Columbia University
+                                    email: cc3136@columbia.edu
+                   Garud Iyengar                                           Ciamac C. Moallemi
+  Industrial Engineering and Operations Research                     Graduate School of Business
+               Columbia University                                        Columbia University
+        email: garud@ieor.columbia.edu                             email: ciamac@gsb.columbia.edu
+
+                                                October 2014
+
+
+
+                                                   Abstract
+            We develop a structural model for the analysis of systemic risk in financial markets based
+        on asset price contagion. Specifically, we describe a mechanism of contagion where exogenous
+        random shocks to individual agents in an economy force portfolio rebalancing and endogenously
+        impact asset prices. This, in turn, creates a chain reaction as downstream agents trade in
+        reaction to price changes. In our setting, this contagion is modulated through a bipartite
+        financial holding network, which describes the relationships between agents and a universe of
+        tradable assets through their portfolio holdings. Out approach quantifies the robustness of
+        different financial holding networks to shocks propagated by asset price contagion by measuring
+        the sensitivity of asset prices to exogenous shocks. We illustrate that leverage plays a critical
+        role in asset price contagion. In particular, in low-leverage economies, “mutual fund” networks
+        (where agents hold a common, diversified portfolio of risky assets) are desirable to mitigate
+        contagion. On the hand, in high-leverage economies, “isolated” networks (where agents hold
+        maximally diverse, unrelated portfolios) become beneficial.
+
+
+1.       Introduction
+Traditional risk analysis takes the outcomes for an agent across possible states of nature as an
+exogenous given. In a systemic setting, however, negative outcomes for one agent can have an
+impact throughout the system. For example, they can cascade or spillover to other agents, this
+is an endogenous phenomena commonly known as contagion. Contagion is often associated with
+and results from an underlying network structure, which characterizes the structural mechanisms
+through which outcomes propagate between agents.
+      We consider systemic risk and contagion in financial markets. Here, there has been a growing
+literature on structural models for contagion. Much of this work, however, focuses on contagion
+that arises through direct counterparty relationships between agents. Here, the underlying network
+structure corresponds to bilateral trading relationships. Early work includes that of Allen and Gale
+  ∗
+      This research was supported by NSF Grant CMMI-1235023.
+
+
+                                                       1
+(2000), who consider contagion arising from interbank cross holdings of deposits. The pioneering
+paper of Eisenberg and Noe (2001) provided a structural framework for contagion in interbank
+lending. Their model illustrated how shocks to individual agents can be propagated through in-
+terbank lending networks. Subsequently, there has been a substantial body of work analyzing and
+generalizing the Eisenberg and Noe (2001) framework. For example, Acemoglu et al. (2013) focus
+on the optimal structure for interbank lending networks. Cifuentes et al. (2005); Gai and Kapadia
+(2010); Rogers and Veraart (2013); Amini et al. (2013); Chen et al. (2014), among others, consider
+extensions where endowment shocks get amplified both the through counterparty network and a
+lack of asset liquidity. While all of this work emphasizes role of inter-institution borrowing and
+lending networks, in some cases, there is a single illiquid asset that can be liquidated to cover debt
+obligations.
+      However, there is reason to believe that interbank lending networks may not be significant
+drivers of contagion. Glasserman and Young (2014) demonstrate theoretically and empirically
+that expected losses due to from network effects due to interbank lending are likely to be small,
+unless they are magnified by mechanisms beyond simple spillover effects. If we extend the class
+of counterparty relationships under consideration beyond interbank lending to include derivatives
+(e.g., credit default swaps), it could be that counterparty network effects may be more important.
+However, another important source of contagion in the 2008 financial crisis were commonly held
+so-called “toxic assets”. Indeed, commenting on how the impact of the default of Lehman in 2008
+propagated across the financial sector, one observer states that1
+
+        [T]here’s no evidence that any of the financial institutions that were rescued — AIG,
+        Citigroup, Wachovia, Washington Mutual, Merrill Lynch — were weakened by their
+        exposure to Lehman. Since they weren’t, the whole idea of interconnections … is called
+        into question … None of these firms was weakened by its exposure to Lehman or anyone
+        else. They were weakened by the fact that virtually all of them held — or were suspected
+        of holding — large amounts of what the media came to call “toxic assets.”
+
+      In this paper, we wish to understand the role of common asset holdings in the propagation of
+shocks in the financial system. Here, the underlying network structure is not derived from bilateral
+counterparty relationships, but instead takes the form of a bipartite financial holding network,
+linking agents to assets by their underlying portfolio holdings. When an agent experiences a shock,
+this forces portfolio rebalancing. This, in turn, affects asset prices. Subsequently, other agents
+holding common assets are impacted by the price shifts, which causes further rebalancing and
+downstream effects. The relationships between particular firms in our model is implicit since two
+firms that hold the same asset in their portfolio are connected via the asset-firm network.
+      Our main contributions to analytical modeling of asset-firm interaction are as follows:
+
+  • We provide a structural model for contagion in financial network consisting of a
+        set of firms holding common assets.
+  1
+      P. J. Wallison. Dodd-Frank and the Myth of ‘Interconnectedness’. The Wall Street Journal, February 9, 2012.
+
+
+                                                         2
+      We allow the portfolio choice of the firms to be any function of the asset prices, the state of
+      the economy, and the mark-to-market wealth of firms. The asset prices are endogenously set
+      by a market clearing condition when the economy is in equilibrium.
+
+  • We provide analysis of how shocks are propagated by the financial network.
+      We allow a variety of exogenous shocks, including, for example, shocks to the endowments
+      of firms, shocks to their beliefs regarding asset returns, and regulatory shocks (e.g., changes
+      in leverage limits). Our analysis characterizes the contagion induced by the network. In
+      particular, we identify two key components of a financial network’s response to exogenous
+      shocks: the direct effect is immediate response of network to the shock, and network effect
+      refers to the subsequent amplification of that shocks that are mediated through changes in
+      the prices of assets. The net impact of the shocks can be viewed as the aggregate effect along
+      all paths through the bipartite network of firm holdings. The intensity of the effect of each
+      path is proportional to the amount of asset held in each firm’s portfolio.
+
+  • We characterize the key features of financial holding networks that minimize
+      systemic risk, as a function of overall leverage.
+      Given primitives, such as the asset prices, the wealth and the leverage of firms, we solve
+      the optimization problem of designing the optimal holding network that minimizes the shock
+      amplification amplifier under given shocks. We identify two distinct economic regimes as a
+      function of the overall systemic leverage of the financial system, where, surprisingly, desirable
+      asset-firm network topologies vary dramatically.
+      For a low-leverage economy, a “mutual fund” holding network, where every firm holds a
+      common market portfolio is desirable and mitigates contagion. On the other hand, for a high-
+      leverage economy, in order to mitigate contagion, “isolated” holding networks are desirable,
+      wherein each asset is held by a subset of firms, and each firm tends to invest all of its leveraged
+      wealth in a single asset. Consequently, the interaction between assets via the portfolio holdings
+      of the firms is kept at a minimum.
+      In other words, networks that minimize contagion in a low-leverage economy favors diversi-
+      fication of investment across assets; on the other hand, the such networks in a high-leverage
+      economy favors diversity of investment across firms. The systemic leverage becomes a defining
+      quantity that distinguishes these two economic regimes.
+
+   The trade-off between between diversification and diversity has been explored previously. Wag-
+ner (2011) explores this trade-off in the context of an equilibrium model with an explicit model
+for the joint liquidation cost in a very specific portfolio choice model. We accommodate general
+portfolio choices; however, we focus on managing systemic risk from the perspective of a regulator.
+Elliott et al. (2013) investigate the trade-off between diversification, i.e., more counterparties, and
+integration, i.e., deeper relationship with each counterparty, in a credit default setting. A key
+difference between the work of Elliott et al. (2013) and this work is that the their “assets” are
+
+                                                   3
+restricted to be claims on other firms in the network, whereas we allow for more general tradable
+assets and explicitly model the portfolio holding relationship between firms and tradable assets.
+The work of Greenwood et al. (2012) models asset-based contagion by assuming leverage targeting
+and a reduced-form price impact; we model this as the endogenous outcome of portfolio rebalancing.
+Capooni and Larsson (2014) also establish the procyclic characteristics of leverage targeting.
+     This paper is organized as follows. In Section 2, we describe our model. In Section 3, we intro-
+duce the price sensitivity analysis that identifies the key components in the asset-based contagion.
+In Section 4, we discuss the maximal network amplifier as a metric for risk contagion, and in Sec-
+tion 5 we investigate how the network configuration affects the network amplifier. We define low
+systemic leverage and high systemic leverage regimes, and identify the desirable network topologies
+for the two regimes. We conclude in Section 6.
+
+
+2.      Model Formulation
+In this section, we propose a model for a financial network of firms and their asset holdings, where
+the assets prices are endogenously set through a market clearing condition. Let A denote the set
+of assets, and F denote the set of financial firms. The initial endowments for all of the firms are
+denoted by (θ0 , Θ), where θ0 ∈ R|F | are the endowments in the risk-free asset for all of the firms,
+and Θ ∈ R|A|×|F | are the endowments in the risky assets, i.e., Θih is the number of shares of asset i
+initially held by firm h. For any posted asset prices q ∈ R|A| , the wealth of firms is given by
+the vector w = θ0 + Θ> q ∈ R|F | . Let D = diag(d) ∈ R|A|×|A| denote a diagonal matrix where
+       P
+di =    h∈F Θih is the total number of outstanding shares for asset i.
+     The portfolio held by the firms is denoted by the matrix Π ∈ R|A|×|F | .   Specifically, Πih is the
+percentage of the wealth of firm h that is invested in asset i. For each h ∈ F, the h-th column of
+the matrix Π is denoted by a vector Πh ∈ R|A| , which represents the portfolio of firm h. In our
+model, we allow the portfolio choice Πh to depend on:
+
+     • the vector of posted prices q,
+
+     • the wealth wh of firm h, and
+
+     • an exogenous risk factor x.
+
+In other words, Πh takes the functional form Πh (q, wh , x). Depending on the context, the exogenous
+risk factor x can denote economic factors, beliefs of investors, regulatory parameters (e.g., leverage
+limits), etc. Thus, the portfolio allocation rules Πh (q, wh , x) captures a wide variety of portfolio
+choice mechanisms or preset re-balancing rules. In what follows, the exogenous variable x will be
+subject to a shock, and whose downstream effects we wish to understand. We also allow for the
+possibility that initial cash endowment θ0 depends on x, i.e., θ0 is a function of x. In the following
+example, we present a concrete form of Π as a function of asset prices q and other factors.
+
+
+
+
+                                                  4
+Example 1 (CRRA Investors). Suppose firm h has the belief that the random payoff ph ∈ R|A| of the
+risky assets is distributed according to a jointly log-normal distribution, i.e., log(pih ) ∼ N (µh , Σh ).
+Therefore, given current asset price q, the vector of log-returns rih = log pqihi = log(pih ) − log(qi );
+thus, rh ∼ N (µ̂h , Σ̂h ) where µ̂ih = µih − log(qi ) and Σh = Σ̂h .
+      Suppose the firm h chooses its portfolio Πh ∈ R|A| in the risky assets and πh ∈ R in the risk-
+                                                             
+free asset, to maximize the expected utility E U (w̃ of the random terminal wealth, and the utility
+function Uh has a constant relative risk aversion (CRRA) characterized by βh , i.e., the vector
+(Πh , πh ) is a solution of the optimization problem
+
+                                                         w̃h1−βh
+                                                              "   #
+(1)                                         maximize E           ,
+                                                    0 =1
+                                            1> Πh +πh    1 − βh
+
+where w̃h = wh0
+                  P              rih is the random wealth of firm h.
+                     i∈A Πih e                                         Campbell and Viceira (2002) show
+that an approximately optimal solution to (1) is given by
+
+                                 1 −1                      1
+                                                                             
+(2)                         Πh =    Σh µh − log(q) − rf 1 + diag{Σh } .
+                                 βh                        2
+
+In this example, the portfolio rule Πh is a function of assets prices q, and exogenous parameters
+x = (β, µh , Σh ); however, it is not a function of the current wealth w.
+
+      The portfolio rule in Example 1 is one of many portfolio choice rules that are admissible in our
+model. In the example, the portfolio rule Πh is the solution of a utility maximization problem. In
+other cases, the rules Π can possibly be a set of predefined re-balancing rules. The model allows
+for very general portfolio choices that depend on asset prices and other factors.
+
+2.1.     Market Equilibrium
+In this section, we will introduce our concept of market equilibrium that implicitly defines the asset
+prices q as a function of the initial endowment (Θ, θ0 ), the portfolio allocation rules Π and the
+value of the exogenous risk factor x. Later in the section, we show that our equilibrium concept is
+equivalent to a simpler market clearing condition.
+
+Definition 1 (Equilibrium). Suppose we are given initial endowments (Θ, θ0 ) and the risk factor x.
+An equilibrium is the tuple (q, Θ̂, θ̂0 ), where q ∈ R|A| are posted asset prices, Θ̂ ∈ R|F |×|A| is the
+portfolio of risky assets held by firms, and θ̂0 ∈ R|A| is the vector for risk-free assets held by firms.
+We require that (q, Θ̂, θ̂0 ) satisfy:
+
+   • Budget Balance.
+                                   X                           
+        (3)                              Θ̂ih − Θih qi + θ̂h0 − θh0 = 0,   ∀ h ∈ F.
+                                   i∈A
+
+
+
+
+                                                          5
+   • Share Balance.
+                                              X             X
+        (4)                           Dii =         Θih =         Θ̂ih ,   ∀ i ∈ A.
+                                              h∈F           h∈F
+
+
+   • Portfolio Consistency.
+                                                                            
+
+                      Θ̂ih qi = Πih (q, θ0 + Θ> q, x) θ̂h0 +
+                                                                X
+        (5)                                                           Θ̂jh qj  ,    ∀ i ∈ A, h ∈ F.
+                                                                j∈A
+
+
+      The budget balance condition (3) requires that at the posted asset prices q, the portfolio re-
+balancing from (Θ, θ0 ) to (Θ̂, θ̂0 ) does not change the wealth of any firm. This condition immediately
+implies that wealth is invariant under re-balancing, i.e., w = θ0 + Θ> q = θ̂0 + Θ̂> q. The share
+balance condition (4) requires that at posted asset prices q, the number of shares of each asset
+is not changed by the portfolio re-balancing from (Θ, θ0 ) to (Θ̂, θ̂0 ). Recall that Πih denotes the
+percentage of wealth of firm h invested in asset i, but Θih represents the portfolio in terms of the
+number of shares that firm h holds in asset i. Thus, the portfolio consistency condition (5) states
+that the final position Θ is consistent with the portfolio allocation rule Π.
+      In the following theorem, we introduce a simpler characterization of an equilibrium. The proof
+of the theorem can be found in Appendix A.
+
+Theorem 1. Suppose we are given initial endowments (Θ, θ0 ) and the risk factor x. For a vector of
+posted asset prices q, there exists an equilibrium with prices q if and only if q satisfies the following
+market clearing condition:
+                                                                                
+(6)                                Dq = Π(q, θ0 + Θ> q, x) θ0 + Θ> q .
+
+      Interaction between firms and their portfolio selection rules Πh and the asset prices q is encapsu-
+lated in the market clearing condition (6). The left-side of (6), Dq, is the vector for market
+                                                                                          
+                                                                                               capital-
+                                                                                                     
+ization, i.e., the total dollar supply for each asset, and the right-side, Π(q, θ0 + Θ> q, x) θ0 + Θ> q ,
+is a vector whose element is the total invested wealth for each asset, i.e., the total dollar demand
+of investment in the market, while the market capitalization Dq is the dollar supply for investment
+in the market. In order to interpret Theorem 1, it is helpful to consider the following definition.
+
+Definition 2. Suppose we are given initial endowments (Θ, θ0 ) and the risk factor x. For a vector of
+posted asset prices q, firms choose portfolio Π. The excess dollar demand is defined as follows:
+                                                                                
+(7)                         EDD(q) = Π(q, θ0 + Θ> q, x) θ0 + Θ> q − Dq.
+
+      EDD(q) is the difference between market capitalization and the total dollar demand for each
+asset. It is clear that q satisfies the market clearing condition in equation (6) if and only if the
+excess dollar demand EDD(q) = 0.
+
+
+                                                       6
+3.      Asset Price Contagion
+In this section, we wish to understand how various forms of exogenous shocks propagate through
+the network to generate endogenous asset price changes. We define the vector of price sensitivity
+                                                     dq
+with respect to changes in x as the total derivative dx ∈ R|A| . We show that the price sensitivity
+can be decomposed into a two components that contribute to price movement and characterize the
+contagion effects.
+      Let Θ̄ , D−1 Θ ∈ R|A|×|A| denote the number of shares Θ held by the firms normalized by the
+total number of outstanding shares. For each asset i ∈ A, define
+                                       ∂Π            ∂Πi2                 ∂Πim
+                                                                                      
+                                           i1
+                                         ∂q1           ∂q1           ...    ∂q1
+                                       ∂Πi1          ∂Πi2                 ∂Πim       
+                               
+                                         ∂q2           ∂q2           ...    ∂q2
+                                                                                      
+(8)                           i
+                            G ,                                                       ∈ R|A|×|F |
+                                                                                     
+                                            ..         ..                    ..
+                               
+                                            .          .            ...      .       
+                                                                                      
+                                        ∂Πi1          ∂Πi2                 ∂Πim
+                                        ∂qn           ∂qn            ...    ∂qn
+
+
+as the sensitivity of portfolio Πih to price vector q. Define H ∈ R|A|×|A| as
+
+                                                                 (G1 w)>
+                                                                                 
+
+                                                     (G2 w)> 
+                                                             
+(9)                                               H,         ,
+                                                             
+                                                         ..
+                                                    
+                                                         .   
+                                                              
+                                                                 (Gn w)>
+
+where w ∈ R|F | denotes the vector of wealth of the firms. From the definition, it follows that
+
+                                                                           |F |
+                                                                                dΠih
+                                      Hij = [(Gi w)> ]j =
+                                                                           X
+(10)                                                                                      wh .
+                                                                           h=1
+                                                                                  dqj
+
+Thus, the matrix H can be interpreted as the wealth-weighted cross-asset portfolio sensitivity
+matrix. Define Ω ∈ R|A|×|F | as
+                                                                                                     
+                                      ∂Π11              ∂Π12                          ∂Π1|F |
+                                     ∂w1 w1            ∂w2 w2             ...        ∂w|F | w|F |    
+                                     ∂Π21              ∂Π22                          ∂Π2|F |         
+                                      ∂w1 w1            ∂w2 w2             ...        ∂w|F | w|F |
+                                                                                                     
+(11)                      Ω,                                                                         .
+                                                                                                     
+                                 ..                             ..                          ..
+                                  .                              .         ...               .
+                                                                                                     
+                                                                                                     
+                             ∂Π                       ∂Π|A|2                         ∂Π|A||F |       
+                                       |A|1
+                                      ∂w1        w1     ∂w2 w2             ...         ∂w|F | w|F |
+
+
+Then Ω is the wealth-weighted firm-asset portfolio sensitivity matrix, i.e., the component Ωih is the
+sensitivity of the portfolio Πh to the wealth wh weighted by the wealth. The main result of this
+section is the following theorem, whose proof can be found in Appendix A.
+Theorem 2. Suppose (q, Θ, θ0 ) is a given equilibrium, and the risk factor is x0 . Assume that
+Π(q(x), w(θ0 (x), q(x)), x) is a continuously differentiable function
+                                                                h
+                                                                      of q, w, and x, andiθ0 (x) is a
+continuously differentiable function of x. Suppose the matrix I − (Π + Ω) Θ̄> − HD−1 is invert-
+
+                                                                     7
+ible at x = x0 . Then there exists a neighborhood N (x0 ) of x0 and a unique price function q(x) on
+N (x0 ) such that for all x ∈ N (x0 ), q(x) satisfies the market clearing condition,
+                                                                                
+(12)                  Dq(x) = Π(q(x), w(θ0 (x), q(x)), x) θ0 (x) + Θ> q(x) ,
+
+and we have that
+                                                             "                       #
+                     dq  h                       i−1         dθ0 ∂Π
+(13)               D    = I − (Π + Ω) Θ̄> − HD−1     (Π + Ω)    +    w .
+                     dx                                      dx   ∂x
+
+   The main result of Theorem 2 is to characterize the price sensitivity dq/dx to the exogenous
+risk factor x. A detailed interpretation of this price sensitivity is provided in the following section.
+
+3.1.   Direct Effects and Network Effects
+In this section, we interpret Theorem 2 to better understand price changes. First, we define two
+concepts.
+
+Definition 3 (Direct Effects). The direct effects are defined as the vector
+
+                                                          dθ0 ∂Π
+(14)                                [DE] , (Π + Ω)           +    w.
+                                                          dx   ∂x
+
+Definition 4 (Network Effects). The network effects are defined as the matrix
+                                       h                               i−1
+(15)                           [N E] , I − ΠΘ̄> − ΩΘ̄> − HD−1                .
+
+   Given these definitions, we can re-write the price sensitivity equation (13) as follows:
+
+                                               dq
+(16)                                       D      = [N E] · [DE].
+                                               dx
+
+In what follows, we will see that the direct effects capture the immediate response from the financial
+system when facing the external shocks, while the network effects characterize the follow-on effects
+through the interactions within the financial network to eventually produce the endogenous price
+changes.
+   Suppose we keep the posted price q fixed when we shock the risk factor according to x0 = x+∆x,
+where ∆x is a small external shock on x. Suppose w = θ0 (x) + Θ> q is the wealth vector. When
+
+
+
+
+                                                      8
+the conditions in Theorem 2 are satisfied, the excess dollar demand is given by
+                                                                 
+         EDD(q, x0 ) = Π(q, w(θ0 (x0 )), x0 ) θ0 (x0 ) + Θ> q − Dq
+                          "                       #
+                                      dθ0 ∂Π                                               
+                      =       (Π + Ω)    +    w (x0 − x) + Π(q, w(θ0 (x)), x) θ0 (x) + Θ> q
+                                      dx   ∂x
+                          −Dq + o(∆x)
+                          "                       #
+                                      dθ0 ∂Π
+                      =       (Π + Ω)    +    w ∆x + o(∆x)
+                                      dx   ∂x
+                      = [DE]∆x + o(∆x),
+
+where the third equality follows from the fact that EDD(q, x) = 0 as market clears in equilibrium
+corresponding to the original value x for the risk factor. Therefore, when the posted prices are
+held constant, the excess dollar demand in the system proportional to the vector of direct effects.
+Thus, the direct effects quantify the immediate change in the dollar supply and demand for the
+assets across the market that results in an imbalance in the market clearing condition. If there
+were an outside investor who could to absorb this excess dollar demand, the posted prices could
+indeed remain unchanged.
+   Next, we describe the vector of direct effects [DE] for a variety of shocks.
+
+Example 2 (Cash Shock). Suppose firm g has a shock on its initial cash position, i.e., the risk factor
+takes the form x = θg0 . In this case, [DE] = Πg . In other words, the direct effect [DE] of this shock
+is given by the portfolio of firms.
+
+Example 3 (Changes in Beliefs). Suppose firm g has a belief that the mean future payoff of asset k
+is µkg . Suppose the risk factor x = µkg . Then changes in the belief of firm g with the regards to
+                                                                             ∂Π
+the mean payoff is equivalent to a shock on x. In this case, [DE] = ∂µkgg wg .
+
+Example 4 (Changes in Regulation). Suppose regulatory restrictions limit the level of leverage for
+firms to be below a fixed parameter L ∈ R+ . We can model the impact of a change in regulation by
+setting the risk factor x = L. Then a change in regulation is equivalent to a shock on x. In this
+               P     ∂Πg
+case, [DE] =     g∈F ∂L wg .
+
+   The direct effects quantifies the excess dollar demand of immediately after a shock; the network
+effects describe the way the excess demands subsequently propagate and the asset prices converge
+to a new equilibrium. In other words, asset-firm interactions and contagion within the system are
+characterized in the formula (15) for [N E]. We identify three key components, ΠΘ̄> , ΩΘ̄> and
+HD−1 .
+
+  • ΠΘ̄> ∈ R|A|×|A| characterizes the holding-induced cross-asset interaction through Π and Θ̄,
+      with Π been fixed. It indicates how the excess demand of asset i is affected by the excess
+      demand of asset j through the fixed portfolios of all firms. In particular,
+
+                                           (ΠΘ̄> )ij =
+                                                          X
+                                                                Πih Θ̄jh .
+                                                          h∈F
+
+
+                                                      9
+       This component emphasizes the effect of portfolio re-balancing.
+
+   • ΩΘ̄> ∈ R|A|×|A| characterizes how the excess demand of asset i is affected by the excess
+       demand of asset j through the portfolio sensitivity with respect to wealth. In particular,
+                                                          X ∂Πih
+                                          (ΩΘ̄> )ij =                Θ̄jh wh .
+                                                         h∈F
+                                                               ∂wh
+
+       This component emphasizes the impact of a change in wealth.
+
+   • HD−1 ∈ R|A|×|A| is the normalized wealth-weighted cross-asset portfolio elasticity. It charac-
+       terizes how the excess demand of asset i is affected by the excess demand of asset j through
+       the portfolio sensitivity with respect to price. In particular,
+                                                             X ∂Πih wh
+                                           (HD−1 )ij =                       .
+                                                             h∈F
+                                                                   ∂qj Djj
+
+In the following sections, we further examine the network effects as flows in bipartite networks,
+quantify the effect, and show how to design a network to minimize the network effects.
+
+3.2.    Bipartite Structure of Financial Networks
+Firms often set portfolio targets Πh and re-balance to the target portfolio when the proportions
+of wealth invested in the assets changes because of changes in prices. Thus, when a firm targets
+are certain portfolio the partial derivatives ∂Π       ∂Πih
+                                               ∂qj and ∂wh are identically equal to zero. Therefore,
+                                                 ih
+
+
+Ω = 0 and H = 0, and the network effects matrix takes the form
+
+                                          [N E] = [I − ΠΘ̄> ]−1 .
+
+In the rest of this paper we will assume that all the firms in the economy employ portfolio tracking
+strategies.
+   When the spectral radius ρ(ΠΘ̄> ) of the matrix ΠΘ̄> is strictly less than 1, the network effects
+[N E] can be expanded into a infinite power series.
+                                    ∞           t                         2
+                                          ΠΘ̄>        = I + ΠΘ̄> + ΠΘ̄>
+                                    X
+(17)                      [N E] =                                                 + ....
+                                    t=0
+
+This power series can be interpreted as follows.
+
+Definition 5. The interaction between asset prices and the firms’ portfolios can be modeled by a
+weighted directed bipartite graph with vertex set V = A ∪ F and edge set E = E1 ∪ E2 , where E1
+denotes set of asset-to-firm edges, and E2 denotes the set of firm-to-asset edges. The edge weights
+are given by
+
+   • wjh = Θ̄jh for edge (j, g) ∈ E1 that links asset j to firm h,
+
+                                                        10
+  • whi = Πih for edge (h, i) ∈ E2 that links firm h to asset i,
+
+We will call this graph the contagion graph for the network.
+
+
+                                        Assets                          Firms
+                                                          Πih
+                                         i
+                                                                                  h
+                                             ..                              ..
+                                              .                               .
+                                         k                                        g
+                                             ..                              ..
+                                              .                               .
+                                                          Θ̄jg
+                                         j
+
+                                             Figure 1: The Contagion Graph
+
+   A directed path from asset j to asset i in the contagion graph is a sequence of edges that
+connect a sequence of nodes, with the starting node being asset j and the ending node being asset
+i. The length of a directed path is the number edges in the path. A path between two assets in the
+contagion graph represents a pathway of cascading flow, through which shocks can be propagated.
+The contribution of a particular path to overall contagion is the product of the weights of all edges
+along the path. The terms of the power series in equation (17) can be interpreted as follows:
+
+  • I is the identity matrix, which captures the direct effects of the shock.
+
+  • ΠΘ̄> is the first-level cross-asset impact matrix. Each element (ΠΘ̄> )ij is the impact that
+      the excess demand of asset i has on asset j via all firms whose initial endowments consist of
+      asset i and who invest in asset j.
+                2                                                                         2
+  •       ΠΘ̄>        is the second-level cross-asset impact matrix. Each element ΠΘ̄>             characterizes
+                                                                                              ij
+      the impact that the excess demand of asset i has on asset j via all possible intermediate
+      assets. Now the contagion has a second-level impact.
+                t                                                                                           t
+  •       ΠΘ̄>        is the t-th-level cross-asset impact matrix for any t = 3, 4, . . .. Each element ΠΘ̄>
+                                                                                                                ij
+      characterizes the impact that the excess demand of asset i has on asset j via all possible paths
+      with length 2t. Now the contagion has a t-th-level impact.
+
+To summarize, for any two assets in the financial network, the contagion effect from one to the
+asset can be characterized by the aggregate impact of all possible paths with all possible lengths in
+the network between these two assets. The intensity of the contagion is the sum of all the impact
+matrices of all levels according to equation (17).
+   In the literature, there are many articles that investigate related financial networks. For exam-
+ple, Eisenberg and Noe (2001) discuss the interbank lending networks. Elliott et al. (2013) provide
+a model for cross-holdings among institutions. While most of the existing literature emphasizes
+
+                                                          11
+cross-firm interactions through debt obligation or institution-wise cross-holdings, the financial net-
+works discussed in this paper characterize the bipartite connection between firms and tradable
+assets via holding portfolios of assets by firms and portfolios re-balancing.
+     For the rest of this paper, we will continue to focus on the contagion graph introduced in this
+section. Recall that this contagion graph is is consequence of the fact that all firms are assumed to
+execute a portfolio tracking strategy.
+
+
+4.     Network Amplifier, Holding Network, and Leverage
+In this section, we introduce the network amplifier to quantify the scale of the contagion effects.
+
+Definition 6 (Maximal Network Amplifier). Suppose (q, Θ, θ0 ) is a given equilibrium, and the risk
+factor
+h
+       is xi 0 . Assume that Π(x) is a continuously differentiable function of x, and the matrix
+ I − ΠΘ̄> is invertible at x = x0 . The network amplifier is defined by
+
+(18)                             MNA , ρ([N E]) = ρ([I − ΠΘ̄> ]−1 ),
+
+where ρ(·) denotes the spectral radius of a matrix.
+
+     In what follows, we will see that under mild technical conditions, [N E] has real eigenvalues.
+From straightforward linear algebra, it follows that
+
+                                  MNA =         max           k[N E] · [DE]k2 .
+                                           k[DE]k2 ≤1
+
+
+Therefore, k[N E] · [DE]k2 ≤ MNAk[DE]k2 , i.e., the network amplifier MNA is a worst-case bound
+on the extent to which the network amplifies the direct effects.
+
+4.1.    Holding Network and Leverage
+In order to understand the key drivers of contagion, we will decompose the structure of an economy
+into two components. One is the leverage of firms, and the other is the configuration of the inter-
+actions of firms and assets. The goal is to separately describe the impact of network configuration
+and leverage on the overall contagion effects.
+     Let bh denote proportion of net wealth invested by firm h in risky assets. Then
+                                                X
+                                         bh =         Πih ,     ∀ h ∈ F.
+                                                i∈A
+
+We require that bh > 0 so that firm h has a positive position in risky assets. When bh > 1, firm
+h is borrowing cash to invest in risky asset. Thus, firm h is leveraged with a bh -to-1 ratio. The
+leverage vector across firms is denoted by b ∈ R|F | .
+
+
+
+
+                                                        12
+   Define X ∈ R|A|×|F | by setting
+
+                                                Πih
+                                        Xih =       ,   ∀ i ∈ A, h ∈ F.
+                                                bh
+
+Each element Xih is the ratio of the wealth invested by firm h in asset i to the wealth invested by
+                                           P
+the firm in all risky assets. Therefore,        i∈A Xih = 1 for any h, and
+
+
+(19)                                            Π = X diag(b).
+
+We refer to X as the holding network. Thus, we have two ways to represent the portfolio choices
+of firms: one is through Π matrix, and the other is via the holding network X and the leverage
+vector b. In this setting, we will simplify the expression for the maximal network amplifier MNA.
+Specifically, we assume that the initial endowment (θ0 , Θ) is in equilibrium, i.e., we assume that
+the firms have traded in the past, and are now holding portfolios that they do not wish to alter.
+Since Π and Θih describe the same portfolio at prices q, we have that
+
+(20)                                     Θih qi = Πih wh ,   ∀ i ∀ h,
+
+where w , θ0 + Θ> q. The proof of the following result is in Appendix A.
+
+Theorem 3. Suppose (q, Θ, θ0 ) is a given equilibrium, with the risk factor x = x0 . Assume that
+the conditions of Theorem 2 hold, and H = 0 and Ω = 0. Suppose the initial endowment is in
+equilibrium and satisfies equation (20), then we have the following results.
+
+  (i)
+                              ΠΘ̄> = X diag(b) diag(w) diag(b)X > M −1 , Y (X),
+
+        where M = D diag(q) is a diagonal matrix, where the diagonal entries are the total market
+        capitalization of each asset.
+
+ (ii) The eigenvalues of Y (X) are real and non-negative.
+
+(iii) The maximal network amplifier is given by
+
+        (21)                             MNA = max |1 − λi (Y (X))|−1 ,
+                                                  1≤i≤|A|
+
+
+        where each λi is the i-th eigenvalue of the matrix.
+
+   Theorem 3 links the magnitude of the network effects to the eigenvalues of a matrix related to
+the holding network X, the leverage b and the wealth w. In the following section, we will investigate
+how these two components contribute to contagion through the analysis of the maximal network
+amplifier.
+
+
+
+
+                                                        13
+5.     Optimal Network Design
+In this section we investigate the structure of the holding network that minimizes risk contagion
+for a given economy consisting of a set of firms and a set of assets. Concretely, we characterize
+the holding networks that minimize upper bounds on MNA, among all networks that are consistent
+with some aggregate economic parameters of the network. There are two holding networks with
+extreme structures that are of interest. One is the mutual fund economy where all firms invest in
+the same market portfolio, and the firms benefit from diversification across the assets that provides
+a buffer for shocks. The other extreme network is an isolated economy where firms hold diverse
+portfolios. This structure limits contagion by isolating firms. In what follows, we show that when
+the economy has low systemic leverage, the mutual fund economy is desirable holding network, and
+for an economy with high systemic leverage, the isolated structure is desirable.
+
+5.1.    Economies and Feasible Holding Networks
+In our model, an economy is characterized by the following four aggregate quantities:
+
+Definition 7 (Economy). Suppose D ∈ RA×A is a diagonal matrix where diagonal entries are the
+numbers of shares for assets, q ∈ RA denotes asset prices, w ∈ RF denotes wealth of firms, and
+b ∈ RA denotes leverage of firms. The quantity (D, q, w, b) defines an economy if
+
+(22)                                        1>       >
+                                             A Dq = w b.
+
+
+     The condition (22) equates the total market capitalization 1>
+                                                                 A Dq of risky assets with the total
+leveraged wealth w> b of all the firms that is invested in risky assets. Note that Definition 7 does not
+specify the holding network X between the assets and firms in the financial system. The following
+definition characterizes the feasible holding networks for a given economy.
+
+Definition 8 (Feasible Holding Networks). Suppose we are given an economy (D, q, w, b). We denote
+the set of feasible holding networks by X , defined as
+                         n                                                       o
+                    X = X ∈ R|A|×|F | : Dq = X diag(b)w, 1>      >
+                                                          A X = 1F , X ≥ 0 .
+
+
+     Note that the condition Dq = X diag(b)w is just a re-formulation of the market clearing
+condition that ensures that dollar supply and demand for each of the assets is balanced. Also,
+1>       >
+ A Dq = w b if and only if X is non-empty. To see this, suppose X is non-empty, and let X ∈ X .
+Then 1>       >               >             >                           1   >
+      A Dq = 1A X diag(b)w = 1F diag(b)w = w b. Conversely, define X̄ = v m1F where m = Dq
+and v = 1>       >         >       >
+         A Dq = w b. Then 1A Dq = w b, implies that X̄ ∈ X .
+
+
+
+
+                                                  14
+5.2.   Optimal Holding Networks
+Suppose we are given an economy. We are interested in a holding network that keeps a minimum
+level of systemic risk and contagion. More concretely, we want to solve
+
+(23)                            min MNA(X) = min max |1 − λi (Y (X))|−1 ,
+                                X∈X              X∈X i∈A
+
+
+where the second formulation follows from Theorem 3. For the purpose of solving (23), we introduce
+two quantities:
+
+(24)                                    λmax , min λmax (Y (X)),
+                                                 X∈X
+
+
+
+
+(25)                                     λmin , max λmin (Y (X)).
+                                                 X∈X
+
+The following theorem relates these quantities:
+
+Theorem 4.
+
+(26)                                           λmin ≤ λmax .
+
+   The proof can be found in the Appendix A. Based on λmax and λmin , we define two economic
+regimes that we show present different features of contagion.
+
+Definition 9 (Leverage Regimes). Suppose we are given an economy (D, q, w, b). We call the economy
+a low-leverage economy if λmax < 1. We will call it a a high-leverage economy if λmin > 1.
+
+   Theorem 4 guarantees that the set of low-leverage economies is disjoint from the set of high-
+leverage economies. The reason why these two economic regimes are named low-leverage and
+high-leverage respectively will become clear after we introduce a parameter that we call systemic
+leverage. We show that the definitions are closely related to the scale of leverage of the economy.
+
+Definition 10 (Systemic Leverage). Suppose we are given an economy (D, q, w, b). We define the
+systemic leverage γ of the economy as
+
+                                                      wh b2h
+                                                 P
+                                             γ = Ph∈F        .
+                                                     h∈F wh bh
+
+   Define w̄h = P wh w . Then w̄ can be interpreted as a probability distribution, γ can be
+                      h∈F   h
+rewritten as
+                                     Ew̄ [b2h ]                 Varw̄ [bh ]
+                                                                         
+                                  γ=            = Ew̄ [bh ] 1 +             ,
+                                     Ew̄ [bh ]                  Ew̄ [bh ]2
+
+where Ew̄ [bh ] is the mean leverage, and Var w̄ [bh ]
+                                          Ew̄ [bh ]2
+                                                       is the squared coefficient of variation of the leverage
+under the probability mass function w̄. This relation implies that the systemic leverage γ is larger
+
+                                                      15
+than the average wealth-weighted leverage by a factor that depends on the variability of leverage
+across firms. In other words, γ is large if the average wealth-weighted leverage is high. And for a
+fixed average leverage is fixed, γ is larger when the coefficient of variation of the wealth-weighted
+leverage is higher. The following result proved in Appendix A links λmax with γ.
+
+Theorem 5. In any economy,
+
+(27)                                         λmax = γ.
+
+   Theorem 5 implies that an economy is low-leverage whenever the systemic leverage γ < 1. In
+what follows, we will demonstrate analytical results for low-leverage and high-leverage economies.
+However, there exist economies that are neither low-leverage nor high-leverage. Establishing opti-
+mal holding networks for economies with intermediate leverage requires one to overcome technical
+challenges that our current model is not able to accommodate. The main purpose of the model in
+this paper is not to provide analytical results that cover the entire spectrum of possible economic
+states; rather to establish the counter-intuitive fact that the optimal structures of financial net-
+works present completely different features for the low-leverage and high-leverage economies. In
+the following sections, we solve(23) for the low-leverage and the high-leverage economies.
+
+5.3.   Low-Leverage Economy
+The following theorem establishes a bound for maximal network amplifier for low-leverage economy,
+and characterizes the network that achieves the bound. The proof is in the Appendix A.
+
+Theorem 6. Suppose we are given a low-leverage economy. Then
+
+                                                              1
+(28)                                min MNA(X) ≤                   ,
+                                    X∈X                   1 − λmax
+
+and the upper bound is achieved by the mutual-fund economy
+
+                                                  Dq >
+                                          X∗ ,         1F ,
+                                                 1>
+                                                  A Dq
+
+
+where each firm invests in the market portfolio 1>DqDq where assets are held in proportion to the
+                                                      A
+market capitalization of assets.
+
+   Therefore, a desirable holding network for the low leverage economy is one where each firm
+invests into a common market portfolio. In this case, the network drives all the firms to diversify
+their investment across assets proportional to the market capitalization of assets.
+   Now we consider another special economy that presents interesting features. When firms have
+uniform leverage levels, the following theorem provides an optimal holding network. The proof is
+in the Appendix A.
+
+
+
+                                                 16
+Theorem 7. Suppose in a low-leverage economy, every firm has a constant leverage level 0 < b̄ < 1,
+and b = b̄1F . Then the maximal network amplifier MNA(X) does not depend on the configuration
+of the holding network X.
+
+    Note that in Theorem 7 refers to the MNA(X) and not the bound established in Theorem 6.
+
+5.4.     High-Leverage Economy
+The following result establishes a bound on the minimum achievable MNA for a high-leverage
+economy. The proof can be found in the Appendix A.
+
+Theorem 8. Suppose we are given a high-leverage economy. The minimum value of the maximal
+network amplifier is bounded as follows
+
+                                                             1
+(29)                                    min MNA(X) ≤                .
+                                        X∈X              λmin − 1
+
+    In the rest of this section, we characterize the networks that achieve the upper bound (λmin −1)−1
+in some special cases. In these special cases we show that the bound is achieved by holding networks
+where firms are isolated in the sense that they invest in a diverse set of assets.
+
+5.4.1.    Completely Symmetric Case
+
+In this section, we examine a special case where firms are symmetric and assets are also symmetric.
+Again, our objective is to solve for the optimal network X that minimizes the upper bound in (29).
+The following theorem solves the optimization problem. The proof can be found in the Appendix A.
+
+Theorem 9. Suppose the leverage is b = b̄1F where b̄ > 1, wealth is w = w̄1F , and the market
+capitalization is m = m̄1A . We also assume that |F| = n|A|, where n ∈ N . Then the upper bound
+on (29) is achieved by the holding network
+                                                                           
+                                     1 ... 1 0 ... 0         0   ...    0
+                                                                           
+                             0 . . .         0 1 ... 1      0   ...    0   
+                            ∗
+(30)                      X =                                              ;
+                                                                           
+                             0 . . .         0 0 ... 0 ... ... ...         
+                                                                           
+                                     0 ... 0 0 ... 0         1   ...    1
+
+specifically,
+                                        (
+                                 ∗          1, if (i − 1)n + 1 ≤ h ≤ in,
+(31)                            Xih =
+                                            0, otherwise.
+
+    The holding network X ∗ in (31) has a special structure.In X ∗ , each firm only invests in one
+asset. So the holding network is partitioned into separate components, where each component
+corresponds to a group of firms that invest in a common asset. For high-leverage economy, this
+
+
+                                                    17
+isolated holding network is desirable because it achieves the bound on the MNA. We refer to holding
+networks of the form X ∗ defined in (31) as fully isolated holding networks.
+
+5.4.2.   General Case
+
+In the symmetric case, we were able to show that the fully isolated holding network defined in (31)
+achieves the bound in (29). However, for general parameters D, q, w, and b, it is usually impossible
+to construct a fully isolated holding network. In this section, we construct a network very similar
+to a fully isolated network, and show that this network achieves the upper bound in (29) in an
+appropriately defined asymptotic regime.
+   We define our candidate network by suitably extending the construction for the symmetric
+case. We first describe the extension and then an asymptotic regime where the construction is
+asymptotically feasible and asymptotically optimal for the bound in (29). Let P = (∪i∈A Fi ) ∪ R
+denote any partition of the set of firms F. We assume that for all i = 1, . . . , |A|, all the firms in
+the set Fi invest in asset i, whereas the firms in the set R are allowed to invest in all assets. Let
+mi = Dii qi denote the market capitalization of asset i for all i ∈ A. Let m0i = mi −
+                                                                                                P
+                                                                                                     h∈Fi wh bh ,
+denote the gap between the market capitalization mi of asset i and the part that is covered by firms
+in Fi . We assume that the firms in the set R hold a common portfolio that covers the mismatch
+m0 . Thus, we obtain the holding network
+                                                                                               
+                        1 ... 1 0 ... 0          0      ...   0     αm01    αm01   ...   αm01
+                                                                                               
+                   0 . . .    0 1 ... 1         0      ...   0     αm02    αm02   ...   αm02 
+(32)       X (P) =                                                                             ,
+                                                                                             
+                   0 . . .    0 0 ... 0 ... ... ...                 ...    ...    ...          
+                                                                                               
+                        0 ... 0 0 ... 0          1      ...   1    αm0|A| αm0|A| . . . αm0|A|
+
+where α = 1/1>    0
+             |A| m . Specifically,
+
+                                                 
+                                                 
+                                                 
+                                                 
+                                                  1,         if h ∈ Fi ,
+                                                 
+(33)                                 Xih (P) =     αmi , 0    if h ∈ R,
+                                                 
+                                                 
+                                                 
+                                                 0,
+                                                 
+                                                              otherwise.
+
+It can be easily verified that the construction of X (P) satisfies that Dq = X diag(b)w, and
+1>          >
+ A X (P) = 1F . But whether X (P) ≥ 0 depends on the choice of the partition P. In general,
+X (P) may not be a feasible holding network. In what follows, we show that there exists an
+asymptotic regime in which asymptotically X (P) is a feasible and achieves the bound (29).
+   Consider a setting where the parameters that describe the economy are randomly drawn from
+given distributions. Suppose for each firm h, the leverage and the wealth of the firm (bh , wh ) is an
+i.i.d. random variable drawn from a fixed joint distribution for (bh , wh ) that has finite fourth order
+
+
+
+
+                                                     18
+                      E[w b2 ]
+moments, and γ̄ = E[whh bhh ] > 1. The market capitalization
+                                                    X
+                                       mi = m̄i           wh bh ,   ∀ i ∈ A,
+                                                    h∈F
+
+
+where m̄ ∈ R|A| is a given fixed vector with m̄ ≥ 0, and
+                                                                    P
+                                                                      i∈A m̄i = 1. In the following theorem, we
+will show that the construction of X (P) inspired by the isolated holding network is asymptotically
+feasible and asymptotically achieves the upper bound in (29). The complete proof of Theorem 10
+can be found in Appendix A.
+
+Theorem 10. Let A = |A| and F = |F|. Suppose A is fixed and we let F → +∞. For each fixed
+F , we assume that the parameters (b, h, m) characterizing the economy are generated by the process
+described above. Then there exists a sequence of partitions P (F ) of F such that the sequence of
+holding networks X(P (F ) ) defined by (33) are asymptotically feasible, and achieve the bound (29)
+in the limit, i.e., X(P F ) ∈ X (F ) , for all but finitely many F , almost surely, and λmin (Y (X(P F ))) −
+minX∈X (F ) λmin (Y (X)) →P 0.
+
+Proof Sketch. To prove the theorem, we construct the sequence of partitions P F of F. This theo-
+rem has two parts to prove. The first part is to prove that the sequence of X(P F ) is asymptotically
+feasible. The second part is to prove that the sequence of X(P F ) is asymptotically optimal for the
+bound (29).
+     Let P F = {Fi }i∈A + R. denote the partition for F. IOnly the cardinality |Fi | of Fi matters for
+the proof, therefore we first select the cardinality of Fi for each i ∈ A.
+                                                                         1
+(34)                             |Fi | = max{dm̄i F e − 1 − b(m̄i F ) 2 + c, 0}.
+
+where  ∈ (0, 21 ) is a small number that is arbitrarily chosen and fixed. It is clear that |Fi | < m̄i F ,
+       i∈A |Fi | ≤ F . For each i ∈ A, we define
+     P
+so
+                                                  Pi−1                       Pi
+                           Fi = {h ∈ F :            j=1 |Fj | + 1 ≤ h ≤        j=1 |Fj |},
+(35)
+                            R = F\            i∈A Fi .
+                                          S
+
+
+Now based on the partition P F , we can construct X(P F ) according to equation (33). With this
+particular construction, we show that |Fi | → m̄i F , and |R|
+                                                           F → 0. The rest of proof follows from
+these two facts, and the finiteness of the moments of the joint distribution of (bh , wh ) technical
+derivation, we can prove the theorem. More details can be found in the Appendix A.                           
+
+     Recall that all the firms in the set Fi invest all their leveraged wealth into asset i. The firms in
+the set R spread their leveraged wealth across all assets according to (35). We show that |R|
+                                                                                           F → 0.
+Therefore, the network constructed in (34) becomes asymptotically a fully isolated holding network.
+This indicates that an asymptotically isolated holding network achieves the bound (29) for the
+general case.
+
+
+                                                          19
+6.     Conclusion: Diversification versus Diversity
+In this work we propose a model for asset based risk contagion. In this model, the risk contagion
+occurs via endogenous price movements – firms trade in reaction to changes to exogenous risk
+factors, these trades lead to an imbalance in the demand and supply that leads to change in prices,
+that then feed back into the decisions of the firms. This process continues until prices converge to
+a new equilibrium. We show that the change in price due to the external shocks to risk factors can
+be decomposed into direct effects that capture the immediate impact of the shock, and network
+effects that capture the subsequent amplification of due to network interactions. We define the
+network amplifier as the worst case amplification of direct effects by the network. In the rest of the
+paper is devoted to designing asset-firm network that attempt to minimize this network amplifier.
+We identify two different economies based on the systemic leverage. We show that the desirable
+asset-firm networks in the two cases demonstrate very different features. In low-leverage economies,
+the desirable network is given by a mutual fund economy where every firm invests in a common
+market portfolio. This structure of network agrees with the conventional diversification argument
+in risk management. The common market portfolio leads to risk pooling. However, for the high-
+leverage case, the desirable network is an isolated holding network where firms are partitioned into
+groups, and each group invests all of their leveraged wealth into only asset. This network attempts
+to reduce risk contagion by limiting the contagion to a given pool.
+     From the regulator’s perspective, it is critical to determine whether the current state of the
+economy has high or low systemic leverage, since in the desirable holding networks from the per-
+spective of managing systemic risk demonstrate completely different and even opposite features.
+We show that the state of the economy is determined by the systemic leverage γ that can be com-
+puted by only monitoring wealth and leverage of all the firms – the detailed knowledge portfolio
+positions of each firm are not needed for this computation. If the systemic leverage is high, the
+regulator can then proceed to incentivize a diversity of assets or a reduction in systemic leverage.
+
+References
+D. Acemoglu, A. Ozdaglar, and A. Tahbaz-Salehi. Systemic risk and stability in financial networks. Technical
+ report, National Bureau of Economic Research, 2013.
+F. Allen and D. Gale. Financial contagion. Journal of Political Economy, 108(1):1–33, 2000.
+H. Amini, D. Filipovic, and A. Minca. Systemic risk with central counterparty clearing. Technical report,
+ Swiss Finance Institute, 2013.
+J. Y. Campbell and L. M. Viceira. Strategic Asset Allocation: Portfolio Choice for Long-Term Investors.
+  Oxford University Press, 2002.
+A. Capooni and M. Larsson. Price contagion through balance sheet linkages. Working paper, 2014.
+N. Chen, X. Liu, and D. Yao. Interconnected balance sheets, market liquidity and the amplification effect
+ in a financial network. Working paper, June 2014.
+R. Cifuentes, G. Ferrucci, and H. S. Shin. Liquidity risk and contagion. Journal of the European Economic
+ Association, 3(2-3):556–566, 2005.
+
+
+                                                    20
+L. Eisenberg and T. H. Noe. Systemic risk in financial systems. Management Science, 47(2):236–249,
+  February 2001.
+
+M. Elliott, B. Golub, and M. O. Jackson. Financial networks and contagion. Working paper, 2013.
+
+P. Gai and S. Kapadia. Contagion in financial networks. Proceedings of the Royal Society A: Mathematical,
+  Physical and Engineering Science, page rspa20090410, 2010.
+
+P. Glasserman and H. P. Young. How likely is contagion in financial networks?                              Journal of Banking &
+  Finance, 2014.
+
+R. Greenwood, A. Landier, and D. Thesmar. Vulnerable banks. Technical report, National Bureau of
+ Economic Research, 2012.
+
+R. A. Horn and C. R. Johnson. Matrix Analysis. Cambridge University Press, 2012.
+
+L. C. G. Rogers and L. A. M. Veraart. Failure and rescue in an interbank network. Management Science,
+  59(4):882–898, 2013.
+
+W. Wagner. Systemic liquidation risk and the diversity–diversification trade-off. The Journal of Finance,
+ 66(4):1141–1175, 2011.
+
+
+
+A.     Proofs
+Theorem 1. Suppose we are given initial endowments (Θ, θ0 ) and the risk factor x. For a vector of
+posted asset prices q, there exists an equilibrium with prices q if and only if q satisfies the following
+market clearing condition:
+                                                                                       
+(36)                                  Dq = Π(q, θ0 + Θ> q, x) θ0 + Θ> q .
+
+Proof. Suppose q satisfies the market clearing condition in equation (6). We take
+                                                                  !                           !
+                                                        >
+                                X                                               X
+                 θ̂h0 =    1−                   0
+                                      Πih (q, θ + Θ q, x)             θh0 +           Θih qi ,    ∀ h ∈ F,
+                                i∈A                                             i∈A
+
+and                                                                             
+                          1
+                             Πih (q, θ0 + Θ> q, x) θh0 +
+                                                                   X
+                Θ̂ih =                                        Θjh qj  ,                 ∀ i ∈ A ∀ h ∈ F.
+                          qi                              j∈A
+
+Now, for any h ∈ F,
+                              X                                         
+                                      Θ̂ih − Θih qi + θ̂h0 − θh0
+                              i∈A
+                              X                 X           X                  X
+                          =         Πih θh0 +       Πih           Θjh qj −           Θih qi
+                              i∈A               i∈A!        j∈A                i∈A!
+                                         X                             X              X
+                              + 1−             Πih θh0 + 1 −                   Πih          Θjh qj − θh0
+                                         i∈A                           i∈A            j∈A
+                          = 0.
+
+
+
+                                                             21
+So the budget balance in equation (3) holds. According to the market clearing condition in equa-
+tion (6), for each i ∈ A we have
+                                                                              
+                           1 X
+                                  Πih (q, θ0 + Θ> q, x) θh0 +
+                                                               X              X
+                     Dii =                                         Θjh qj  =     Θ̂ih .
+                           qi h∈F                              j∈A            h∈F
+
+
+So the share balance in equation (4) holds. By using the proved result of budget balance in
+equation (3), for each i ∈ A and each h ∈ F, we can show that
+                                                                                                  
+             1
+       Θ̂ih = Πih (q, θ0 + Θ> q, x) θh0 +     Θjh qj  = Πih (q, θ0 + Θ> q, x) θ̂h0 +
+                                           X                                            X
+                                                                                            Θ̂jh qj  .
+             qi                            j∈A                                          j∈A
+
+
+So the portfolio match condition in equation (5) holds. Therefore (q, Θ̂, θ̂0 ) established an equilib-
+rium.
+   Now we suppose that there exists an equilibrium with prices q. Namely there exists a matrix
+Θ̂ ∈ R|A|×|F | and a vector θ̂0 ∈ R|F | such that (q, Θ̂, θ̂0 ) establishes an equilibrium. For each i ∈ A,
+                                      X
+                         Dii qi =          Θ̂ih qi
+                                     h∈F                                              
+
+                                           Πih (q, θ0 + Θ> q, x) θ̂h0 +
+                                      X                                    X
+                                 =                                               Θ̂jh qj 
+                                     h∈F                                  j∈A         
+
+                                           Πih (q, θ0 + Θ> q, x) θh0 +
+                                      X                                    X
+                                 =                                               Θjh qj  .
+                                     h∈F                                   j∈A
+
+
+The first equality is because of the share balance condition in equation (4). The second equality
+is due to the portfolio match condition in equation (5). The last equality is because of the budget
+balance condition in equation (3). Therefore, the market clearing condition is proved.                    
+
+Theorem 2. Suppose (q, Θ, θ0 ) is a given equilibrium, and the risk factor is x0 . Assume that
+Π(q(x), w(θ0 (x), q(x)), x) is a continuously differentiableh function of q, w, and x,i and θ0 (x) is a
+continuously differentiable function of x. If the matrix I − (Π + Ω) Θ̄> − HD−1 is invertible at
+x = x0 , then there exists a neighborhood N (x0 ) of x0 and a unique price function q(x) on N (x0 )
+such that for all x ∈ N (x0 ), q(x) satisfies the market clearing condition,
+                                                                                            
+(37)                    Dq(x) = Π(q(x), w(θ0 (x), q(x)), x) θ0 (x) + Θ> q(x) ,
+
+and we have that
+                                                                "                                #
+                       dq  h                       i−1         dθ0 ∂Π
+(38)                 D    = I − (Π + Ω) Θ̄> − HD−1     (Π + Ω)    +    w .
+                       dx                                      dx   ∂x
+
+Proof. Equation (37) characterizes the relation between q and x. Since Π(q(x), w(θ0 (x), q(x)), x)
+
+
+
+                                                       22
+is a continuously differentiable function of q, w, and x, and θ0 (x) is a continuously differentiable
+function of x, we can apply implicit function theorem to equation (37). By differentiating all the
+terms w.r.t. x, we can investigate price sensitivity with respect to shocks on x.
+                                                          
+                                              dθ0   > dq                  dq
+(39)                                  Π       dx + Θ dx        + dΠ
+                                                                 dx w − D dx           = 0.
+
+     For each asset i, we can write out an element-wise equation for equation (39).
+(40)                                          
+ "             #                                                                                          !
+         dθ0                dq            ∂Πih         X ∂Πih dqj
+                                                              ∂Πih                              dq  dθ0
+                                                                                                                 h          i
+                   + ΠΘ>                                                                   Θ>                            dq
+                                  X
+     Π                          +    wh       +            +                                      +          =       D dx       ,
+         dx    i
+                            dx i h∈F       ∂x    j∈A
+                                                     ∂qj dx   ∂wh                               dx   dx                       i
+
+
+
+where ∂Π     |A|×|F | is the portfolio sensitivity w.r.t. to x when asset prices q and w are fixed.
+      ∂x ∈ R
+∂Πih
+ ∂qj     ∈ R characterizes portfolio sensitivity w.r.t. prices q, and ∂Π
+                                                                      ∂wh ∈ R characterizes portfolio
+                                                                        ih
+
+
+sensitivity w.r.t. wealth w.
+     By definition, the elements of H and Ω we identify that
+                                                               X ∂Πih
+(41)                              Hij = [(Gi w)> ]j =                      wh ,       ∀ i, j ∈ A.
+                                                           h∈F
+                                                                     ∂qj
+
+
+
+                                                  ∂Πih
+(42)                                      Ωih =        wh ,      ∀ i ∈ A ∀ h ∈ F.
+                                                  ∂wh
+
+     Writing equation (40) in a matrix form and re-arranging terms, we obtain the following equa-
+tions.
+                        0                                                         0
+                    Π dθ     > dq  ∂Π       dq       dq
+                                               + ΩΘ> dx + Ωidθ                            dq
+                      dx + ΠΘ dx + ∂x w
+                                      h
+                                        + H dx              dx                        = D dx
+                                                              dq                                     0
+(43)                                           D − (Π + Ω) Θ> − H                     = (Π + Ω) dθ   ∂Π
+                                                                                                dx + ∂x w
+                                   h                       i dx                                      0
+                                                              dq
+                                     I − (Π + Ω) Θ̄> − HD−1 D dx                      = (Π + Ω) dθ   ∂Π
+                                                                                                dx + ∂x w.
+
+
+     Forh the last equality, we let iΘ̄ = D−1 Θ ∈ R|A|×|A| denote the normalized initial portfolios.
+                                                            dq
+When I − (Π + Ω) Θ̄> − HD−1 is invertible, we can solve for dx in equation (43), the result of
+the theorem follows.                                                                                                              
+
+Theorem 3. Suppose (q, Θ, θ0 ) is a given equilibrium, with the risk factor x = x0 . Assume that
+the conditions of Theorem 2 hold, and H = 0 and Ω = 0. Suppose the initial endowment is in
+equilibrium and satisfies equation (20), then we have the following results.
+
+  (i)
+                                  ΠΘ̄> = X diag(b) diag(w) diag(b)X > M −1 , Y (X),
+
+          where M = D diag(q) is a diagonal matrix, where the diagonal entries are the total market
+          capitalization of each asset.
+
+
+                                                                23
+ (ii) The eigenvalues of Y (X) are real and non-negative.
+
+(iii) The maximal network amplifier is given by
+
+           (44)                                   MNA = max |1 − λi (Y (X))|−1 ,
+                                                             1≤i≤|A|
+
+
+           where each λi is the i-th eigenvalue of the matrix.
+
+Proof. Each element of ΠΘ̄> is
+                                           |F |                             |F |
+                                                        wh Πjh      1 X
+                             (ΠΘ̄> )ij =
+                                           X
+                                                  Πih          =            Πih Πjh wh .   ∀i∀h
+                                           h=1
+                                                        qj Djj   qj Djj h=1
+
+Now we can re-write ΠΘ̄> as
+
+(45)                  ΠΘ̄> = Π diag(w)Π> M −1 = X diag(b) diag(w) diag(b)X > M −1 = Y (X).,
+
+   Since N = X diag(b) diag(w) diag(b)X > is a positive semidefinite matrix, so it has real non-
+negative eigenvalues. We note that M −1 = D−1 diag(q)−1 is a positive diagonal matrix, L =
+       1          1
+M − 2 N M − 2 is also a positive semidefinite matrix, so it also has real non-negative eigenvalues.
+                         1      1
+Since ΠΘ̄> = M 2 LM − 2 is similar to L, ΠΘ̄> = Y (X) has real non-negative eigenvalues.
+   Therefore, the maximal network amplifier is simplified to equation (21).                       
+
+Theorem 4.
+
+(46)                                                       λmin ≤ λmax .
+
+Proof. We define
+                                                                       wh b2h
+                                                               P
+                                                          γ = Ph∈F            .
+                                                                   h∈F wh bh
+
+To prove this theorem, we need to establish several facts.
+
+                                                             λmax = γ,
+
+and
+                                                             λmin ≤ γ.
+
+   First, for λmax , we can show that the optimization program in equation (24) has an optimal
+solution X ∗ = v1 Dq1>
+                     F for equation (24) such that
+
+
+                                                   λmax = λmax (Y (X ∗ )) = γ
+
+and
+                                                         Y (X ∗ )Dq = γDq.
+
+
+                                                                   24
+Namely, the corresponding eigenvector is Dq. To obtain this result, we re-write the original pro-
+gram (24) as
+
+               minimize                                                 t
+               X∈R|A|×|F |
+
+               subject to tIA − X diag(b) diag(w) diag(b)X > M −1  0,
+(47)                                                                Dq = X diag(b)w,
+                                                               1>      >
+                                                                A X = 1F ,
+
+                                                                    X ≥ 0.
+
+   This program is equivalent to the following semidefinite program by using Schur complement.
+
+                 minimize                                           t
+                 X∈R|A|×|F |
+                                                                1
+                                                 diag(b)X > M − 2
+                                                                    !
+                                 diag(w)−1
+                subject to         1                                         0,
+                               M − 2 X diag(b)         tIA
+(48)
+                                                               Dq = X diag(b)w,
+                                                             1>      >
+                                                              A X = 1F ,
+
+                                                                X ≥ 0.
+
+Take X = v1 Dq1>
+               F and t = γ. It is not hard to show that (X, t) is feasible in program (48). Now,
+we want to prove that (X, t) = ( v1 Dq, γ) is indeed the optimal solution for program (48). To prove
+it, we notice that the constraint X ≥ 0 is not binding at (X, t) = ( v1 Dq, γ). We construct the
+following program that modifies program (48) by removing the constraint X ≥ 0.
+
+
+                 minimize                                           t
+                 X∈R|A|×|F |
+                                                                1
+                                                 diag(b)X > M − 2
+                                                                    !
+                                 diag(w)−1
+(49)            subject to         1                                         0,
+                               M − 2 X diag(b)         tIA
+                                                               Dq = X diag(b)w,
+                                                             1>      >
+                                                              A X = 1F .
+
+
+   The optimal value of the new program (49) is no greater than optimal value of the new pro-
+gram (48). We want to prove that (X, t) = ( v1 Dq, γ) is the optimal solution for program (49). The
+
+
+
+
+                                                  25
+dual program for the primal program (49) is the following.
+
+                maximize −µ>       >
+                           A Dq − µF b − tr(W
+                                              −1
+                                                 ZF F )
+                 Z, µA , µF
+                                                                       !
+                                                  ZF F          ZF A
+                subject to                Z=                                 0,
+                                                  ZF>A ZAA
+(50)                                                     tr(ZAA ) = 1,
+                                                                       1
+                                                      2ZF A M − 2           = wµ>       >
+                                                                                A + µF 1A ,
+
+                                                                       Z    ∈ R(|F |+|A|)×(|F |+|A|) ,
+                                                                   µA       ∈ R|A| , µF ∈ R|F | .
+
+Take µA = 0, µF = − w2> b W b and Z = uu> , where u> = (u>    >
+                                                         F , uA ),
+
+                                                            1
+                                              uF = − √            W b,
+                                                         w> b
+
+and
+                                               1         1
+                                        uA = √    diag(M 2 ).
+                                                >
+                                              w b
+Notice that Z is a symmetric rank-one matrix. So Z is positive-semidefinite. Also,
+
+                              ZF F = uF u>
+                                         F,     ZF A = uF u>
+                                                           A,              ZAA = uA u>
+                                                                                     A.
+
+
+We can compute that
+                                                        1 >
+                                        tr(ZAA ) =          d q = 1,
+                                                       w> b
+and
+                                 1                1          2
+                     2ZF A M − 2 = 2uF u>
+                                        AM
+                                           −2
+                                              =−                 W b1>     >       >
+                                                                     A = wµA + µF 1A .
+                                                            w> b
+So (µA , µF , Z) is a feasible solution for the dual program (50). The objective value is
+
+                                                                   2            1
+                  −µ>       >
+                    A Dq − µF b − tr(W
+                                       −1
+                                          ZF F ) = b>                  W b − b> > W b = γ.
+                                                                  w> b         w b
+
+So far, we have demonstrated that there exists a dual feasible solution for the dual program (50),
+such that the dual objective value is also γ. (X, t) = ( v1 Dq, γ) is indeed the optimal solution for
+program (49). Therefore, it is also the optimal solution for program (48).
+   Now we prove the other fact, λmin ≤ γ.
+   Let R = diag(b) diag(w) diag(b).           Take T = M −1/2 XRX > M −1/2 .                  Since T is similar to
+
+
+
+
+                                                       26
+XRX > M −1 , they have the same eigenvalues. We re-write the original program (25) as
+
+                                        maximize λmin (T )
+                                        X∈R|A|×|F |
+
+                                       subject to              Dq = X diag(b)w,
+(51)
+                                                            1>      >
+                                                             A X = 1F ,
+
+                                                               X ≥ 0.
+
+                                                                            −1/2                               −1/2
+   Recall v = 1> Dq = w> b. Notice that T =                             1
+                                                                        vM           X       1
+                                                                                             vR       X>       1
+                                                                                                               vM           . Let e =
+            1/2
+diag( v1 M          ). According to the constraints on X in program (51), we can show that T  0,
+T ≥ 0, and
+                                                      1                          1
+                                                                                  
+                                  >
+                                 e    T e = 1>
+                                             AX         R X > 1A = 1>
+                                                                    F              R 1F = γ.
+                                                      v                          v
+So we can construct the following program as a relaxed version of program (51) .
+
+                                              maximize λmin (T )
+                                              X∈R|A|×|F |
+
+                                             subject to          e> T e = γ,
+(52)
+                                                                    T     0,
+                                                                    T    ≥ 0.
+
+Program (52) is equivalent to the following.
+
+                                               maximize             t
+                                               X∈R|A|×|F |
+
+                                              subject to T − tI  0,
+(53)                                                            e> T e = γ,
+                                                                    T     0,
+                                                                    T    ≥ 0.
+
+The dual of the program (53) is the following.
+
+                                            minimize                βγ
+                                        β∈R;S1 ,S2 ∈R|A|×|A|
+
+                                               subject to       T r(S1 ) = 1,
+(54)
+                                                                S1 + S2 ≤ βe> e,
+                                                                S1 , S2  0.
+
+One observation is that β = 1, S1 = ee> , and S2 = 0 is dual feasible for program (54), since
+                       Dii qi
+T r(ee> ) =
+              P
+                i∈A     v       = 1. Then we know that the optimal value of program (54) is no greater
+than γ. Since program (54) is a relaxation of program (51), λmin ≤ γ. Now the result of this
+
+                                                               27
+theorem follows immediately.
+                                                                                                    
+
+Theorem 5. In any economy,
+
+(55)                                         λmax = γ.
+
+Proof. This result follows immediately from the proof of Theorem 4.                                 
+
+Theorem 6. Suppose we are given a low-leverage economy. Then
+
+                                                               1
+(56)                                 min MNA(X) ≤                   ,
+                                     X∈X                   1 − λmax
+
+and the upper bound is achieved by the mutual-fund economy
+
+                                                   Dq >
+                                           X∗ ,         1F ,
+                                                  1>
+                                                   A Dq
+
+
+where each firm invests in the market portfolio 1>DqDq where assets are held in proportion to the
+                                                       A
+market capitalization of assets.
+
+Proof. First, for a low-leverage economy, λmax < 1 by definition. There exists a feasible holding
+network X such that λmax (Y (X))<1. According to equation (23), we can establish the upper
+bound in the inequality (56). The result that the upper bound is achieved by the mutual fund
+economy follows immediately from the proof for Theorem 4.                                           
+
+Theorem 7. Suppose in a low-leverage economy, every firm has a constant leverage level 0 < b̄ < 1,
+and b = b̄1F . Then the maximal network amplifier MNA(X) does not depend on the configuration
+of the holding network X.
+
+Proof. When every firm has a constant leverage level 0 < b̄ < 1, γ = b̄ < 1. So this is a low-leverage
+case. We observe that for any feasible holding network X ∈ X ,
+
+                   ΠΘ̄> Dq = X diag(b) diag(w) diag(b)X > D−1 diag(q)−1 Dq
+                               = X diag(b) diag(w) diag(b)X > 1A
+                               = X diag(b) diag(w) diag(b)1F
+                               = b̄X diag(b) diag(w)1F
+                               = b̄X diag(b)w
+                               = b̄Dq.
+
+This proves that for any feasible holding network X ∈ X , b̄ is always an eigenvalue of the matrix
+Y (X) = X diag(b) diag(w) diag(b)X > M −1 . The corresponding eigenvector is Dq.
+   Since X is a matrix with non-negative components, Y (X) is a matrix with non-negative com-
+ponents. Also, Dq is an eigenvector with strictly positive components. By Corollary 8.1.30 in Horn
+
+                                                  28
+and Johnson (2012), the eigenvalue associated with Dq must be the spectral radius of Y (X). So we
+can show that for any feasible holding network X ∈ X , b̄ is always the largest eigenvalue of Y (X).
+Since b̄ < 1, the maximal network amplifier is always
+
+                                                                   1
+                                               MNA(X) =                 .
+                                                                 1 − b̄
+
+                                                                                                  
+
+Theorem 8. Suppose we are given a high-leverage economy. The minimum value of the maximal
+network amplifier is bounded as follows
+
+                                                                      1
+(57)                                     min MNA(X) ≤                       .
+                                         X∈X                     λmin − 1
+
+Proof. For a high-leverage economy, λmin > 1 by definition. There exists a feasible holding network
+X such that λmin (Y (X))>1. According to equation (23), we can establish the upper bound in the
+inequality (57).                                                                                  
+
+Theorem 9. Suppose the leverage is b = b̄1F where b̄ > 1, wealth is w = w̄1F , and the market
+capitalization is m = m̄1A . We also assume that |F| = n|A|, where n ∈ N . Then the upper bound
+on (29) is achieved by the holding network
+                                                                                     
+                                    1 ... 1 0 ... 0                    0    ...   0
+                                                                                     
+                                 0 . . .         0 1 ... 1            0    ...   0   
+(58)                        X∗ = 
+                                                                                     
+                                                                                      
+                                 0 . . .         0 0 ... 0 ... ... ...               
+                                                                                     
+                                    0 ... 0 0 ... 0                    1    ...   1
+
+Specifically,
+                                          (
+                                 ∗            1, if (i − 1)n + 1 ≤ h ≤ in,
+(59)                            Xih =
+                                              0, otherwise.
+
+Proof. First, X ∗ is a feasible solution for program (25). According to the definition of X ∗ , we
+obtain that
+                           Y (X ∗ ) = X ∗ diag(b) diag(w) diag(b)X ∗> M −1
+                                       = b̄ w̄m̄b̄ |F |
+                                                   |A| IA
+                                       = b̄IA .
+
+The last equality is because of the fact that the total market capitalization m̄|A| equals the total
+wealth invested in risky assets w̄b̄|F|. All eigenvalues of Y (X ∗ ) are b̄.
+
+                                               λmin (Y (X ∗ )) = b̄.
+
+In this case, MNA(X ∗ ) = b̄−1
+                            1
+                               .
+
+
+                                                            29
+     We observe that λmin ≥ λmin (Y (X ∗ )) = b̄ > 1, so this is a high-leverage economy. We notice
+that γ = b̄ for this symmetric case. According to the proof of Theorem 4, we immediately obtain
+that λmin ≤ γ = b̄. Therefore, λmin = b̄, and the upper bound on (29) is achieved by the holding
+network X ∗ .                                                                                             
+
+Theorem 10. Let A = |A| and F = |F|. Suppose A is fixed and we let F → +∞. For each fixed
+F , we assume that the parameters (b, h, m) characterizing the economy are generated by the process
+described above. Then there exists a sequence of partitions P (F ) of F such that the sequence of
+holding networks X(P (F ) ) defined by (33) are asymptotically feasible, and achieve the bound (29)
+in the limit, i.e., X(P F ) ∈ X (F ) , for all but finitely many F , almost surely, and λmin (Y (X(P F ))) −
+minX∈X (F ) λmin (Y (X)) →P 0.
+
+Proof. To prove the theorem, we will construct the sequence of partitions P F of F. This theorem
+has two parts to prove. The first part is to prove that the sequence of X(P F ) asymptotically
+belongs to feasible holding networks X (F ) . The second part is to prove that the sequence of X(P F )
+asymptotically produces the optimal solution for equation (25).
+     For a given F , we construct a partition P F of F. The partition consists of non-intersecting
+subsets of F specified by P F = {Fi }i∈A + R. Here Fi ⊆ F denotes firms which invest in each asset
+i, and R ⊆ F denotes the remaining firms. In this construction, only the cardinality |Fi | of Fi
+matters for this proof. So we first decide the cardinality of Fi for each i ∈ A.
+                                                                         1
+(60)                           |Fi | = max{dm̄i F e − 1 − b(m̄i F ) 2 + c, 0}.
+
+where  ∈ (0, 21 ) is a small number that is arbitrarily chosen and fixed. It is clear that |Fi | < m̄i F ,
+       i∈A |Fi | ≤ F . For each i ∈ A, we define
+     P
+so
+
+                                               i−1
+                                               X                         i
+                                                                         X
+                               Fi = {h ∈ F :         |Fj | + 1 ≤ h ≤           |Fj |}.
+                                               j=1                       j=1
+
+                                                            [
+                                             R=F\                 Fi .
+                                                            i∈A
+
+Now based on the partition P F , we can construct X(P F ) according to equation (32). To prove the
+asymptotic feasibility of X(P F ), we introduce some notations. For a given F , let EF denotes the
+event that X(P F ) ≥ 0.
+
+
+                      P r (EF ) = 1 − P r ∪i∈A {m0i < 0} ≥ 1 −                 P r m0i < 0 .
+                                                                        X                
+
+                                                                         i∈A
+
+In the above equation, the first equality is because the only possibility of X(P F ) has negative
+elements is from events {m0i < 0}. The inequality is because of the relaxation of the union of
+
+
+
+
+                                                       30
+events. We can bound P r (m0i < 0). For each i ∈ A, define
+                                                X                          X
+                                      Zi =                  bh wh − m̄i            bh wh .
+                                                h∈Fi                      h∈F
+
+
+The mean of Zi is
+                                            µZi = (|Fi | − m̄i F ) b̄w̄.
+
+Since |Fi | < m̄i F , µZi < 0. The variance of Zi is
+                                                                         
+                                         σZ2 i = |Fi | + m̄2i F σb2h wh .
+
+For P r (m0i < 0) we have
+
+                                                                                                         |µZi |            σZ2 i
+                                                                                                                     
+            m0i < 0 = P r (Zi > 0) = P r (Zi − µZi > −µZi ) ≤ P r
+                   
+       Pr                                                                                  |Zi − µZi | >        σZi       ≤ 2 .
+                                                                                                          σZi              µZi
+
+The first inequality is because µZi < 0 and we relax the one-side condition to a two-side condition.
+The second inequality is due to Chebyshev’s inequality. As F → +∞,
+
+                                                            (|Fi |+m̄2i F ) σ 2
+                         σZ2 i     |Fi | + m̄2i F σb2h wh
+                                                 
+                                                                    F            bh wh
+                          2    =                 2  2   2
+                                                          =                2 2 2 → 0.
+                         µZi     (|Fi | − m̄i F ) b̄ w̄      |F i |− m̄ i F    b̄ w̄
+                                                                              F 1/2
+
+The above convergence is due to the following two observations.
+
+                                            |Fi | + m̄2i F
+                                                                
+(61)                                                       → m̄i + m̄2i .
+                                                  F
+
+
+
+                                   |Fi | − m̄i F                     1
+(62)                                        1           → (m̄i ) 2 + (F ) → +∞.
+                                        F   2
+
+
+To show the above results, we first notice that in equation (60), the definition of |Fi | provides the
+following facts.
+
+                                      dm̄i F e − 1          1
+(63)                                               ∈ [1 −       , 1) → 1.
+                                         m̄i F            m̄i F
+
+
+                                        1                            1
+                               b(m̄i F ) 2 + c   b(m̄i F ) 2 + c     m̄i
+(64)                                            =           1               1    → 0.
+                                     F             (m̄i F ) 2 +
+                                                                   (m̄i F ) 2 −
+
+
+                                   dm̄i F e − 1 − m̄i F                       1
+(65)                                                1               ∈ [−       1   , 0) → 0.
+                                                F   2                      F2
+
+                                                                31
+                               1                        1
+                  b(m̄i F ) 2 + c         b(m̄i F ) 2 + c            1                          1
+(66)                       1           =                1       (m̄i ) 2 + (F ) → (m̄i ) 2 + (F ) → +∞.
+                                                          +
+                       F   2                (m̄i F )    2
+
+
+
+By equation (63) and equation (64), we obtain that
+                                                                                 1
+                                            dm̄i F e − 1 − b(m̄i F ) 2 + c
+                                                                            → m̄i .
+                                                         F
+
+Then
+
+                                                                |Fi |
+(67)                                                                  → m̄i ,
+                                                                 F
+
+and equation (61) immediately follows. By equation (65) and equation (66), we obtain that
+                                                                     1
+                       dm̄i F e − 1 − m̄i F − b(m̄i F ) 2 + c                              1
+                                                   1                             → (m̄i ) 2 + (F ) → +∞.
+                                               F   2
+
+
+Then equation (62) follows. Now we have proved equation (61) and equation (62).
+   Then P r (m0i < 0) → 0, and hence P r (EF ) → 1. By using the second Borel-Cantelli lemma,
+we obtain that                                                                
+                                                       P r lim sup EF                = 1.
+                                                                F →∞
+
+Namely, X(P F ) ≥ 0 for all but finitely many F , as F → +∞. Additionally, equation (32) provides
+that X(P F ) always satisfy all other constraints apart from X(P F ) ≥ 0 in the definition (8) of
+the feasible holding networks X (F ) . Therefore X(P F ) asymptotically belongs to feasible holding
+networks X (F ) almost surely.
+   Now we prove that the sequence of X(P F ) asymptotically produces the optimal solution for
+equation (25) almost surely. According to equation (32), we can calculate Y (X(P F )).
+
+
+
+        Y (X(P F )) = X(P F ) diag(b) diag(w) diag(b)X(P F )> M −1 = A(X(P F )) + B(X(P F )),
+
+where                                                                                                                  
+                                     1 P
+                                             wh b2h                        0                ...             0
+                                    m1 h∈F1                     1 P         2
+                                                                                                                        
+                                              0                     h∈F2 wh bh              ...             0
+                                                                                                                       
+                                                                 m2
+             A(X(P F )) =                                                                                              ,
+                                                                                                                       
+                          
+                                            ...                           ...              ...             ...         
+                                                                                                                        
+                                                                                                       1 P          2
+                                              0                            0                ...       m|A| h∈F2 wh bh
+
+
+
+
+                                                                    32
+                         α2      0  0              α2     0  0              α2     0  0
+                                                                                               
+                             |R|m1 m1              m2 |R|m1 m2       ...    m2 |R|m1 m|A| 
+                        m21
+                        α |R|m0 m0                α2     0  0              α2     0  0
+                                                   m2 |R|m2 m2       ...    m2 |R|m2 m|A| 
+                                                                                          
+                                 2 1
+       B(X(P F )) =                                                                             = α2 |R|m0 m0> M −1 .
+                        m1
+                       
+                               ...                    ...           ...             ...        
+                                                                                                
+                           α2     0    0        α2     0    0               α2     0    0
+                           m1 |R|m|A| m1        m2 |R|m|A| m2        ...    m2 |R|m|A| m|A|
+
+In the above formulation, matrix A(X(P F )) characterizes the asset-to-asset impact generated by
+∪i∈A Fi . Meanwhile, matrix B(X(P F )) characterizes the asset-to-asset impact generated by the
+remaining firms R. For each asset i ∈ A,
+                                                                            P
+                                                                              h∈Fi
+                                                                                     wh b2h
+                                                       P            2
+                                                           h∈Fi wh bh            |Fi |      |Fi |
+(68)                            Aii (X(P F )) =                         = P
+                                                              mi                h∈F
+                                                                                    w  h bh m̄i F
+                                                                                  F
+
+As F → +∞, |Fi | → +∞. Recall equation (67),
+
+                                                             |Fi |
+                                                                   → 1.
+                                                             m̄i F
+
+In our construction, each bh and wh are in fact indexed by F implicitly. For a given F , each bh
+and wh are drawn from the given distribution for h = 1 . . . F . For different F , bh and wh are a
+different set of realizations of the same i.i.d. random variables. So we identify a triangular array
+of i.i.d. random quantities. We can apply the weak law of large numbers for triangular arrays. So
+the other components of equation (68) converge.
+                                      P        2
+                                      h∈Fi wh bh
+                                                       → E[wh b2h ],       in probability.
+                                           |Fi |
+                                      P
+                                          h∈F wh bh
+                                                       → E[wh bh ],        in probability.
+                                            F
+Therefore, as F → +∞,
+
+(69)                                      Aii (X(P F )) → γ̄,        in probability.
+
+For every asset i and j,
+
+                                                α2     0  0   |R|
+(70)                       Bij (X(P F )) =         |R|mi mj ≤     → 0,               in probability.
+                                                mj            mj
+                                                                                                                    0     0
+    In the above expression, the inequality is due to the fact that as F → +∞, α2 mi mj =
+    0        0
+  mi       mj                                          0
+1>   m 0 1>   m0
+                   ≤ 1 almost surely since mi ≥ 0 almost surely for any i. In addition, the state-
+ |A|      |A|
+
+ment |R|
+     mj →P 0 in equation (70) can be proved by the weak law of large numbers for triangular
+
+
+
+
+                                                                33
+arrays.
+                                                                       
+       |R|   F−     k∈A |Fk |
+                  P
+                                          1                   X                   1
+           =                          P           → 1 −             m̄k                  → 0,   in probability.
+       mj          F            m̄j        w b
+                                        h∈F h h
+                                                              k∈A
+                                                                             m̄j E[wh bh ]
+                                         F
+
+   Therefore
+                                        B(X(P F )) → 0,         in probability.
+
+We have obtained that
+
+                   Y (X(P F )) = A(X(P F )) + B(X(P F )) → γ̄I,                    in probability.
+
+We conclude that asymptotically the dominant term is A(X(P F )), i.e., the asset-to-asset impact
+generated by ∪i∈A Fi . The other contributing term B(X(P F )) that characterizes the asset-to-asset
+impact generated by the remaining firms R vanishes as B(X(P F )) → 0.
+   Since eigenvalues are continuous functions of matrix elements, according to the continuous
+mapping theorem, it follows that
+
+                                λi (Y (X(P F ))) → γ̄,        in probability,        ∀ i.
+
+We immediately know that
+
+(71)                             λmin (Y (X(P F ))) → γ̄,            in probability.
+
+Also, we notice when F → +∞,
+                                            P
+                               P        2       w b2
+                                             h∈F h h
+                                    w  b
+                                      h h
+(72)                     γ F = Ph∈F       = P F      → γ̄,                     in probability.
+                                      h∈F wh bh       h∈F
+                                                             wh bh
+                                                         F
+
+We recall from the proof of Theorem 4 that for any given F and generated wealth w and leverage
+b of firms, the following inequalities always hold.
+
+(73)                    λmin (X(P F ))1{X(P F )∈X (F ) } ≤ max λmin (Y (X)) ≤ γ F .
+                                                                X∈X (F )
+
+
+The first inequality is because when X(P F ) ∈ X (F ) , the feasible solution doesn’t exceed the optimal
+solution, and the optimal solution is non-negative. The second inequality is from the proof of
+Theorem 4.
+   According to equation (72), the right hand side of inequality (73) converges to γ̄ in probability.
+For the first part of this theorem, we have proved that the sequence of X(P F ) that we construct
+satisfies that
+                      X(P F ) ∈ X (F ) ,      for all but finitely many F , almost surely.
+
+
+
+                                                         34
+   This implies that 1{X(P F )∈X (F ) } converges to 1 almost surely. With the result in equation (71),
+we apply Slutsky’s theorem to obtain that λmin (X(P F ))1{X(P F )∈X (F ) } converges to γ̄ in distribu-
+tion. Since γ̄ is a constant, the left hand side of inequality (72) also converges to γ̄ in probability.
+   According to the sandwich theorem for convergence, we can conclude that
+
+(74)                           max λmin (Y (X)) → γ̄,      in probability.
+                              X∈X (F )
+
+
+Therefore, λmin (Y (X(P F ))) − minX∈X (F ) λmin (Y (X)) →P 0.
+                                                                                                      
+
+
+
+
+                                                  35
+

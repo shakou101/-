@@ -1,0 +1,1864 @@
+                                                        Derivatives and Credit Contagion in Interconnected Networks
+                                                                            Sebastian Heise∗ and Reimer Kühn
+                                                        Mathematics Department, King’s College London, Strand, London WC2R 2LS,UK
+
+                                                                                                   31 Jan 2012
+arXiv:1202.3025v1 [q-fin.RM] 14 Feb 2012
+
+
+
+
+                                                                                                     Abstract
+                                                         The importance of adequately modeling credit risk has once again been highlighted in the recent
+                                                     financial crisis. Defaults tend to cluster around times of economic stress due to poor macro-economic
+                                                     conditions, but also by directly triggering each other through contagion. Although credit default swaps
+                                                     have radically altered the dynamics of contagion for more than a decade, models quantifying their impact
+                                                     on systemic risk are still missing. Here, we examine contagion through credit default swaps in a stylized
+                                                     economic network of corporates and financial institutions. We analyse such a system using a stochastic
+                                                     setting, which allows us to exploit limit theorems to exactly solve the contagion dynamics for the entire
+                                                     system. Our analysis shows that, by creating additional contagion channels, CDS can actually lead to
+                                                     greater instability of the entire network in times of economic stress. This is particularly pronounced when
+                                                     CDS are used by banks to expand their loan books (arguing that CDS would offload the additional
+                                                     risks from their balance sheets). Thus, even with complete hedging through CDS, a significant loan book
+                                                     expansion can lead to considerably enhanced probabilities for the occurrence of very large losses and very
+                                                     high default rates in the system. Our approach adds a new dimension to research on credit contagion,
+                                                     and could feed into a rational underpinning of an improved regulatory framework for credit derivatives.
+
+
+                                           1        Introduction
+                                           The spectacular growth of the global financial system in the past two decades, followed by its near collapse
+                                           in 2008, has prompted renewed efforts to assess the risks that may be hidden in the world-wide network
+                                           of interconnected financial exposures [1, 2, 3, 4]. Yet, although the rapid global expansion of financial
+                                           markets has in no small part been driven by a significant increase in derivatives trading, both in volume and
+                                           in complexity, theoretical investigations into the contribution of derivatives to systemic risk, which would
+                                           match those dealing with credit risk at a portfolio or economy-wide level [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+                                           are curiously missing.
+                                               Credit events tend to cluster in times of economic stress, [17] forcing banks to recognize disproportionately
+                                           many defaults in recessions. This is due to two reasons. First, the profitability of firms depends on common
+                                           macro-economic variables, such as economic growth, leading to an increase in default rates when macro-
+                                           economic conditions are poor. Second, firms are directly linked with each other through business relations.
+                                           The default of a large customer or supplier, for instance, will adversely affect the credit position of a firm,
+                                           which may then default and in turn influence its customers and suppliers. Such a direct dependency of
+                                           defaults is referred to as credit contagion. Both mechanisms underlying clustering of defaults have received
+                                           considerable attention in the credit risk literature for more than a decade; see [5, 6, 7], and [7, 8, 9, 10,
+                                           11, 12, 13, 14, 15, 16]. Evidence suggests that the dependence on common factors can by itself not explain
+                                           observed levels of correlation [18], and that credit contagion, possibly in conjunction with the effect of further
+                                           unobserved macro-economic covariates — so-called frailty — is important to explain the data [19, 20].
+                                               An entirely new dimension has been added to contagion dynamics in the last two decades through
+                                           the emergence of credit default swap (CDS) markets, which have created pervasive new forms of financial
+                                           dependencies. However, while contagion has been addressed in models dealing with the pricing of these
+                                           instruments (see e.g. [21, 22, 23, 24, 25, 26, 27, 28, 29])). their role as transmitters of contagion and thus as
+                                               ∗
+                                                   Present address: Department of Economics, Yale University, PO Box 208268, New Haven CT 06520-8268, USA
+
+
+                                                                                                         1
+sources of systemic risk has not received much attention. Two recent exceptions deserve mention, viz. [30],
+who takes a first step by looking at CDS spreads as indicators of contagion, and more importantly and closer
+to our main points of concern [31], an empirical study which reconstructs the network of financial exposures
+of major financial players in the US, including exposures due to CDS. A series of stress tests performed
+by these authors on the reconstructed network of financial exposures clearly demonstrates the destabilizing
+potential of CDS. We will return to the findings of this paper in relation to ours in greater detail in our final
+concluding section.
+    There have been considerable efforts in recent years to assess levels of risk in the financial system from
+a networks perspective (e.g., [32, 33, 34, 35, 36] and references therein). These have largely concentrated
+on analysing networks of mutual financial exposures described by pair-interactions. However, as we shall
+see below, the analysis of contagion dynamics in networks with CDS contracts requires the introduction
+of networks with hyper-edges corresponding to ‘three-particle interactions’, which have been missing in
+conventional network approaches. We note that a completely different perspective on stability of financial
+systems is taken in [37] which describes erosion of market stability resulting from a proliferation of financial
+instruments.
+    A CDS is a contract in which a protection buyer pays a periodic fee (the CDS premium) to a protection
+seller, to protect itself against a potential loss on an exposure to an individual loan or a bond as a result of
+an unforeseen event (see Fig.1, left panel). Such a credit event is generally triggered if the reference entity
+on which the loan or bond was written has become unable to pay interest or principal on its debt. If a
+credit event occurs, the protection seller has to make a payment to the buyer of the CDS to compensate him
+for the loss. A CDS is therefore similar to an insurance contract: it provides protection against an adverse
+event in exchange for a periodic fee. Remarkably, a significant fraction of CDS markets is of a different,
+speculative nature; in speculative CDS contracts protection buyers need not actually hold a risky exposure
+on the reference entity (Fig.1, right panel).
+
+
+                           Fee payment                                           Fee payment
+     Protection                                    Protection       Protection                               Protection
+       buyer                                         seller           buyer                                    seller
+                           Reimbursement                                         Reimbursement
+
+
+                  Credit            Credit event                                          Credit event
+
+       Interest                                                                                     Interest
+        payment                                                                                      payment
+                            Reference                                             Reference
+                             entity                                                entity                                 Bank
+
+                                                                                                         Credit
+
+
+
+  Figure 1: Left: Mechanics of a CDS contract used for hedging. Right: Mechanics of a speculative CDS.
+
+    According to surveys of the International Swaps and Derivatives Association, the global volume of the
+CDS market has steadily grown from a value of $918 bn in 2001 to a peak value of $62 trn in 2007, with a
+subsequent sharp decline in the wake of the financial crisis to $38 trn in 2008, and further down to $30 trn
+in 2009 [38].
+    While in theory CDS should reduce credit risk, the recent financial crisis has shown that CDS can be a
+source of risk in themselves. A case in point is the insurer AIG, which faced bankruptcy after the failure of
+Lehman Brothers due to the large payouts it was required to make on its CDS contracts referencing Lehman.
+A default of AIG would have forced its counter-parties to recognize large and unexpected losses on assets
+they had assumed would not be a source of risk, and would have triggered an avalanche of further defaults
+across the financial system. These are precisely the dynamics of contagion — prevented from unfolding only
+by a costly government bail out [3].
+    In view of the significant volume of CDS markets and their well documented prominent role in the
+unfolding of the recent financial crisis [3] we are thus led to analyze contagion dynamics and systemic risk in
+networks of financial dependencies which include exposures created by CDS contracts as additional contagion
+
+
+                                                                2
+channels.
+    We will be looking at an economy composed of interacting heterogeneous networks of ‘firms’ and ‘financial
+institutions’. We assume that financial institutions provide credit lines to firms, and that they engage in CDS
+contracts among each other, either for the purpose of hedging their exposures to firms, or for speculative
+purposes.
+    To describe the evolution of an interacting network of wealth positions, we set up a discrete-time stochas-
+tic process, in which the probability of default of a given entity (a node in this network) at a particular time
+step depends on the current, and as we shall see, also the past states of its economic partners, as well as on
+common macro-economic variables. We restrict our attention at a time horizon T of one year, divided into
+twelve discrete time steps ∆t ≡ 1, each representing a month.
+    The model considered here is a direct generalization of a model first proposed in [13] to analyze the
+influence of economic interactions on credit risk. The two main additional features are (i) the presence of
+three-particle interactions created by CDS contracts, and (ii) the non-Markovian nature of contagion effects
+in systems with CDS contracts. The stochastic characterization of the economic network, and the heuristic
+arguments used to solve the macroscopic system dynamics follow lines of reasoning introduced earlier to
+analyse dynamics of neural networks [39], and recently applied in analytic studies of contagion dynamics
+in [14, 16]. As shown in [14], one can invoke the generating functional techniques of [40] to demonstrate
+that the heuristic reasoning is exact in the large system limit. We shall not repeat those rather involved
+arguments in the present case, however.
+    The remainder of this document is structured as follows. In Sect. 2 we describe a stochastic default
+dynamics of the nodes in the network in terms of wealth positions. By analysing wealth positions and the
+effect of economic interactions on losses for each node in Sect. 2.1 the default dynamics is shown to capture
+contagion effects. For financial institutions these include in particular contagion effects from ‘three-particle’
+interactions created by CDS contracts. We proceed to analyze contagion in a synthetic probabilistic setting
+specified in Sect. 2.3, which sets up networks of financial exposures as sparse Erdös Renyi random graphs
+[41], and their analogues including hyper-edges that randomly link three nodes through CDS contracts. The
+macroscopic system dynamics is analysed in Sect. 3 using the law of large numbers and the central limit
+theorem to formulate it in terms of a coupled dynamics of the time dependent fractions of defaulted nodes in
+each sector. Our system is set up in such a way that the statistics of losses generated by defaults is Gaussian,
+and Sect. 3.2 shows how to express losses in terms of fractions of defaulted nodes in each sector. We provide
+a detailed system-specification as well as parameter settings for the various scenarios that we have studied
+in Sect. 4. Sect. 5 presents our main results in the form of distributions of end-of-year losses per bank and
+default rates within the banking sector for various scenarios with and without CDS. We conclude in Sect.
+6 with a summary and discussion. Some technical calculations needed for the analysis of the macroscopic
+system dynamics are relegated to an appendix.
+
+
+2    Wealth Positions and Default Dynamics
+Generalizing [13], we introduce a heterogeneous economic network comprising firms (F ) and financial in-
+stitutions. We consider non-financial corporates in this network as counter-parties to loans and bonds, or
+as reference entities in CDS. The default of a firm will have an economic impact on other firms interacting
+with it. For the purposes of our analysis we will divide the financial sector into banks (B) and insurers (I).
+We reserve for banks the role of directly lending to firms, but assume that both banks and insurers engage
+in CDS contracts, with insurers typically acting as protection sellers. Thus, we use the tag “insurer” in a
+wide sense, to denote financial institutions other than banks acting as counter-parties in CDS contracts.
+    We describe contagion dynamics in terms of a co-evolution of a network of wealth positions. To this end,
+we set up a discrete-time stochastic process, in which the probability of default of a node in this network
+depends on the current and past states of its economic partners, as well as on common macro-economic
+variables. We restrict our attention to a time horizon T of one year, divided into twelve discrete time steps
+∆t.
+
+                                                       3
+    We denote the wealth position of node i at time t by Wi,t . A node will default at time t + ∆t if its
+wealth position at time t falls below zero. We use indicator variables ni,t to record default, and set ni,t = 1
+(ni,t = 0) if node i is in the defaulted (non-defaulted) state at time t. Assuming that recovery from default
+does not occur within the time-frame of a year, we get a default dynamics of the form
+
+                                    ni,t+∆t = ni,t + (1 − ni,t)Θ (−Wi,t ) ,                                 (1)
+
+where Θ is the Heaviside step function (Θ(x) = 0 for x ≤ 0, and Θ(x) = 1 for x > 0). We follow [13, 14, 16],
+and take the wealth to be of the form
+
+                                             Wi,t = ϑi − Li,t + ηi,t ,                                      (2)
+
+with ϑi denoting the wealth of i at the start of the risk horizon and Li,t the losses accrued up to time t due
+to defaults of nodes interacting with i. The ηi,t in (2) denote fluctuating contributions to the wealth and
+are taken to be zero-mean Gaussians. In the present study we adopt a minimal noise-model proposed in the
+Basel II document, [42] assuming a combination of economy-wide and idiosyncratic components of the form
+                                                  √               p             
+                                      ηi,t = σi       ρi ξ0,t +    1 − ρi ξi,t       .                      (3)
+
+In (3), the parameter ρi describes the correlation of the noise ηi,t and its macro-economic component ξ0,t ,
+and σi is the standard deviation of the total noise. The Basel II document suggests to link the correlation
+factors ρi with unconditional (annual) default probabilities PDi according to
+                                                                       
+                                            ρi ≃ 0.12 1 + e−50PDi           .                               (4)
+
+It is assumed that the {ξi,t } in (3) are independent in i and t, and that the economy-wide noise varies
+slowly in comparison with the idiosyncratic noise. To simplify matters, we will assume ξ0,t to be constant
+throughout the period of the risk horizon T of one year, ξ0,t ≡ ξ0 , and obtain loss-distributions by looking
+at how annual losses vary with ξ0 .
+
+2.1   Contagion and Losses
+A complete characterization of the contagion dynamics requires specifying the dependence of the losses Li,t
+on the set of indicator variables {ni,t }.
+    For firms we assume losses to be generated through defaults of other nodes directly interacting with i,
+given by
+                                            (d)   X (d)
+                                    Li,t = Li,t =  Jij nj,t ,   i∈F .                                  (5)
+                                                       j
+                (d)
+The coupling Jij in (5) quantifies the material impact on the wealth of firm i that would be caused by a
+default of node j. Depending on whether j has a cooperative or a competitive relation with i, a default of j
+                         (d)                 (d)               (d)
+may result in a loss (Jij > 0) or a gain (Jij < 0). Clearly Jij = 0, if there is no direct interaction between
+i and j.
+    We assume that financial institutions engage in several types α of interaction among each other and with
+                     (α)
+firms, with losses Li,t depending on the type α of interaction. The losses could derive from direct economic
+interactions (d) as for firms, from exposures due to unhedged loans (u), due to hedged loans where the
+financial institution takes the role of either the protection buyer (hb), or protection seller (hs), and finally
+from speculative buying (sb) or selling (ss) of CDS. Thus losses of a financial institution due to defaults
+within the network of its business partners take the form
+                                                  X    (α)
+                                         Li,t =       Li,t ,       i ∈ B∪I ,                                (6)
+                                                  α
+
+                  (α)
+with loss types Li,t given as follows.
+
+                                                               4
+• Losses due to direct economic interactions with defaulting entities are defined as for firms:
+                                                        (d)        X        (d)
+                                                    Li,t =                Jij nj,t                                    (7)
+                                                                     j
+
+  Direct economic interactions could well cross sector boundaries, as firms may provide services to banks
+  or insurers, banks and insurers could share accounting and payment systems, and so on.
+
+• Unhedged loans generate losses through defaults, but also an income stream from interest payments
+                                                                        (u)
+  received from debtors while they are still alive. For a loan of size Jij given to j they amount to
+    (u)
+  Jij ǫij,τ in month τ , 1 ≤ τ ≤ t:
+                                                            t h                                      i
+                                    (u)      X          (u) X
+                                   Li,t =           Jij                  (nj,τ − nj,τ −1 ) − ǫij,τ                    (8)
+                                            j∈F,B             τ =1
+
+  The aggregation of monthly losses through contagion constitutes a telescoping sum, simplifying to
+  Pt
+   τ =1 (nj,τ − nj,τ −1 ) = nj,t . Interest paid up to time t depends on the entire history of each debtor.
+  We will specify ǫij,τ below.
+• Hedged loans generate losses through defaults of reference entity j occurring at a time where the
+  protection seller k is also in a defaulted state. Protection fee payments also contribute to losses; they
+                                                                                                     k
+  are exchanged only while all three counter-parties involved are still alive, and amount to Jijk fij,τ  at
+  time τ . Hedged loans also generate an income stream from interest payments, as long as the reference
+  entity is alive:
+                                                        t h                                                  i
+                          (hb)
+                                                 Jijk                                    k
+                                    X       X           X
+                        Li,t =                                  (nj,τ − nj,τ −1 )nk,τ + fij,τ − ǫijτ                  (9)
+                                   j∈F,B k∈B,I          τ =1
+
+  In (9), Jijk denotes the exposure of i to the reference entity j, which is hedged through a CDS contract
+  with k ∈ B ∪ I; both fee payments and interest income are proportional to the exposure. We will
+              k , the amount of fees paid per (hedged) unit loan below. Note: Losses through default of
+  specify fij,τ
+  the reference entity are incurred only if the protection seller is dead at time of default. If the protection
+  seller defaults only later, compensation payments will have been made, and losses will not have been
+  incurred.
+
+• A protection seller i for hedged loans, while still alive, incurs losses through default of reference entity
+  j, and derives an income stream from regular fee payments as long as all counter-parties involved are
+  still alive:
+                                                        t h                                              i
+                           (hs)
+                                                 Jijk                                           k
+                                     X X                X
+                         Li,t =                                 (nj,τ − nj,τ −1 )(1 − ni,τ ) − fij,τ                 (10)
+                                    j∈F,B k∈B           τ =1
+
+• Speculative protection buyers derive income from credit events, provided the protection seller k is
+  still alive when the credit event occurs. They incur losses through regular fee payments as long as all
+                                                                                              k , we have
+  counter-parties involved are still alive. Denoting the size of the speculative exposure by Kij
+                                                          t h                                                    i
+                         (sb)       X       X
+                                                   k
+                                                          X
+                                                                                                     k
+                       Li,t = −                   Kij                (nj,τ − nj,τ −1 )(1 − nk,τ ) − fij,τ            (11)
+                                   j∈F,B k∈B,I            τ =1
+
+
+• Speculative protection sellers, while still alive, incur losses from credit events. They derive income from
+  regular fee payments, as long as all counter-parties involved are still alive:
+                                                        t h                                              i
+                            (ss)     X X
+                                                  k
+                                                        X
+                                                                                                  k
+                          Li,t =                 Kij               (nj,t − nj,τ −1 )(1 − niτ ) − fij,τ               (12)
+                                    j∈F,B k∈B           τ =1
+
+
+
+                                                               5
+    Note that there are no self-interactions in (5)–(12), i.e., for all i we have that Jii = 0, and Jiik = Jiji = 0 as
+                i = 0 irrespectively of j or k. Also, as CDS contracts have protection buyer and a protection
+well as Kiik = Kij
+seller taking symmetrically opposite counter-positions, we must have Jijk = Jkj      i , and similarly K k = K i .
+                                                                                                           ij      kj
+Note also that CDS create three node interactions. Finally, although the structure of losses for speculative
+and non-speculative protection sellers is basically the same, we keep them separate, because they differ by
+the nature of the counter-parties involved; they may, and in general also will, exhibit different statistics of
+exposure sizes and and connectivities.
+    Due to the history dependence of the fee and interest money-streams and the losses suffered through
+contagion effects in exposures involving CDS contagion dynamics in our system will in general be non-
+Markovian.
+
+2.2    Interest and Fees
+Interest payments are only received while the entity taking out a loan is still alive. In a similar vein, we assume
+that a CDS premium is only exchanged as long as all counter-parties involved are still alive, as default of the
+reference entity triggers compensation payments, and terminates the contract, while default of the protection
+seller effectively removes protection and thus the obligation to pay fees (for non-existing protection), and
+finally default of the protection buyer makes the protection buyer unable to pay for protection.
+    To keep matters simple, we ignore capital repayments and use interest rates that are kept constant
+throughout the risk horizon of a year. If ǫij denotes the monthly fraction of the debt paid in interests by j
+to i, while j is still alive, interest payments in month τ on a unit loan are given by
+                                         ǫij,τ = ǫij (1 + ǫij )τ −1 (1 − nj,τ ) .                                (13)
+                                                                                                        Pt
+Hence, if j survives up to and only up to time t∗ ≤ t, then the total interest payed is eij,t = τ =1 ǫij,τ =
+           ∗
+(1 + ǫij )t − 1 for all t ≥ t∗ .
+    For the results presented in the present study we simplify matters further by assuming that interest
+rates only depend on the sectors of counter-parties, ǫij = ǫss′ , with s = s(i) and s′ = s′ (j). Our simplifying
+assumptions could easily be relaxed, but are not thought to be crucial for our main purpose of assessing
+losses from contagion dynamics, and in particular the tail region of high losses.
+    As to fees, we assume that fee sizes are heterogeneous, and fluctuate over time to capture the fact that
+protection buyers may engage in offsetting contracts, if the credit quality of a counter-party changes. We
+      k to denote the fee per unit exposure paid in month τ in a CDS contract between protection buyer i
+use fij,τ
+and protection seller k, with j as reference entity, and take it to be of the form
+                                k               k
+                               fij,τ = (f0 + f yij,τ )(1 − ni,τ )(1 − nj,τ )(1 − nk,τ ) .                        (14)
+I.e. fees are paid only as long as all three counter-parties involved are still alive Here the term f0 represents
+                                                           k , taken to be zero-mean, unit variance Gaussians,
+the average monthly fee paid in the economy, while the yij,τ
+are introduced to capture the fluctuations of CDS premia across entities and over time, with f describing
+the scale of these fluctuations. We assume the yij,τk   to be identically distributed and independent in i, j, k
+and τ .
+
+2.3    Probabilistic Characterization of the Economic Network
+We study a synthetic version of the problem using a stochastic setting in which we assume weighted random
+graph structures for the interconnected networks of mutual exposures of firms F , banks B, and insurers I,
+as shown schematically in Figure 2. We use NF , NB , and NI to denote the numbers of firms, banks, and
+insurers, respectively, and we assume each of these numbers to be large.
+    We take exposures due to direct interaction or from unhedged loans to be of the form
+                                                                             
+                                                   (α)    (α)
+                                       (α)   (α) J¯rs    Jrs     (α)
+                                      Jij = cij  (α) + q       xij  ,                                          (15)
+                                                 Crs        (α)
+                                                          Crs
+
+                                                            6
+                                                                      Company
+                                                                                          Insurer              Company
+
+                                          Company
+                                                            Insurer
+                                                                             Bank                                               Bank
+                                                                                                    Bank          Insurer
+
+                                               Bank
+                                                            Company           Insurer
+                                                                                                                                      Company
+
+                                                                                                                  Bank
+                                    Company       Insurer                                 Bank
+                                                                      Bank
+
+                                                                                                                                 Insurer
+                                                                                Insurer
+                                                            Company                                                                             Company
+
+                                                                                                 Bank
+                                                                                                                 Company
+
+                                        Company
+                                                                         Company
+
+
+                                                                                                     Insurer
+
+                                                                                    Company
+                                                                                                                            Company
+
+
+
+
+Figure 2: Schematic representation of a modular financial network of firms, banks and insurers. Full lines
+represent direct interactions or exposures due to unhedged loans, dashed triangles represent three-particle
+interactions created through CDS.
+
+in which α ∈ {d, u}, and r = r(i) and s = s(j) denote the sectors to which the counter-parties belong
+                          (α)
+(r, s ∈ {F, B, I}), and Crs the average number of connections of type α of a node in sector r to nodes in
+                                               (α)                                       (α)
+sector s. In (15), we isolated connectivities cij ∈ {0, 1} which indicate the presence (cij = 1) or absence
+ (α)                                                                                                                                                      (α)   (α)
+(cij = 0) of an exposure of i to j from its size. The connectivities are taken to be symmetric, cij = cji ,
+and chosen independently in pairs according to the probability distribution
+                                             (α)                                                                             (α)
+                                                                                                                                       !
+                                    (α)    Crs                                                                Crs
+                                P (cij ) =       δ (α) +                                                   1−                               δc(α) ,0 .          (16)
+                                            Ns cij ,1                                                          Ns                                 ij
+
+
+                                                              (α)
+In the limit of large sector sizes at fixed Crs , this specification generates networks of mutual exposures
+which form a modular Erdös-Renyi random graph [41], exhibiting Poissonian degree distributions with on
+          (α)
+average Cr,s links of type α from nodes in sector r to nodes in sector s, where r, s ∈ {F, B, I}.
+          (α)
+    The xij characterizing individual exposure sizes in (15) are pair-wise independent random variables,
+with low-order moments given by
+                              (α)                           (α)                                                               (α) (α)
+                             xij = 0 ,              (xij )2 = 1 ,                                    and xij xji = κ(α)
+                                                                                                                    rs .                                        (17)
+       (α)      (α)
+Thus J¯rs and Jrs parameterize the mean and standard deviation of type-α exposures (if present) of nodes
+                                        (α)
+in sector r to nodes in sector s, and κrs their forward-backward correlation. We are interested in the limit
+                                (α)
+where Ns ≫ 1 for all s, and Crs ≫ 1 for all r, s; connectivities are also assumed to be sparse in the sense
+       (α)
+that Crs ≪ Ns . As already noted in [14, 16], it is a remarkable consequence of the absorbing nature of the
+defaulted state that the macroscopic system dynamics will be independent of the degree of forward-backward
+                                     (α)
+correlations paremeterized by the κrs .
+    Analogous specifications are used to describe exposures resulting from CDS contracts which involve three
+nodes of the entire network, the protection buyer i, the reference entity j, and the protection seller k. With
+reference to Eqs. (9) and (11), the specification from the protection buyer’s perspective reads
+                                                                                                                                      
+                                                           J¯b,r
+                                                             s    s
+                                                                 Jb,r
+                                              Jijk = ckij  s + q     xkij                                                                                     (18)
+                                                           Cb,r   C s
+                                                                                                                 b,r
+
+with b = b(i), r = r(j), s = s(k) denoting the sectors of protection buyer, reference entity and protection
+                            s denotes the average number of CDS contracts with reference entities in r and
+seller, respectively. Here Cb,r
+
+                                                                                          7
+protection sellers in s a buyer (in b) is engaged in. As in (15), we have isolated information about the
+existence of contracts from information about their size. We choose the ckij and the xkij to be independent
+with
+                                             s                s
+                                                                  !
+                                    k
+                                           Cb,r              Cb,r
+                                P (cij ) =      δ k + 1−            δk ,                               (19)
+                                           Nr Ns cij ,1     Nr Ns cij ,0
+and the first two moments of the xkij to be given by
+
+                                         xkij = 0 ,   and   (xkij )2 = 1 ,                                         (20)
+
+so that J¯b,r
+           s and J s parameterise mean and standard deviation of CDS exposures. As CDS contracts
+                     b,r
+have protection buyer and a protection seller taking symmetrically opposite counter-positions, we must
+have Jijk = Jkji , or equivalently ck = ci and xk = xi . We assume that the average numbers of CDS
+                                     ij     kj       ij     kj
+contracts financial institution are engaged in are large, Cb,r s ≫ 1, with connectivities sparse in the sense
+        s ≪ N N . Fully analogous conventions are used to characterise the statistics of exposures K k in
+that Cb,r       r s                                                                                          ij
+speculative CDS contracts.
+    The sparseness and large average connectivity assumptions used in the present paper are mainly made for
+the sake of analytic tractability: they are needed to allow a relatively straightforward heuristic solution of the
+macroscopic system dynamics, as described in the following section. Our solution uses methods originally
+devised to study the dynamics of sparsely connected neural network [39]. As shown in [14], some of the
+decorrelation assumptions used along the way can be fully justified by recourse to generating functional
+methods. We note in passing that the scaling of means and variances of interaction parameters with mean
+connectivities in Eqs. (15) and (18) entails, that actual values of these mean connectivities will not appear
+in final expressions.
+
+
+3     Solving the Macroscopic System Dynamics
+3.1   Equations of Motion at System-Level
+To analyze the contagion dynamics at system level, we first combine (1) and (2) to get
+
+                                 nit+∆t = ni,t + (1 − ni,t)Θ (Li,t − ϑi − ηi,t ) .                                 (21)
+
+Key to the solution is the observation that the losses Li,t appearing in (21) contain contributions from
+large numbers of counter-parties. The contributions to these losses are random due to the heterogeneous
+specification of the exposures, and due to the fluctuating contributions to the wealth positions. Because of
+the sparseness of connectivities and the statistical independence of exposure sizes, individual contributions
+                                                                                                           (α)
+to the losses are sufficiently weakly correlated to entail that the losses Li,t and individual loss types Li
+listed in (7) – (12) are Gaussian by the central limit theorem (CLT). That is,
+                                                            r
+                                            (α)     (α)          (α)
+                                                                   α
+                                           Li,t = L̄i,t +    Vi,t ζi,t ,                                           (22)
+
+      α i.i.d. Gaussians of zero mean and unit variance. In Sect. 3.2 we will compute the means L̄           (α)
+with ζi,t                                                                                          i,t and
+            (α)                                                                                        (α)          (α)
+variances Vi,t explicitly and show that they depend only on the sector s to which i belongs, thus L̄i,t = L̄s,t
+      (α)     (α)
+and Vi,t = Vs,t , and that they are expressible in terms of the fractions
+
+                                                 1 X
+                                        ms,τ =          ni,τ ,         τ ≤ t,                                      (23)
+                                                 Ns i∈s
+
+of companies in the various sectors s ∈ {F, B, I} that have defaulted at various times up to time t.
+
+
+                                                        8
+    The non-Markovian nature of the default dynamics is due to the fact that aggregate fee and interest
+payments as well as contagion-losses in CDS contracts depend on the entire history of the counter-parties
+involved. For a general non-Markovian stochastic dynamics, one would typically expect that an analysis of
+the macroscopic system dynamics would necessitate the evaluation of correlation functions, i.e. of quantities
+depending on two time arguments, which would in turn usually require deriving of equations of motion for
+them. It is a remarkable fact that this is not needed in the present case, a simplification which is entirely
+due to the absorbing nature of the defaulted state in our system, entailing that the required correlation
+functions have simple expressions in terms of one-time quantities.
+    In what follows we will denote averages w.r.t. the fluctuating wealth contributions by angled brackets,
+and averages over the heterogeneous composition of the economic network by an over-bar. Performing these
+averages in (21) we get
+                             hnit+∆t i = hnit i + h(1 − ni,t )Θ (Li,t − ϑi − ηi,t , )i                   (24)
+which describes the evolution of the probability hnit i of node i to have defaulted. Evaluating the average in
+the second term in terms of a joint average over the independent the ni,t , Li,t and ξi,t distributions [14, 16],
+keeping the economy-wide noise ξ0,t in the noise specification (3) fixed, and exploiting the fact that both
+Li,t and the idiosyncratic noise ξi,t in (3) are Gaussian. we get
+                                                                               √
+                                                                                              
+                                                                   L̄s,t − σi ρi ξ0,t − ϑi
+                          hnit+∆t i = hnit i + 1 − hni,t i Φ  q                                              (25)
+                                                                Vs,t + σi2 (1 − ρi )
+
+in which Φ is the integrated normal density
+                                                       Z x
+                                                            dz  2
+                                            Φ(x) =         √ e−z /2 .                                          (26)
+                                                        −∞   2π
+
+Note that the probability hnit i of node i to have defaulted depends on i only through the initial wealth
+ϑi , the standard-deviation σi of the noise, and the correlation parameter ρi . We will use the notation
+hnt (σi , ϑi , ρi )i ≡ hnit i to highlight this fact. In terms of this convention then, Eq. (25) for nodes in s with
+(σi , ϑi , ρi ) = (σ, ϑ, ρ) reads
+                                                                                           √
+                                                                                                        
+                                                                                L̄s,t − σ ρ ξ0,t − ϑ
+                hnt+∆t (σ, ϑ, ρ)i = hnt (σ, ϑ, ρ)i + 1 − hnt (σ, ϑ, ρ)i Φ  q                    .            (27)
+                                                                             Vs,t + σ 2 (1 − ρ)
+
+Eq. (27) has a simple intuitive interpretation: as the defaulted state is assumed to be absorbing, the proba-
+bility of nodes in s with (σ, ϑ, ρ) to be defaulted at time t + ∆t is given by the probability that they were
+defaulted at time t, plus the conditional probability that they would default at time t + ∆t, given the system
+state and given that they were not defaulted at time t, multiplied by by probability that they were indeed
+not defaulted at time t.
+    The macroscopic system dynamics is obtained by looking at ms,t+∆t , using (21) and (23),
+
+                                        1 Xh                                         i
+                            ms,t+∆t =          ni,t + (1 − ni,t)Θ (Li,t − ϑi − ηi,t ) ,                        (28)
+                                        Ns i∈s
+
+and evaluating the sum (28) as a sum of averages by appeal to the law of large numbers. With averages
+from (25) or (27) we get
+                                                                                 √
+                                                                                                      
+                                   1 X                               L̄s,t − σi ρi ξ0,t − ϑi
+                  ms,t+∆t = ms,t +        1 − hnt (σi , ϑi , ρi )i Φ   q                       .             (29)
+                                   Ns i∈s                                          2
+                                                                            V + σ (1 − ρ )
+                                                                                  s,t    i         i
+
+
+
+
+                                                             9
+We can appeal once more to the law of large numbers to express the sum in (29) as an average over the
+joint (σ, ϑ, ρ)-distribution, finally giving
+                                                                                       √
+                                        *                                                         +
+                                                                            L̄s,t − σ ρ ξ0,t − ϑ
+                   ms,t+∆t = ms,t +          1 − hnt (σ, ϑ, ρ)i Φ  q                                          ,          (30)
+                                                                             2
+                                                                     Vs,t + σ (1 − ρ)
+                                                                                                        σ,ϑ,ρ
+
+where h. . .iσ,ϑ,ρ denotes the average over the (σ, ϑ, ρ)-distribution. Once we have expressed means and vari-
+ance of losses in terms of fractions ms,t of defaulted nodes in each sector, Eq. (30) describes the macroscopic
+dynamics of the system fully in terms of the coupled dynamics of the ms,t .
+
+3.2   Statistics of Loss-Types
+Below we explicitly compute mean and variance for losses of firms or financial institutions due to direct
+interactions, and for losses of banks due to unhedged loans. The computation for the other loss types
+follows along the same lines, and we will only list the results. The calculation of the various contributions
+to loss-variances in particular requires the evaluation of correlations of indicator variables for different
+time arguments; these calculations are performed in Appendix A; they exploit the absorbing nature of
+the defaulted state and ultimately allow loss-variances to be expressed in terms of one-time quantities. To
+simplify notation in the following argument we omit the superscript (d) signifying the direct loss channel
+from parameters characterizing mean and standard deviation of exposure-sizes and average connectivities.
+    Consider direct losses of i, which could be a firm or a financial institution, due to direct interactions.
+                                                                        (d)
+Denote by s = s(i) the sector of i. Inserting the specification of the Jij from (15) into the expression for
+direct losses, we have
+
+                                                                         J¯ss′ X
+                                                                    "                                               #
+            (d)       X  (d)       X X (d)            X                                        Jss′ X
+           Li,t   =     Jij nj,t =         Jij nj,t =                              cij nj,t + √           cij xij nj,t .   (31)
+                      j            s′ j∈s′            s′
+                                                                         Css′ j∈s′              Css′ j∈s′
+
+                            (d)       (d)
+We obtain for the mean L̄i,t ≡ hLi,t i
+
+                                      X J¯ss′ X
+                                       "                                                            #
+                            (d)                                       Jss′ X
+                          L̄i,t   =                    cij hnj,t i + √           cij xij hnj,t i .                         (32)
+                                       s′
+                                             Css′ j∈s′                 Css′ j∈s′
+
+Assuming that noise averages and compositional averages are sufficiently weakly correlated that we may
+factor averages w.r.t. composition, we get
+
+                                      X J¯ss′ X
+                                       "                                                                #
+                            (d)                                       Jss′ X
+                          L̄i,t   ≃                    cij hnj,t i + √           cij xij hnj,t i
+                                       s′
+                                             Css′ j∈s′                 Css′ j∈s′
+                                      X J¯ss′ X
+                                                                         J¯ss′ ms′ ,t
+                                                                  X
+                                  =                    hnj,ti =                                                            (33)
+                                       s′
+                                            Ns′ j∈s′                s′
+
+Here we have also exploited independence of the cij and the xij and the fact that xij = 0 and cij = Css′ /Ns′
+in view of (16), when i ∈ s and j ∈ s′ . The factorisation of averages used in this argument can be fully
+justified in the limit of large system size using the functional techniques in [14].
+    Note that the first contribution to the direct loss (31) is equal to the mean by the law of large numbers,
+
+                                               (d)      X J¯ss′ X
+                                              L̄i,t ≃                      cij nj,t ,
+                                                         s′
+                                                              Css′ j∈s′
+
+when evaluated as a sum of averages.
+
+
+                                                               10
+                                                                                                                 (d)
+   Following the same line of reasoning, we evaluate the variance of Li,t for i ∈ s as
+
+                           (d)              X J2 ′ X                                                         X J2 ′ X
+                                                     ss                                                                ss
+                       Vi,t        ≃                               cij cij ′ xij xij ′ hnj,tnj ′ ,t i =                     cij hnj,t i
+                                             s′
+                                                Css′ j,j ′∈s′                                                s′
+                                                                                                                Css′ j∈s′
+                                            X J2 ′ X
+                                                                                    2
+                                                                              X
+                                                    ss
+                                   =                             hnj,t i =         Jss ′ ms′ ,t ,                                                 (34)
+                                             s′
+                                                   Ns′ j∈s′                   s′
+
+where we have exploited independence of the xij , and n2j,t = nj,t
+    Next we look at losses incurred by i ∈ s due to unhedged loans given to entities j ∈ s′ , as given by Eq.
+(8); in the standard situation we would have s = B and s′ = F . Using analogous factorization properties
+for averages, as well as xij = 0, and the expression (13) for interest payments, we get
+
+                       ¯                                    t                                                t
+                                             "                            #                  "                                                #
+            (u)  Jss′ X
+                                                                   hǫi,j,τ i = J¯ss′ ms′ ,t − ǫss′                (1 + ǫss′ )τ −1 (1 − ms′ ,τ )
+                                                            X                                                X
+          L̄it ≃           cij                   hnj,ti −                                                                                         (35)
+                 Css′ j∈s′                                  τ =1                                             τ =1
+
+The computation of the variance exploits the same factorization and independence properties, giving
+                                                                                                                            
+                                                              t                           t
+                                   (u) J2 ′ X             X                            X
+                                 Vi,t ≃ ss      hnj,t i +          hǫij,τ ǫij,τ ′ i − 2      hnj,tǫij,τ i .
+                                       Ns′ j∈s′           τ,τ ′ =1                      τ =1
+
+To proceed, we need
+                    t                                        t
+                                                                                                         ′
+                              hǫij,τ ǫij,τ ′ i = ǫ2ss′              (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 h(1 − nj,τ )(1 − nj,τ ′ )i ,
+                    X                                        X
+                                                                                                                                                  (36)
+                   τ,τ ′ =1                                 τ,τ ′ =1
+
+and
+                                           t                             t
+                                                                                (1 + ǫss′ )τ −1 hnj,t (1 − nj,τ )i ,
+                                           X                             X
+                                                  hnj,t ǫij,τ i = ǫss′                                                                            (37)
+                                           τ =1                          τ =1
+
+which involve two-time correlations of indicator variables. Further evaluation is facilitated by noting that
+due to the absorbing nature of the defaulted state we have (1 − nj,τ )(1 − nj,τ ′ ) = (1 − nj,τ > ), where
+τ > = max{τ, τ ′ } and nj,t (1 − nj,τ ) = nj,t − nj,τ for τ ≤ t, which allows to express the required two-time
+quantities by reducing them to single-time quantities. Putting things together we then get
+                                                            t
+                                      "
+                                                                                   h                                             i
+             (u)               2
+                                                                 (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 + (1 + ǫss′ )τ − 2 (1 − ms′ ,τ )
+                                                            X
+           Vi,t      =        Jss ′       ms′ ,t + ǫss′
+                                                          τ =1
+                                                              t
+                                                                                                             #
+                                                                   (1 + ǫss′ )τ −1 (ms,t − ms,τ )
+                                                             X
+                                                   −2ǫss′                                                                                         (38)
+                                                             τ =1
+
+    The computation of loss statistics for the remaining loss types listed in (7)–(12) uses analogous factor-
+ization and reduction properties. Below we therefore just list general results, referring to Appendix A for the
+calculations used to reduce two-time quantities needed for the evaluation of variances to one-time quantities.
+Using s = s(i), s′ = s′ (j), and s′′ = s′′ (k) to denote sectors of counter-parties, we get
+
+   • for losses from direct exposures
+                                                                           (d)
+                                                                                             J¯s,s′ ms′ ,t
+                                                                                    X
+                                                                         L̄i,t =                                                                  (39)
+                                                                                        s′
+                                                                           (d)      X
+                                                                                              2
+                                                                         Vi,t =              Js,s ′ ms′ ,t                                        (40)
+                                                                                        s′
+
+
+
+                                                                                   11
+• for losses from unhedged loans
+                                                                                       t
+                                                              "                                                                       #
+                                    (u)
+                                             J¯s,s′                                                         τ −1
+                                          X                                            X
+                                  L̄i,t =                         ms′ ,t − ǫs,s′             (1 + ǫs,s′ )          (1 − ms′ ,τ )                       (41)
+                                          s′                                           τ =1
+
+
+                                                             t
+                                    "
+                                                                                         h                                                    i
+           (u)                 2
+                                                                   (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 + (1 + ǫss′ )τ − 2 (1 − ms′ ,τ )
+                        X                                    X
+         Vi,t      =          Js,s ′ ms′ ,t + ǫss′
+
+                         s′                                  τ =1
+                                                    t
+                                                                                                           #
+                                                            (1 + ǫss′ )τ −1 (ms′ ,t − ms′ ,τ )
+                                                    X
+                                    − 2ǫss′                                                                                                            (42)
+                                                    τ =1
+
+
+• for losses from hedged loans (conditioned on ni,t = 0)
+                                                            t
+                                                                   "
+                   (hb)
+                                                  J¯s,s
+                                                    s′′
+                                        X                   X
+                 L̄i,t            =                     ′              (ms′ ,τ − ms′ ,τ −1 )ms′′ ,τ + f0 (1 − ms′ ,τ )(1 − ms′′ ,τ )
+                        nit =0
+                                        s′ ,s′′             τ =1
+                                                                                                                        #
+                                                                   − ǫs,s′ (1 + ǫs,s′ )τ −1 (1 − ms′ ,τ )                                              (43)
+
+
+                                                                   t
+                                                                          "
+                    (hb)                  X
+                                                      s′′ 2
+                                                                   X
+                  Vi,t              =               (Js,s ′)                 (ms′ ,τ − ms′ ,τ −1 )ms′′ ,τ
+                         nit =0
+                                          s′ ,s′′                  τ =1
+                                             h                                    i
+                                          + f02 (2τ − 1) + f 2 (1 − ms′ ,τ )(1 − ms′′ ,τ )
+                                                                              h                                                   i
+                                          +ǫss′ (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 + (1 + ǫss′ )τ − 2 (1 − ms′ ,τ )
+                                                                                        τ
+                                                                                        X
+                                          +2f0 (ms′ ,τ − ms′ ,τ −1 )                            (ms′′ ,τ − ms′′ ,τ ′ )
+                                                                                       τ ′ =1
+                                                  h                               i
+                                          −2 1 + ǫs,s′ )τ −1 − 1 (ms′ ,τ − ms′ ,τ −1 )ms′′ ,τ
+                                                        h                                i
+                                          −2f0              (1 + ǫss′ )τ −1 − 1 (1 − ms′ ,τ )(1 − ms′′ ,τ )
+                                                                                                                            τ
+                                                                                                                                                  !#
+                                                                                                 τ −1
+                                                                                                                            X
+                                                                       + ǫss′ (1 + ǫss′ )               (1 − ms′ ,τ )           (1 − ms′′ ,τ ′ )       (44)
+                                                                                                                        τ ′ =1
+
+
+• for losses from protections selling (conditioned on nit = 0)
+                                                                                              t
+                                                                         "                                                                #
+                                (hs)
+                                                      J¯s,s
+                                              X ′′
+                                                        s
+                                                                                              X
+                              L̄i,t         =               ′             ms′ ,t − f0             (1 − ms′ ,τ )(1 − ms′′ ,τ )                          (45)
+                                     nit =0
+                                              s ,s
+                                               ′   ′′                                         τ =1
+
+
+
+                                                                                  t h
+                                                               "
+                                                                                                                    i
+                   (hs)                             s′′ 2
+                                                                                        f02 (2τ − 1) + f 2 (1 − ms′ ,τ )(1 − ms′′ ,τ )
+                                         X                                        X
+                 Vi,t              =              (Js,s ′)         ms′ ,t +
+                        nit =0
+                                        s′ ,s′′                                 τ =1
+                                                                         t τX
+                                                                            −1
+                                                                                                                                          #
+                                                                         X
+                                                             − 2f0                    (ms′ ,τ − ms′ ,τ −1 )(1 − ms′′ ,τ ′ )                            (46)
+                                                                         τ =1 τ ′ =1
+
+
+
+
+                                                                               12
+    • for losses from speculative protection buying (conditioned on nit = 0)
+                                               t
+                                                       "                                                                                #
+              (sb)           X
+                                       s′′
+                                             X
+            L̄i,t         =−         K̄s,s ′             (ms′ ,τ − ms′ ,τ −1 )(1 − ms′′ ,τ ) − f0 (1 − ms′ ,τ )(1 − ms′′ ,τ )               (47)
+                   nit =0
+                             s′ ,s′′         τ =1
+
+
+                                                                              t
+                                                                                     "
+                            (sb)                      X
+                                                                  s′′ 2
+                                                                              X
+                          Vi,t                =                 (Ks,s ′)                 (ms′ ,τ − ms′ ,τ −1 )(1 − ms′′ ,τ )
+                                 nit =0
+                                                      s′ ,s′′                 τ =1
+                                                                              h                        i
+                                                                      + f02 (2τ − 1) + f 2 (1 − ms′ ,τ )(1 − ms′′ ,τ )
+                                                                                                                                   #
+                                                                      − 2f0 (ms′ ,τ − ms′ ,τ −1 )(1 − ms′′ ,τ ) (τ − 1)                     (48)
+
+
+    • for losses from speculative protection selling (conditioned on nit = 0)
+                                                                                              t
+                                                                        "                                                      #
+                                 (ss)          X
+                                                         s′′
+                                                                                              X
+                               L̄i,t         =         K̄s,s ′              ms′ ,t − f0           (1 − ms′ ,τ )(1 − ms′′ ,τ )               (49)
+                                      nit =0
+                                               s′ ,s′′                                        τ =1
+
+
+                                                                                  t h
+                                                                 "
+                                                                                                               i
+                    (ss)                              s′′ 2
+                                                                                           f02 (2τ − 1) + f 2 (1 − ms′ ,τ )(1 − ms′′ ,τ )
+                                          X                                       X
+                  Vi,t             =                (Ks,s ′)      m   s′ ,t   +
+                         nit =0
+                                          s′ ,s′′                                 τ =1
+                                                                              t
+                                                                                                                       #
+                                                                              X
+                                                                  − 2f0              (ms′ ,t − ms′ ,τ )(1 − ms′′ ,τ )                       (50)
+                                                                              τ =1
+
+
+Note that means and variances of losses incurred by node i depend only on the sector s = s(i) to which
+node i belongs, and on the fractions of defaults in the various sectors.
+
+
+4     System and Scenario Specifications
+4.1    System Specifications
+For the purposes of the present study we adopt system specifications to reflect generic properties of het-
+erogeneous networks of economic players. Some of our assumptions, notably those concerning the nature of
+mutual connectivities of various economic players described in Sect. 2.3 above, are even largely dictated by
+the demands of analytic tractability. While the present synthetic approach can thus by no means claim to be
+microscopically realistic, we believe that our main message, as well as qualitative trends concerning the con-
+tribution of CDS to systemic risk, which we extract from a comparison of scenarios with and without CDS,
+holds tight and will survive (re-)introducing further microscopic detail, through calibration or otherwise.
+    We assume that initial wealths ϑi are randomly distributed in each sector, with sector dependent statis-
+tics. Specifically, we take the ϑi to be normally distributed with means depending on the sector, ϑ̄F = 2.75,
+ϑ̄B = 3.25 and ϑ̄I = 3.75, but standard deviation σϑ = 0.35 independently of the sector. If we take stan-
+dard deviations σi of the noise (3) to be uniform throughout the system, σi ≡ 1, this amounts to assuming
+heterogeneous unconditional monthly default probabilities pi = Φ(−ϑi ) [13]. With the sector means of the
+ϑi as specified above, we obtain sector-specific typical monthly default probabilities, which are in the range
+10−6 − 10−2 for the firm sector, with values roughly down by a factor 50 for the banking sector, and by
+another factor 50 for the insurance sector.
+
+
+
+
+                                                                                  13
+4.2   Scenario Specifications
+                                                             (α)           (α)   (α)
+We specify scenarios by choosing values of the vectors Jss′ = (J¯ss′ , Jss′ ) which parametererize mean and
+variance of exposure size distributions for interactions of type α between sectors s and s′ via Eq. (15),
+as well as the Jbrs = (J¯s , J s ) and K s = (K̄ s , K s ) which encode this information for the statistics of
+                          br br          br      br    br
+non-speculative and speculative CDS exposures involving nodes in sectors b, r, and s via Eq. (18).
+                                                                                                            (d)
+    We define a baseline-scenario by considering a network consisting of firms and banks only, choosing JF F =
+             (d)                                                                                 (u)
+(1, 1) and JBB = (0, 0.5) for direct interactions within the firm and banking sectors, and JBF = (1, 0.5) for
+unhedged lending by banks to firms. We assume that there are no CDS contracts in the baseline-scenario.
+                                                                                       (d)        (d)
+Other scenarios will be compared with the baseline. In all scenarios we keep JF F and JBB unchanged,
+and we choose monthly interest to be at 0.5% uniformly across sectors. In scenarios with CDS, we choose
+parameters describing average and variance of CDS spreads in Eq. (S.14) as f0 = 0.0008 (amounting to an
+annual average spread of 1%, or 100 bp), and f 2 = 0.0002, respectively.
+    The following list contains parameter settings for the different scenario’s considered in the present project,
+inasmuch as they change between scenarios.
+                        (u)
+S0 baseline scenario: JBF = (1, 0.5)
+                                             (u)
+S1 doubling unhedged lending to firms: JBF = (2, 1)
+                                                                         (u)     (u)
+S2 doubling unhedged lending by adding inter-bank lending: JBF = JBB = (1, 0.5).
+                                                              (u)            B = (0.33, 0.17)
+S3 hedging one third of base-line exposures with banks: JBF = (0.67, 0.33), JBF
+                                                               (u)            B = (0.67, 0.33)
+S4 hedging two thirds of base-line exposures with banks: JBF = (0.33, 0.17), JBF
+                                                                   (u)          I
+S5 hedging one third of base-line exposures with insurers: JBF = (0.67, 0.33), JBF = (0.33, 0.17)
+                                                                    (u)          I
+S6 hedging two thirds of base-line exposures with insurers: JBF = (0.33, 0.17), JBF = (0.67, 0.33)
+
+S7 totally hedged exposure doubled in size compared to base-line, all additional exposure hedged with
+                (u)           B = (0.5, 0.25), J I
+     insurers: JBF = (0, 0), JBF                BF = (1.5, 0.75)
+
+S8 totally hedged exposure tripled in size compared to base-line, all additional exposure hedged with insur-
+           (u)           B = (0.5, 0.25), J I
+     ers: JBF = (0, 0), JBF                  BF = (2.5, 1.25)
+
+S9 adding speculative CDS of a volume matching that of the base-line exposure (banking sector only):
+      (u)             B = (1, 0.5)
+     JBF = (1, 0.5), KBF
+                                                                                                            (u)
+S10 adding speculative CDS of a volume twice that of the base-line exposure (banking sector only): JBF =
+                B = (2, 1)
+     (1, 0.5), KBF
+                                                                                       (u)
+                                                                                      B = KI
+S11 adding speculative CDS in equal measure with banks and insurers: JBF = (1, 0.5), KBF   BF =
+     (0.25, 0.125):
+                                                                                       (u)
+                                                                                      B = KI
+S12 adding speculative CDS in equal measure with banks and insurers: JBF = (1, 0.5), KBF   BF =
+     (0.5, 0.25)
+                                                                                                   (d)
+S̃0 modified baseline scenario with non-zero average for direct inter-bank exposures: JBB = (0.25, 0.5),
+     keeping all other parameters fixed as in the baseline scenario.
+                                                                                             (d)
+S̃9 modified version of S9 with a non-zero average for direct inter-bank exposures JBB = (0.25, 0.5), keeping
+     all other parameters fixed as in S9 .
+
+                                                       14
+                                                               100
+                                                                                              10
+               10
+                                                                                               1
+
+                                                                10                           0.1
+
+
+
+
+                                                                                   P(L)
+                1
+                                                                                            0.01
+
+
+                                                                 1                         0.001
+
+
+
+
+                                                       P(m)
+               0.1
+    P(L)
+
+
+
+
+                                                                                          0.0001
+                                                                                                -0.2    0    0.2   0.4       0.6   0.8       1   1.2
+                                                                                                                         L
+                                                                0.1
+              0.01
+                                                               0.01
+             0.001
+                                                              0.001
+
+            0.0001
+                     0   0.5   1     1.5     2                    -0.2   0   0.2   0.4                 0.6          0.8                  1             1.2
+                               L                                                              m
+
+
+
+Figure 3: Left: Loss distributions for the baseline-scenario (S0 , red full line), compared to scenarios with
+                                                                    (u)
+increased exposures: doubling average exposures by choosing JBF = (2, 1) (S1 , green long-dashed), or
+  (u)     (u)
+JBF = JBB = (1, 0.5) (S2 , blue short-dashed). Right: Distribution of the fraction of defaulted banks in
+the baseline scenario (S0 , red), compared to situations where either one third (S3 , green long-dashed) or
+two thirds (S4 , blue short-dashed) of the average baseline-exposure to firms are hedged by CDS within the
+banking sector . The corresponding loss curves are shown in the inset, and they lie exactly on top of each
+other, as hedging via CDS is modelled as a zero-sum game in our description.
+
+                                                                                                                              (d)
+S̃10 modified version of S10 with a non-zero average for direct inter-bank exposures JBB = (0.25, 0.5),
+      keeping all other parameters fixed as in S10 .
+
+
+5          Results
+We proceed to illustrate contagion and the statistics of losses in our system, both with and without CDS. We
+concentrate on end-of-year losses per node in the banking sector, given by L = L̄B,T = N1B i∈B LiT , and on
+                                                                                              P
+
+the defaulted fraction of banks m = mB,T = N1B i∈B niT . It is worth emphasising the difference between
+                                                      P
+
+the distribution of individual losses LiT — shown to be Gaussian — and the distribution of losses per bank
+as displayed in Figs. 3-7 below. As the banking sector is taken to be large, the losses per bank are given by
+the average loss per bank in the banking sector by the law of large numbers. This average itself depends
+on the random variable ξ0 which parameterizes macro-economic conditions. Although the ξ0 -distribution
+was itself assumed to be Gaussian, it generates distributions of losses per bank displayed in Figs 3-7 below,
+which are manifestly non-Gaussian. This is due to the non-linear feedback through contagion dynamics that
+exists in the system.
+    In what fallows we will discuss our results by way of comparison with those pertaining to the baseline-
+scenario S0 without CDS, consisting of a network of firms and banks only, with direct interactions within
+the firm and banking sectors and levels of unhedged lending by banks to firms as specified above.
+    As shown in Fig. 3, doubling the size of bank’s loan books will approximately double their typical earning
+(the location of the maximum of the loss distribution at negative losses), but will also double the size of
+maximal losses. The second panel of Fig. 3 compares the baseline-scenario with a situation where either
+one third or two thirds of the baseline exposures of banks to firms are hedged by CDS within the banking
+sector . The main panel shows that the additional contagion channels created by CDS lead to an increase
+of probabilities for large fractions of defaults, although the overall exposure to firms remained unchanged in
+these scenarios. The corresponding loss curves are shown in the inset, and they lie exactly on top of each
+other, as hedging via CDS is modelled as a zero-sum game in our description.
+    Figure 4 investigates the effect of hedging inside the banking sector more systematically. Starting from
+
+
+                                                     15
+         0.0385                                                                                                       0.405
+                                                 0.01
+
+                                                0.009                                                                   0.4
+          0.038                                 0.008
+                                                                                                                      0.395
+                      P(m = 0.8) , P(m = 0.9)
+                                                0.007
+
+                                                0.006
+                                                                                                                       0.39
+         0.0375                                 0.005
+
+                                                0.004
+                                                                                                                      0.385
+
+
+
+
+                                                                                                            FaR0.99
+                                                0.003
+   <m>
+
+
+
+
+          0.037                                 0.002                                                                  0.38
+                                                0.001
+                                                        0   0.2   0.4        0.6   0.8   1
+                                                                        fh                                            0.375
+         0.0365
+                                                                                                                       0.37
+                                                                                                                      0.365
+          0.036
+                                                                                                                       0.36
+         0.0355                                                                                                       0.355
+                  0                                 0.2           0.4              0.6       0.8      1                       0   0.2   0.4        0.6   0.8   1
+                                                                             fh                                                               fh
+
+
+
+
+Figure 4: Left: Average fraction hmi of defaulted banks as a function of the fraction fh of the baseline-
+scenario exposure to firms that is hedged within the banking sector, the remainder remaining unhedged.
+The inset shows the value of the probability density function P (m) evaluated at m = 0.8 (upper curve) and
+m = 0.9 (lower curve) as a function of fh . Right: Fraction at Risk at the 99% confidence level as a function
+of the fraction of baseline-scenario exposure to firms hedged within the banking sector
+
+the baseline scenario, we look at the behaviour of a set of risk-measures as a function of the fraction fh
+of baseline exposures of banks to firms which are hedged inside the banking
+                                                                        R
+                                                                                sector, the remaining fraction
+remaining unhedged. The left panel shows the average fraction hmi = dm mP (m) of defaulted banks. This
+average fraction initially decreases as a function of fh , but starts to rise again as fh is increased beyond
+fh ≃ 0.4, with the average fraction in the fully hedged situation being more than 3.5% higher than that in
+the fully unhedged baseline scenario! Looking at the probability density function P (m) of the fraction of
+defaulted banks at a given level m, it shows a monotone increase as a function of fh at large m, rising to
+almost twice the baseline level at full hedging fh = 1 for m = 0.8, with only a minute initial drop, and to
+three times the baseline level at full hedging for m = 0.9.
+    Alternatively, and in close analogy to the Value at Risk (VaR) concept, we are led to introduce the notion
+of Fraction at Risk (FaRq ), by which we denote the fraction of failed nodes in excess of the average fraction,
+which is not exceeded at a given confidence level q. Specifically, given a confidence level q, one defines the
+q-quantile mq of m via Prob{m ≤ mq } = q, and in terms of these
+
+                                                                                                   FaRq = mq − hmi .                                               (51)
+
+The right panel of Fig 4 exhibits the behaviour of FaRq at the 99% confidence level as a function of
+the fraction fh of baseline exposures to firms which is hedged inside the banking sector. Its behaviour is
+qualitatively similar to that of the average fraction hmi, exhibiting a minimum at a slightly smaller value
+fh ≃ 0.3, and rising to a level which at full hedging is 10% above baseline level. Note once more that the
+loss distribution is independent of the level of hedging within the banking sector.
+    In the first panel of Fig. 5, we compare the loss distribution for the baseline-scenario with a situation
+where either one third or two thirds of the baseline-exposure to firms are hedged by CDS, but now with
+protection provided by the insurance sector , thereby supposedly deflecting all potential losses from the
+hedged component into the insurance sector. The idea of CDS being that they would provide protection
+against losses, one might thus naively expect that hedging a fraction fh of original exposures with insurers
+would lead to a saturation of maximal losses inside the banking sector at the residual fraction 1 − fh of
+exposures, which remains unhedged. The figure clearly shows that this naive expectation is incorrect: for
+both, fh = 1/3, and fh = 2/3, we find that the loss distribution gives non-negligible weight to losses in excess
+of the naively expected saturation level, which would be at a fraction 1 − fh of the baseline exposures. This
+is due to the fact that under very adverse economic conditions the providers of protection may eventually
+
+                                                                                                          16
+                                                                            100
+
+               10
+                                                                             10
+
+
+                1                                                             1
+
+
+              0.1                                                            0.1
+    P(L)
+
+
+
+
+                                                                   P(L)
+                                                                            0.01
+             0.01
+
+                                                                           0.001
+            0.001
+                                                                          0.0001
+           0.0001
+                 -0.2   0   0.2   0.4       0.6   0.8   1   1.2                -0.2   0   0.2   0.4   0.6   0.8   1   1.2   1.4   1.6   1.8
+                                        L                                                                   L
+
+
+
+Figure 5: Left: Loss distributions for the baseline-scenario (S0 , red full line), compared to scenarios where
+either one third (S5 , green long-dashed) or two thirds (S6 , blue short-dashed) of the average exposure to
+firms are hedged by CDS, but now with protection provided by the insurance sector , which reduces the tail
+risk of large losses, but does not completely eliminate it. Right: Here the baseline-scenario (S0 , red full line)
+is compared with situations where banks have completely hedged their exposures through CDS and used
+this to either double (S7 , green long-dashed) or triple (S8 , blue short-dashed) the size of their loan books.
+
+
+also collapse, rendering loans effectively unhedged.
+    The second panel compares the baseline scenario with situations where banks use complete hedging via
+CDS to double or triple the size of their loan books, hedging half the original exposure within the banking
+sector, and the remainder with insurers. The figure clearly reveals an incentive for such a strategy, namely
+typical earnings that are increased in proportion to the loan-book expansion. However, once the expansion
+becomes significant, there is a noticeable risk of incurring significantly higher losses within the banking sector
+as well, despite the fact that the majority of the exposures is hedged with insurers. Any losses observed
+in excess of half the baseline exposure would in these scenarios naively be expected to be absorbed by the
+insurers. The figure once more clearly shows that they are not. Observed excess losses do in fact increase
+with the expansion of loan-books, as this leads insurers being exposed to larger risk, and thereby to larger
+default rates in the insurance sector, effectively removing protection and reflecting a sizeable fraction of
+losses back into the banking sector. While deflecting losses into the insurance sector appears to ‘effectively’
+reduce the size of the maximum loss, it does in principle not do this completely. It just considerably reduces
+the probability of incurring losses close to maximal. In other words, the tail risk of extreme losses cannot
+be eliminated completely.
+    Had the corresponding expansion of loan books happened with protection through CDS entirely within
+the banking sector, this would — according to results discussed above — have exposed the banking sector as
+a whole to the full risk, with maximum losses at twice or three times the original exposure level, just as in
+the corresponding unhedged case, as we have seen that hedging through CDS is a zero-sum game and does
+not affect the loss distribution at system level. A loss-distribution for the case of loan-books expanded by a
+factor of two is actually displayed in the left panel of Fig. 3.
+    Let us finally turn to speculative CDS, which nowadays account for approximately two thirds of the total
+CDS market. It follows from Eqs (47) and (49) that speculative CDS contracts, too, amount to zero-sum
+games. Thus, any speculative CDS taken out inside the banking sector only reshuffle losses within the sector,
+without altering the distribution of losses per node. This is illustrated in the inset of the left panel of Fig.
+6. Yet, although speculative CDS amount to zero-sum games and thus do not alter the distribution of losses
+per node in the sector, there is a marked effect on the distribution of the fraction of defaulted banks, which
+develops significantly fatter tails at high default fractions once exposures taken on via speculative CDS
+become sizeable, as shown in the main left panel of Fig. 6. As was the case with CDS used for hedging,
+
+                                                                  17
+              100
+                                             10
+
+
+                                              1                                                                         10
+               10
+                                            0.1
+
+
+
+
+                                  P(L)
+                                           0.01                                                                          1
+                1
+                                          0.001
+    P(m)
+
+
+
+
+                                                                                                                       0.1
+
+
+
+
+                                                                                                             P(L)
+                                         0.0001
+              0.1                              -0.2    0    0.2   0.4
+                                                                        L
+                                                                            0.6   0.8       1   1.2
+
+
+
+
+             0.01                                                                                                     0.01
+
+
+            0.001                                                                                                    0.001
+
+
+           0.0001                                                                                                   0.0001
+                 -0.2   0   0.2   0.4                 0.6         0.8                   1             1.2                 -0.2   0   0.2   0.4       0.6   0.8   1   1.2
+                                             m                                                                                                   L
+
+
+
+Figure 6: Left: Distribution of the fraction of defaulted banks in the baseline scenario (S0 , red full line),
+compared to situations where speculative CDS of a volume matching that of the base-line exposure (S9 ,
+green long-dashed) or twice that of the base-line exposure (S10 , blue short-dashed) have been taken out
+within the banking sector. The corresponding loss curves are shown in the inset, and they lie exactly on
+top of each other, as losses due to speculative CDS, too, are modelled as a zero-sum game. Right: Loss
+distributions for the baseline-scenario (S0 , red full line), compared to situations with additional speculative
+CDS taken out in equal measure with banks and insurers with KBF         B = KI
+                                                                                 BF = (0.25, 0.125) (S11 , green
+                    B        I
+long-dashed), or KBF = KBF = (0.5, 0.25) (S12 , blue short-dashed).
+
+
+this result clearly exhibits the contagious and destabilizing effect of speculative CDS on a systemic level, for
+which the additional contagion channels created by these contracts must be held responsible.
+    By contrast, to the extent that speculative CDS are taken out with insurers as protection sellers, these
+create income for the banking sector, in particular in times of economic stress, which then suppresses the
+loss distribution at large losses. This is clearly borne out by the results shown in the right panel of Fig.
+6. However, this income is provided by inducing equally large losses within the insurance sector which is
+chosen to take the counter-position, and concentrating on losses within the banking sector therefore paints
+a picture too rosy for the financial sector as a whole.
+    It would be fair to argue that the results just shown for the effect of speculative CDS taken out within
+the banking sector are to some extent counter-intuitive — to find the probability of large default rates in
+the banking sector growing with the volume of speculative CDS, without seeing a corresponding effect in
+loss distributions. In the way these scenarios are set up, this is a consequence of the fact that CDS contracts
+amount to a zero-sum game, in conjunction with assuming that there will on average not be a negative
+                                                                (d)
+feedback of defaults within the banking sector by choosing JBB = (0, 0.5). This could, however, be regarded
+as a too optimistic assumption. Indeed, if one were to assume that wealth positions of banks will be on
+average negatively affected by other defaults in the banking sector, this picture changes as demonstrated
+in the left panel of Fig. 7. Despite the fact that the money-streams associated with CDS contracts still
+amount to a zero-sum game, the additional defaults created by contagion through these speculative CDSs
+now induce additional losses per node within the banking sector, as a default of a bank is now assumed on
+average have a detrimental effect on the wealth position of other banks via direct economic interactions, by
+          (d)
+taking JBB = (0.25, 0.5). The right panel investigates this effect more systematically by looking at how the
+value at risk (VaR) of the loss distribution for the banking sector evolves with the volume of speculative
+CDS taken out inside the sector. Measuring this volume in units of the unhedged baseline-exposure, we
+put KBF B = f (1, 0.5). The lower curve takes the baseline-scenario as its starting point, for which there
+                h
+                                                                                     (d)
+is on average no negative feedback of defaults within the banking sector, i.e. JBB = (0, 0.5). By contrast,
+we take the modified base-line-scenario with on average negative feedback of defaults inside the banking
+
+
+
+                                                                                                            18
+                                                                                     0.84
+               10                                                                    0.82
+                                                                                      0.8
+                                                                                     0.78
+                1
+                                                                                     0.76
+
+
+
+
+                                                                           VaR0.99
+                                                                                     0.74
+    P(L)
+
+
+
+
+              0.1                                                                    0.72
+                                                                                      0.7
+                                                                                     0.68
+             0.01                                                                    0.66
+                                                                                     0.64
+                                                                                     0.62
+            0.001                                                                           0   0.5   1   1.5   2   2.5   3
+                 -0.2         0   0.2   0.4   0.6   0.8   1   1.2   1.4                                   fh
+                                              L
+
+
+Figure 7: Left: Loss distributions for the modified baseline-scenario (S̃0 , red full line), compared to similarly
+modified situations where speculative CDS of a volume matching that of the base-line exposure (S̃9 , green
+long-dashed) or twice that of the base-line exposure (S̃10 , blue short-dashed) have been taken out within the
+banking sector. Despite the fact that (speculative) CDS amount to a zero-sum game, there is now an effect
+on loss distributions due to direct economic interactions within the banking sector, which are on average
+cooperative. Right: Value at risk at the 99% confidence level as a function of the volume fh of additional
+speculative CDS (in units of the unhedged baseline-exposure) taken out within the banking sector. Lower
+                    (d)                                                                      (d)
+curve: results for JBB = (0, 0.5) as in S0 . Upper curve: results using the results for JBB = (0.25, 0.5) as in
+S̃0 .
+
+                        (d)
+sector, i.e. JBB = (0.25, 0.5), as the starting point for the upper-curve. The points at fh = 1 and fh = 2 on
+the lower curve would represent scenarios S9 and S10 , respectively; on the upper curve they represent the
+corresponding modified scenarios S̃9 and S̃10 . For the lower curve without negative feedback, speculative
+CDS taken out inside the banking sector do not change the loss-distribution and hence leave the VaR
+invariant. The upper curve on the other hand shows that, as soon as there is negative feedback of defaults
+through direct interactions inside the banking sector, the increased probability of large default rates created
+by speculative CDS exposures does modify the loss distribution for the sector, leading to a substantial rise
+in the VaR.
+    Analogous negative feedback effects could be created by assuming that firms will on average be adversely
+                                                             (d)     (d)  (d)         (d)
+affected by defaults in the banking sector by choosing JF B = (J¯F B , JF B ) with J¯F B > 0. This would then
+lead to higher default rates in the firm sector, which in turn would create further losses in the financial
+sector through additional loans that will have to be written off. In the scenarios looked at within the present
+                                                                                 (d)
+study we have so far not included this kind of negative feedback by taking JF B = (0.0), though post-crisis
+debates revolving around the reluctance of banks to lend to firms could well justify introducing it.
+
+
+6          Summary and Discussion
+In summary, we have proposed a model which allows us to analyze contagion dynamics and systemic risk
+in networks of financial dependencies which include exposures created by CDS contracts as additional
+contagion channels. The model generalizes earlier work [13, 14, 16] on the influence of economic interactions
+on credit risk. The main additional features are (i) the presence of three-particle interactions, and (ii) the
+non-Markovian nature of contagion dynamics in systems with CDS contracts.
+    We have investigated a synthetic version of the problem using a stochastic setting in which we assume
+weighted Erdös-Renyi random graph structures [41] describing the interconnected networks of mutual ex-
+posures of the economic players, taken to include firms F , banks B, and insurers I, and analogous random
+
+
+                                                                          19
+graph structures containing hyper-edges linking three network nodes through CDS contracts.
+     Our main result can be summarized as follows: while CDS can help to reduce losses under normal or
+favourable conditions – the terms ‘normal’ and ‘favourable’ being defined here with respect to the distribution
+of the macro-economic component ξ0 of the noise – they cannot completely eliminate the tail risk of very
+large losses, and may in fact amplify contagion and losses in times of stress, in particular if CDS are used to
+expand loan portfolios under the (wrong) assumption that hedging would essentially offload any additional
+risks from banks’ balance sheets.
+     Our results complement those of a recent empirical study of Markose et al. [31], who reconstruct the
+network of CDS-exposures of 26 major US banks and an additional so-called outside-entity which repre-
+sents total CDS exposures of these 26 banks to non-US financial institutions; data used are as recorded
+in the 4th quarter of 2008. Interactions that would link these exposures to the economic fate of reference
+entities outside the network of these 26(+1) banks are not included in the study. The network of CDS
+exposures is constructed using market share as a proxy, and is dominated by the market share of three
+major players. A series of stress tests performed by these authors which involve simulating consequences
+of a failure of any of the major players within the reconstructed network of CDS exposures shows severe
+knock-on effects when payouts on CDS referencing these failed entities are taken into account (Experiment
+2 in [31]), clearly demonstrating the destabilizing effect of CDS within that specific system. As Markose et
+al. look at one specific system, the relative importance of various properties which characterize the financial
+systems macroscopically is difficult to ascertain. In particular it remains open how far conclusions based on
+general statistical characteristics of large networks (such as a “small-world” or clustering property, or the
+May-Wigner stability criterion [43]) can carry for a network containing just 27 nodes.
+     Our investigation takes a more generic approach than [31]. In particular we also model the effect of eco-
+nomic links between the financial sector and the ‘real economy’, and we look at stability and at distributions
+of losses and default rates of the entire economic system throughout economic cycles.
+     In the present study, we have restricted our attention to looking at loss distributions and distributions of
+default rates in the banking sector. Indeed, we have used the insurance sector in the present study only to
+act as a buffer which can absorb losses which are then no longer ‘seen’ in the banking sector, though only to
+the extent that insurers survive such loss-taking. As it stands, we have not yet modelled insurers as directly
+connected also to the real economy (the firm sector), which would allow to model more credible income
+mechanisms for them. We would therefore at this stage regard it as premature to attach much significance
+to details of loss-distributions inside the insurance sector, which is why we have not included them here.
+     We are under no illusion to believe that the simple probabilistic networks of direct and CDS exposures
+as set in the present study up would provide a realistic description of economic dependencies. For the sake
+of analytic tractability our study has so far been restricted to a situation where the average number of direct
+mutual exposures and — in the case of financial institutions — also the average number of CDS contracts
+they are involved in is large, entailing that relative fluctuations about these average numbers tend to be
+small. Future work will have to include introducing more realistic network topologies, exhibiting in particular
+stronger heterogeneity of economic players. Including these will considerably complicate the mathematical
+analysis, though it appears that the tools developed in [44] could be adapted to treat situations with more
+realistic levels of heterogeneity. Numerical simulations would naturally provide another route that could be
+taken as an alternative. Finally, there are other contagion mechanisms which we have so far omitted; they
+include the role of capital costs and of losses on SPV credit enhancements induced by breakdown of CDS
+cover [31], as well as knock-on effects created by liquidity risks [35].
+     Yet, in spite of the many simplifying assumptions still contained in the present study, we are confident
+that our main message concerning the contribution of CDS to systemic risk, which we extract from a com-
+parison of scenarios with and without CDS, holds tight and will survive (re-)introducing further microscopic
+detail, through calibration or otherwise.
+     We believe that our model adds a new dimension to research on credit contagion, and that it could even-
+tually feed into a rational underpinning of an improved regulatory framework for credit derivative markets.
+Such potential could in particular derive from results of the form indicated in Fig 4 which demonstrate
+
+
+                                                       20
+that there might be levels of hedging with are optimal with respect to a certain set of risk measures, or
+those in Fig 7 which quantify the destabilizing effect of speculative CDS exposures. However, further work
+is needed to see whether and in which form these features will survive the introduction of more realistic
+network topologies and exposure statistics.
+
+
+References
+ [1] A. G. Haldane. Rethinking the Financial Network. www.bankofengland.co.uk/publications/speeches/2009,
+     2009.
+
+ [2] A. Turner, A. Haldane, P. Woolley, S. Wadhwani, A. Smithers, A. Large, J. Kay, and M. Wolf. The
+     Future of Finance: The LSE Report. LSE, 2010.
+
+ [3] ECB. Credit Default Swaps and Counterparty Risk. www.ecb.int/pub, 2009.
+
+ [4] A. G. Haldane and R. M. May. Systemic Risk in Banking Ecosystems. Nature, 469:351–355, 2011.
+
+ [5] D. Lando. On Cox Processes and Credit Risky Securities. Rev. Deriv. Res., 2:99–120, 1998.
+
+ [6] D. Duffie and K. Singleton. Modeling Term Structure Models of Defaultable Bonds. Rev. Fin. Stud.,
+     12:197–226, 1999.
+
+ [7] M. Davis and V. Lo. Infectious Defaults. Quant. Fin., 1:111–115, 1999.
+
+ [8] R. Jarrow and S. Turnbull. Pricing Derivatives on Financial Securities Subject to Credit Risk. J. Fin.,
+     56:1765–1799, 2001.
+
+ [9] D. Li. On Default Correlation: a Copula Function Approach. J. Fixed Inc., 9:43–54, 2001.
+
+[10] R. Frey and J. Backhaus. Interacting Defaults and Counterparty Risk: a Markovian Approach. Working
+     Paper, University of Leipzig, 2003.
+
+[11] E. Rogge and P. J. Schönbucher. Modelling Dynamic Portfolio Credit Risk. Working Paper. Imperial
+     College, London, ABN Amro Bank, London, and ETH, Zürich, 2003.
+
+[12] K. Giesecke and S. Weber. Cyclical Correlation, Credit Contagion, and Portfolio Losses. J. Bank. Fin.,
+     28:3009–3036, 2004.
+
+[13] P. Neu and R. Kühn. Credit Risk Enhancement in a Network of Interdependent Firms. Physica A,
+     342:639–655, 2004.
+
+[14] J. P. L. Hatchett and R. Kühn. Effects of Economic Interactions on Credit Risk. J. Phys. A, 39:2231–
+     2251, 2006.
+
+[15] D. Egloff, M. Leippold, and P. Vannini. A Simple Model of Credit Contagion. J. Bank. Fin., 31:2475–
+     2492, 2007.
+
+[16] J. P. L. Hatchett and R. Kühn. Credit Contagion and Credit Risk. Quant. Fin., 9:373–382, 2009.
+
+[17] S. Keenan. Historical Default Rates of Corporate Bond Issuers, 1920-1999. Moody’s Investor Services,
+     2000.
+
+[18] S. R. Das, D. Duffie, N. Kapdia, and L.Saita. Common Failings: How Corporate Defaults Are Correlated.
+     J. Fin., 62:93–117, 2007.
+
+[19] D. Duffie, A. Eckner, G.Horel, and L. Saita. Frailty Correlated Default. J. Fin., 64:2089–2123, 2009.
+
+                                                    21
+[20] S. Azizpour, K. Giesecke, and G. Schwenkler. Exploring the Sources of Default Clustering, 2011.
+
+[21] J. Hull and A. White. Valuing Credit Default Swaps I: No Counterparty Default Risk. J. Deriv,
+     8(1):29–40, 2000.
+
+[22] J. Hull and A. White. Valuing Credit Default Swaps II: Modeling Default. J. Deriv, 8(3):12–22, 2001.
+
+[23] H. Haworth and C. Reisinger. Modeling Basket Credit Defaults Swaps with Default Contagion. J.
+     Cred. Risk, 3:31–67, 2007.
+
+[24] H. Haworth, C. Reisinger, and W. Shaw. Modelling Bonds and Credit Default Swaps Using a Structural
+     Model with Contagion. Quant. Fin., 8:669–680, 2008.
+
+[25] E. Errais, K. Giesecke, and L. Goldberg. Affine Point Processes and Portfolio Credit Risk. Siam J.
+     Financial Math., 1:642–665, 2010.
+
+[26] R. Frey and J. Backhaus. Pricing and Hedging of Portfolio Credit Derivatives with Interacting Default
+     Intensities. Int. J. of Theor. Appl.Fin., 11:611–634, 2008.
+
+[27] D. Brigo and K. Chourdakis. Counterparty Risk for Credit Default Swaps: Impact of Spread Volatility
+     and Default Correlation. Int. J. Theor. Appl. Fin., 12:1007–1026, 2009.
+
+[28] R. Frey and J. Backhaus. Dynamic Hedging of Synthetic CDO-Tranches with Spread- and Contagion
+     Risk. J. Econ. Dyn. Contr., 34:710–724, 2010.
+
+[29] A. Cousin, M. Jeanblanc, and J.-P. Laurent. Hedging CDO Tranches in a Markovian Environment. In
+     R. A. Carmona, E. Cinlar, I. Ekeland, and E. Jouini, editors, Paris-Princeton Lectures on Mathematical
+     Finance 2010, pages 1–62. Springer, Berlin, Heidelberg, 2011.
+
+[30] P. Jorion and G. Zhang. Good and Bad Credit Contagion: Evidence From Credit Default Swaps. J.
+     Fin. Econ., 84:860–883, 2007.
+
+[31] S. Markose, S. Giansante, M. Gatkowski, and A. R. Shaghaghi. Too Interconnected To Fail: Financial
+     Contagion and Systemic Risk In Network Model of CDS and Other Credit Enhancement Obligations of
+     US Banks. Presentation given at the ECB Workshop on Recent Advances in Modelling Systemic Risk
+     Using network, October 2009,COMISEF Working Papers Series WPS-033 21/04/2010, 2010.
+
+[32] H. Elsinger, A. Lehar, and M. Summer. Risk Assessment for Banking Systems. Management Science,
+     52:1301–1314, 2006.
+
+[33] F. Schweitzer, G. Fagiolo, D. Sornette, F. Vega-Redondo, A. Vespignani, and D. R. White. Economic
+     Networks: The New Challenges. Science, 325:422–425, 2009.
+
+[34] R. Cont, E. Bastos e Santos, and A. Moussa. Network Structure and Systemic Risk in Banking Systems.
+     working paper, SSRN-1733528, 2009.
+
+[35] P. Gai an S. Kapadia. Contagion in financial Networks. Proc. R. Soc. A, 466:2401–2423, 2010.
+
+[36] H. Amini amd R. Cont and A. Minca. Stress Testing the Resilience of Financial Networks. preprint,
+     SSRN-1731292, to appear in Int. J. Theor. Appl. Fin, 15, 2010.
+
+[37] F. Caccioli, P. Vivo, and M. Marsili. Eroding Market Stability by Proliferation of Financial Instruments.
+     Eur. Phys. J. B, 71:467–479, 2009.
+
+[38] ISDA. ISDA Market Survey Annual Data. www.isda.org, 2010.
+
+
+
+                                                     22
+[39] B. Derrida, E. Gardner, and A. Zippelius. An exactly soluble asymmetric neural network model.
+     Europhys. Lett., 4:167–173, 1987.
+
+[40] C. De Dominics. Dynamics as Substitute for Replicas in Systems with Quenched Random Impurities.
+     Phys. Rev. B, 18:4913–4919, 1978.
+
+[41] B. Bollobàs. Random Graphs. Cambridge Univ. Press, Cambridge, 2001.
+
+[42] Basel Committee on Banking Supervision. International Convergence of Capital Measurement and
+     Capital Standards: A Revised Framework. Part 2, Section III: Credit Risk - The Internal Ratings
+     Based Approach. www.bis.org, 2005.
+
+[43] R. M. May. Will a Large Complex System be Stable? Nature, 238:413–414, 1972.
+
+[44] J. P. L. Hatchett, B. Wemmenhove, I. Pérez Castillo, T. Nikoletopoulos, N. S. Skantzos, and A. C. C.
+     Coolen. Parallel Dynamics of Disordered Ising Spin Systems on Finitely Connected Random Graphs.
+     J. Phys. A, 37:6201–6220, 2004.
+
+
+A     Correlations Needed for Loss Variances
+In this appendix we collect the calculation of two-time correlations that are needed for the calculations of
+variances for the various loss types, as we have encountered them in the calculation of the interest-interest
+contribution (36) and the contagion interest contribution (37) to the loss variance for unhedged loans. We
+will derive only contributions of individual counter-parties, or pairs of counter-parties, where necessary for
+losses that involve CDS-contracts.
+    Key identities that will be used repeatedly are
+
+                                   nj,τ nj,τ ′ = nj,τ < ,            (1 − nj,τ )(1 − nj,τ ′ ) = (1 − nj,τ > )                                           (52)
+
+with τ < = min{τ, τ ′ }, and τ > = max{τ, τ ′ }
+    We begin with the correlations required for the interest-interest, fee-fee, and interest-fee contributions
+as they are independent of loss-type in which they occur
+    The interest-interest contribution to variances requires the evaluation of
+                      t
+                    t X                                          t
+                                                                                                          ′
+                                  hǫijτ ǫijτ ′ i = ǫ2ss′               (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 h(1 − nj,τ )(1 − nj,τ ′ )i
+                    X                                            X
+           Vǫ−ǫ =
+                    τ =1 τ ′ =1                                 τ,τ ′ =1
+
+Using (52) we can rewrite this as
+                          t
+                                                   " τ −1                                             t
+                                                                                                                                                    #
+                                                                           τ ′ −1                                        τ ′ −1
+        Vǫ−ǫ = ǫ2ss′             (1 + ǫss′ )τ −1
+                          X                          X                                                X
+                                                             (1 + ǫss′ )            h(1 − nj,τ )i +            (1 + ǫss′ )        h(1 − nj,τ ′ )i
+                          τ =1                         τ ′ =1                                         τ ′ =τ
+                            t                      h                            i
+                                 (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 − 1 h(1 − nj,τ )i
+                          X
+              = ǫss′
+                          τ =1
+                               t                         h                          i
+                                                   ′                       ′
+                                    (1 + ǫss′ )τ −1 (1 + ǫss′ )τ − 1 h(1 − nj,τ ′ )i
+                               X
+                    +ǫ   ss′
+                               τ ′ =1
+
+Exchanging τ ↔ τ ′ in the last line allows to combine the result into
+                                        t                        h                                               i
+                                            (1 + ǫss′ )τ −1 (1 + ǫss′ )τ −1 + (1 + ǫss′ )τ − 2 h(1 − nj,τ )i
+                                        X
+                     Vǫ−ǫ = ǫss′                                                                                                                        (53)
+                                        τ =1
+
+
+
+                                                                               23
+   Next, consider the fee-fee contribution
+                t
+              t X                                             t
+                                                            t X
+                              k fk i = f2
+              X                                             X
+  Vf −f =                   hfij,τ ij,τ ′ 0                               h(1 − ni,τ )(1 − nj,τ )(1 − nk,τ )(1 − ni,τ ′ )(1 − nj,τ ′ )(1 − nk,τ ′ )i
+              τ =1 τ ′ =1                                   τ =1 τ ′ =1
+                                                                t
+                                                             2
+                                                               X
+                                                      +f                h(1 − ni,τ )(1 − nj,τ )(1 − nk,τ )i
+                                                                 τ =1
+
+For the dynamics we need it only conditioned on ni,t = 0, hence ni,τ = 0, t ≤ τ . Using (52) we get
+                                                                  t
+                                                                        [f02 (2τ − 1) + f 2 ] h(1 − nj,τ )(1 − nk,τ )i
+                                                                  X
+                                        Vf −f               =                                                                                            (54)
+                                                  ni,t =0
+                                                                  τ =1
+
+    The fee-interest contribution finally (for the dynamics needed only conditioned on ni,t = 0, i.e. the
+protection buyer in (hb)/(sb) positions or the protection seller in (hs)/(ss) positions being alive) is evaluated
+along similar lines, giving
+                    t                                                                            τ
+                            "                                                                                                                      #
+                              [(1 + ǫss′ )τ −1 − 1]h(1 − nj,τ )(1 − nk,τ )i +                         (1 + ǫss′ )τ −1 h(1 − nj,τ )(1 − nk,τ ′ )i
+                    X                                                                            X
+    Vf −ǫ = f0                                                                                                                                           (55)
+                    τ =1                                                                         τ ′ =1
+
+The remainder is specific to individual loss positions.
+For unhedged loans (u)
+— the contagion-interest contribution to the variance requires
+                                          t                                                          t
+                         (u)
+                                               (1 + ǫss′ )τ −1 hnj,t (1 − nj,τ )i = ǫss′                  (1 + ǫss′ )τ −1 h(nj,t − nj,τ )i
+                                          X                                                          X
+                     Vc−ǫ = ǫss′                                                                                                                         (56)
+                                         τ =1                                                        τ =1
+
+For the protection buyer position (hb) in hedged loans
+— the contagion-contagion contribution to the variance requires
+                                        t
+                       (hb)             X
+                   Vc−c          =               h(nj,τ − nj,τ −1 )(nj,τ ′ − nj,τ ′ −1 )nk,τ nk,τ ′ i
+                                      τ,τ ′ =1
+                                         τ
+                                       t X
+                                       X                     h                                                                        i
+                                 =                 hnk,τ ′ nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ −1 − nj,τ nj,τ ′ −1 − nj,τ ′ nj,τ −1 i
+                                      τ =1 τ ′ =1
+                                         X t     Xt                 h                                                                      i
+                                      +                     hnk,τ nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ −1 − nj,τ nj,τ ′ −1 − nj,τ ′ nj,τ −1 i
+                                          τ =1 τ ′ =τ +1
+
+Using (52) we find that all terms but the τ ′ = τ contribution in the square bracket of the first sum cancel,
+and similarly all terms in the square brackets of the second sum, giving
+                                                                      t
+                                                               (hb) X
+                                                             Vc−c =      h(nj,τ − nj,τ −1 )nk,τ i                                                        (57)
+                                                                    τ =1
+
+— the contagion-fee contribution is of the form
+                              t                                                      t
+  (hb)                        X
+                                                             k i=f
+                                                                                     X
+Vc−f               =                 h(nj,τ − nj,τ −1 )nk,τ fij,τ ′ 0                          h(nj,τ − nj,τ −1)nk,τ (1 − nj,τ ′ )(1 − nk,τ ′ )i
+         ni,t =0
+                         τ,τ ′ =1                                                   τ,τ ′ =1
+                                  t h
+                                t X
+                                X                                                                                                                          i
+                   = f0                       h(nj,τ − nj,τ nj,τ ′ )(nk,τ − nk,τ nk,τ ′ )i − h(nj,τ −1 − nj,τ −1 nj,τ ′ )(nk,τ − nk,τ nk,τ ′ )i
+                                τ =1 τ ′ =1
+                                X t X   τ                                                        t τX
+                                                                                                 X  −1
+                   = f0                       h(nj,τ − nj,τ ′ )(nk,τ − nk,τ ′ )i − f0                          h(nj,τ −1 − nj,τ ′ )(nk,τ − nk,τ ′ )i ,
+                                τ =1 τ ′ =1                                                      τ =1 τ ′ =1
+
+
+                                                                                   24
+where we exploit the fact that there are no τ ′ > τ contributions, and further that the τ ′ summation in the
+first sum in the last line also effectively extends only to τ − 1, hence
+                                                               t τX
+                                                                  −1
+                                       (hb)                    X
+                                     Vc−f               = f0                          h(nj,τ − nj,τ −1 )(nk,τ − nk,τ ′ )i               (58)
+                                              ni,t =0
+                                                               τ =1 τ ′ =1
+
+— the contagion-interest contribution is
+                                  t
+                   (hb)           X
+              Vc−ǫ        =                h(nj,τ − nj,τ −1 )nk,τ ǫij,τ ′ i
+                                τ,τ ′ =1
+                                         t
+                                       t X
+                                                                       ′
+                                                   (1 + ǫss′ )τ −1 h(nj,τ − nj,τ −1 )nk,τ (1 − nj,τ ′ )i
+                                       X
+                          = ǫss′
+                                       τ =1 τ ′ =1
+                                         t τX  −1                                 h                                         i
+                                                                       ′
+                                                   (1 + ǫss′ )τ −1 h nj,τ − nj,τ −1 − nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ nk,τ i
+                                       X
+                          = ǫss′
+                                       τ =1 τ ′ =1
+                                t
+                                       h(nj,τ − nj,τ −1 )nk,τ i [(1 + ǫss′ )τ −1 − 1]
+                                X
+                          =                                                                                                             (59)
+                                τ =1
+
+Here we have exploited the fact that the contributions inside the square bracket in the next-to-last line
+vanish for τ ′ ≥ τ .
+For the protection seller position (hs) in hedged loans we obtain simplified versions of those for the
+(hb) position. Results are needed conditioned on ni,t = 0.
+— the contagion-contagion contribution is obtained by omitting the nk,τ factors in the corresponding (hb)
+formula, giving
+                                                                           t
+                                                (hs)                       X
+                                              Vc−c                 =              h(nj,τ − nj,τ −1 )i = hnj,t i                         (60)
+                                                        ni,t =0
+                                                                           τ =1
+
+— the contagion-fee contribution gives
+                                                                   t τX
+                                                                      −1
+                                        (hs)                       X
+                                      Vc−f                  = f0                       h(nj,τ − nj,τ −1 )(1 − nk,τ ′ )i                 (61)
+                                               ni,t =0
+                                                                   τ =1 τ ′ =1
+
+For the protection buyer position (sb) in speculative CDS contracts
+— the contagion-contagion contribution to the variance requires
+                           t
+            (sb)           X
+          Vc−c      =                h(nj,τ − nj,τ −1 )(nj,τ ′ − nj,τ ′ −1 )(1 − nk,τ )(1 − nk,τ ′ )i
+                          τ,τ ′ =1
+                            τ
+                          t X
+                          X                              h                                                                      i
+                    =                  h(1 − nk,τ ) nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ −1 − nj,τ nj,τ ′ −1 − nj,τ ′ nj,τ −1 i
+                          τ =1 τ ′ =1
+                             X t     Xt                            h                                                                i
+                          +                    h(1 − nk,τ ′ ) nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ −1 − nj,τ nj,τ ′ −1 − nj,τ ′ nj,τ −1 i
+                              τ =1 τ ′ =τ +1
+
+Using (52) we find that all terms but the τ ′ = τ contribution in the square bracket of the first sum cancel,
+and similarly all terms in the square brackets of the second sum, giving
+                                                               t
+                                                     (sb)      X
+                                                 Vc−c =                h(nj,τ − nj,τ −1 )(1 − nk,τ )i                                   (62)
+                                                               τ =1
+
+
+
+
+                                                                                       25
+— for the contagion-fee contribution we have
+                                    t
+        (sb)                        X
+                                                                           k i
+      Vc−f                 =                 h(nj,τ − nj,τ −1 )(1 − nk,τ )fij,τ ′
+               ni,t =0
+                                  τ,τ ′ =1
+                                          t
+                                          X
+                           = f0                  h(nj,τ − nj,τ −1 )(1 − nk,τ )(1 − nj,τ ′ )((1 − nk,τ ′ )i
+                                      τ,τ ′ =1
+                                      t τX
+                                      X  −1                             h                                             i
+                           = f0                      h(1 − nk,τ ) nj,τ − nj,τ nj,τ ′ − nj,τ −1 + nj,τ −1 nj,τ ′ i
+                                      τ =1 τ ′ =1
+                                      X t X   t                         h                                             i
+                                  +                  h(1 − nk,τ ′ ) nj,τ − nj,τ nj,τ ′ − nj,τ −1 + nj,τ −1 nj,τ ′ i
+                                      τ =1 τ ′ =τ
+                                       Xt τX   −1                                               t
+                                                                                                X
+                           = f0                      h(nj,τ − nj,τ −1 )(1 − nk,τ )i = f0               h(nj,τ − nj,τ −1 )(1 − nk,τ )i (τ − 1) (63)
+                                      τ =1 τ ′ =1                                               τ =1
+
+where we have exploited the fact that terms in square brackets in the (τ ′ ≥ τ )-sum cancel.
+For the protection seller position (ss) in speculative CDS contracts
+— we need a contagion-contagion contribution (for the dynamics only conditioned on the seller being alive);
+it is a simplified version of the corresponding (sb) result obtained by omitting the (1 − nk,τ ) and (1 − nk,τ ′ )
+factors.
+                                               t
+                  (ss)                         X
+                Vc−c                  =                  h(nj,τ − nj,τ −1 )(nj,τ ′ − nj,τ ′ −1 )i
+                          ni,t =0
+                                              τ,τ ′ =1
+                                                τ
+                                              t X
+                                              X   h                                                                            i
+                                      =                    h nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ −1 − nj,τ nj,τ ′ −1 − nj,τ ′ nj,τ −1 i
+                                              τ =1 τ ′ =1
+                                                 X t     Xt         h                                                                 i
+                                              +                    h nj,τ nj,τ ′ + nj,τ −1 nj,τ ′ −1 − nj,τ nj,τ ′ −1 − nj,τ ′ nj,τ −1 i
+                                                  τ =1 τ ′ =τ +1
+                                              t
+                                              X
+                                      =              h(nj,τ − nj,τ −1 )i = hnj,ti ,                                                          (64)
+                                              τ =1
+
+where arguments concerning cancellations in square brackets are as for the corresponding (sb) case, and
+the last step exploits properties of a telescoping sum.
+— the contagion-fee contribution to the variance (conditioned on the seller being alive) gives, (exploiting
+telescoping sums from the start)
+                                                  t                                              t−1
+                         (ss)                     X                                              X
+                   Vc−f                   = f0           hnj,t (1 − nj,τ )(1 − nk,τ )i = f0             h(nj,t − nj,τ )(1 − nk,τ )i          (65)
+                                ni,t =0
+                                                  τ =1                                           τ =1
+
+
+
+
+                                                                                26
+

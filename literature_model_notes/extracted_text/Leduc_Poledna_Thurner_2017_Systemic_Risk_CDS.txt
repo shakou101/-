@@ -1,0 +1,969 @@
+                                                     Systemic Risk Management in Financial
+                                                      Networks with Credit Default Swaps?
+
+                                                       Matt V. Leduc1 , Sebastian Poledna1,2,3 , Stefan Thurner1,2,3,4
+                                                                 1
+                                                                   IIASA, Schlossplatz 1, 2361 Laxenburg, Austria
+                                            2
+                                                Section for Science of Complex Systems, Medical University of Vienna, Spitalgasse
+                                                                              23, 1090 Vienna, Austria
+                                                 3
+                                                   Complexity Science Hub Vienna, Josefstädterstrasse 39. 1080 Vienna, Austria
+                                                      4
+                                                        Santa Fe Institute, 1399 Hyde Park Road, Santa Fe, NM 87501, USA
+arXiv:1601.02156v2 [q-fin.RM] 13 Oct 2017
+
+
+
+
+                                                                              (August 2017)
+                                            The published version of this article appeared in the Journal of Network Theory
+                                            in Finance (2017) and is available at http://dx.doi.org/10.21314/JNTF.2017.034
+
+
+                                                    Abstract. We study insolvency cascades in an interbank system when
+                                                    banks are allowed to insure their loans with credit default swaps (CDS)
+                                                    sold by other banks. We show that, by properly shifting financial expo-
+                                                    sures from one institution to another, a CDS market can be designed
+                                                    to rewire the network of interbank exposures in a way that makes it
+                                                    more resilient to insolvency cascades. A regulator can use information
+                                                    about the topology of the interbank network to devise a systemic in-
+                                                    surance surcharge that is added to the CDS spread. CDS contracts are
+                                                    thus effectively penalized according to how much they contribute to in-
+                                                    creasing systemic risk. CDS contracts that decrease systemic risk remain
+                                                    untaxed. We simulate this regulated CDS market using an agent-based
+                                                    model (CRISIS macro-financial model) and we demonstrate that it leads
+                                                    to an interbank system that is more resilient to insolvency cascades.
+
+
+                                            Keywords: Systemic Risk, Credit Default Swaps, DebtRank, Agent-Based Mod-
+                                            els, Multiplex Networks, Interbank Systems
+                                            JEL Codes: E58, G21, G28, G32, G33, G38
+
+                                            Key Message
+
+                                             – CDS contracts can rewire the interbank network and make it more resilient
+                                               to insolvency cascades.
+                                             – CDS contracts can be penalized (e.g. taxed) according to how much they
+                                               contribute to systemic risk.
+                                             – We simulate such a regulated CDS market and show that it leads to a more
+                                               resilient interbank system
+                                            ?
+                                                Matt V. Leduc can be reached at mattvleduc@gmail.com. Sebastian Poledna can
+                                                be reached at poledna@iiasa.ac.at. Stefan Thurner (corresponding author) can be
+                                                reached at stefan.thurner@meduniwien.ac.at.
+2        Leduc, Poledna & Thurner
+
+1     Introduction
+
+Financial derivative contracts have been criticized for their role in the 2007-
+2008 financial crisis. The opacity of such contracts – and the fact that they are
+often unregulated or traded over-the-counter (OTC) – has drawn criticism, in
+particular to credit default swaps (CDSs). CDSs were created in the 1990s as
+a risk management tool by which a loan could be insured against default risk.
+Their use is however mostly speculative and has drastically increased since the
+early 2000s. By 2007, the size1 of this market (in terms of outstanding CDS
+amount) was $62.2 trillion and, although it decreased after the financial crisis of
+2007-2008, it remained considerable at about $25.5 trillion in 2012.
+     In a financial system, institutions are interconnected through a complex net-
+work of exposures. This complex web of financial exposures creates systemic
+risk: the insolvency of a particular institution and the resulting default on its
+loans can precipitate other institutions into insolvency, thereby generating an
+insolvency cascade. Studying financial systems from a network perspective has
+thus received a lot of attention in recent years. It is now known that different fi-
+nancial network topologies have different impacts on the probability of systemic
+collapse (Eisenberg and Noe (2001); Gai and Kapadia (2010); Boss et al. (2004);
+Battiston et al. (2012); Thurner and Poledna (2013)). In this sense managing
+systemic risk reduces to the technical problem of re-shaping the topology of fi-
+nancial networks. Properly used, CDSs have the effect of transferring a financial
+exposure from one institution to another. They can thus be used to change the
+topology of the financial network of interbank exposures. To understand whether
+CDSs can be efficiently used for risk management, it is thus essential to study
+the impact they have on the topology of financial networks.
+     In this article, we describe how a regulator can use CDSs to restructure the
+interbank network. Banks are exposed to each other through interbank loans
+resulting from the conduct of normal banking operations. To guard against the
+risk of default of a counter-party on a given loan, a bank can buy a CDS contract
+from another bank. A regulator can then use information about the topology of
+the interbank system to impose a systemic insurance ‘surcharge’ that is added to
+the CDS spread. This surcharge is proportional to the amount of systemic risk
+created by the contract. This effectively constitutes a mechanism that ’taxes’
+CDS contracts according to how they contribute to increasing systemic risk.
+CDS contracts that decrease systemic risk – by reallocating exposures more
+efficiently – remain untaxed. This mechanism has the effect of ‘matching’ CDS
+counter-parties in a way that reduces systemic risk. With an agent-based model
+(CRISIS macro-financial model), we demonstrate how this mechanism leads to a
+self-organized re-structuring of the interbank system that makes it considerably
+more resilient to insolvency cascades.
+     One of our contributions is to study the financial system as a multi-layer net-
+work. Here the different layers represent different types of contractual obligations
+1
+    See for example: ”ISDA: CDS Marketplace :: Market Statistics”. Isdacdsmarket-
+    place.com. December 31, 2010. Accessed on September 4, 2015.
+                 Systemic Risk Management in Financial Networks with CDSs            3
+
+(loans, derivatives). We show that insolvency cascades can spread through these
+different types of edges in non-standard ways. This complements recent treat-
+ments of systemic risk in multilayered networks (e.g. Cont and Minca (2016);
+Burkholz et al. (2016); Poledna et al. (2015); Aymanns et al. (2016)). Our main
+contribution is however to propose a mechanism to regulate the CDS market so
+as to control the formation of the interbank network (modeled as a multi-layer
+network). The existing literature2 , on the other hand, is fairly young and has
+mainly focused on the introduction of a central clearing house for derivatives
+(and the associated effects of bilateral netting) or on setting collateral levels
+(e.g. Duffie and Zhu (2011)). The only other similar mechanisms proposed were
+in Poledna and Thurner (2016); Thurner and Poledna (2013); Leduc and Thurner
+(2017). We also show that an unregulated CDS market, in which banks are al-
+lowed to speculate by buying CDS on loans that they do not own, can drastically
+increase systemic risk by creating many contagion channels.
+    The paper is organized as follows. In Section 2, we present a multi-layer
+model of the interbank system, which allows us to study how CDSs affect the
+topology of exposures between the banks. In Section 3, we introduce a measure
+of systemic risk and we characterize how a particular CDS contract increases or
+decreases systemic risk. We then discuss how a regulator can design a systemic
+surcharge mechanism for CDS contracts, which effectively rewires the interbank
+system. In Section 4, we simulate this mechanism using an agent-based model
+(CRISIS macro-financial model) and show that it can considerably improve the
+resilience of the interbank system to insolvency cascades.
+
+
+2     A Multi-Layer Network Model for the Interbank
+      System
+
+2.1    Network of Loan Exposures
+
+Let us consider a financial system composed of B banks. Based on their liquidity
+needs, these banks extend loans to each other. P  Assume that there can be more
+                                                      k          k
+than one loan between banks i and j. Let L̃ij = k lij   , where lij > 0 is the value
+                                              k       k
+of the k-th loan extended by j to i. We let lij = −lji so that L̃ij > 0 means j
+has a positive net exposure to i. This quantity then allows us to define the net
+exposure matrix as
+                                  L = max(0, L̃).                                (1)
+    A positive entry Lij > 0 represents the net exposure of j to i while Lij = 0
+means that j is not exposed to i. The net exposure matrix L defines a network
+of net exposures, as represented in Fig. 1.
+    Loans carry credit risk: in the event of bank i’s default, bank j may not
+be able to recover the net amount Lij that it has lent to bank i. The network
+of loan exposures L creates systemic risk. Indeed, the impact of the default of
+2
+    See also Markose (2012) for a treatment of systemic risk associated with the CDS
+    market using a network approach and analysis of an eigenvalue centrality-based tax.
+4      Leduc, Poledna & Thurner
+
+
+
+
+Fig. 1. Network of interbank loan exposures. Here B = 7 and the interbank system
+is thus composed of 7 banks. Each edge represents the net loan exposure between two
+banks.
+
+
+some borrower i not only affects the lender j itself, but potentially the lenders’
+creditors as well as their own creditors and so on. In the example of Fig. 1, the
+insolvency of bank 4 not only affects bank 5, but may also propagate to banks
+6 and 7, thus generating an insolvency cascade. Likewise, the lender is not only
+vulnerable to the defaults of his own borrowers, but also to the defaults of his
+borrowers’ borrowers and so on. In an interbank network, credit risk thus ceases
+to be a local property and becomes systemic. Such insolvency cascades have been
+extensively studied, e.g. Eisenberg and Noe (2001); Gai and Kapadia (2010);
+Poledna and Thurner (2016); Acemoglu et al. (2015); Battiston et al. (2012);
+Elliott et al. (2014); Amini et al. (2013). The size of an insolvency cascade is
+shown to depend on the topology of the exposures network. Systemic risk must
+thus be understood as a network property.
+    In order to guard against the risk of default of a borrower, a lending bank
+can insure its loan using a financial instrument known as a credit default swap
+(CDS).
+
+
+2.2   Basics of Credit Default Swaps (CDSs)
+
+A credit default swap (CDS) is a financial swap agreement, in which the buyer
+makes a series of periodic payments (known as ‘spread’ payments) in exchange
+for a promise that the seller will compensate the buyer in the event of default
+on some specific reference loan (or bond). If the CDS buyer holds the reference
+loan, it is thus a form of insurance contract. In the event of default on that
+reference loan, the buyer of the CDS typically receives an amount equal to the
+par value of the loan from the CDS seller. This is illustrated in Fig. 2, where a
+                                                                    k
+bank i buys CDS protection from bank j on some reference loan lmn       extended
+to bank m.
+    If, in the CDS contract of Fig. 2, the buyer (bank i) also owns the reference
+       k
+loan lmi  , then the CDS is used as insurance against the default of m. We will
+                Systemic Risk Management in Financial Networks with CDSs              5
+
+
+
+
+                                                                      (a)
+
+
+
+
+                                                                      (b)
+                                                                                    k
+Fig. 2. A typical CDS contract between buyer i and seller j on some reference loan lmn .
+(a) Transactions when there is no default of the reference entity m. (b) Transactions
+in the event of default of the reference entity m.
+6        Leduc, Poledna & Thurner
+
+refer to such a contract as a ‘covered’ CDS. In reality, the buyer of the CDS
+                                  k
+need not own the reference loan lmn  . The latter will then be referred to as a
+‘naked’ CDS and can allow the parties to speculate on the credit worthiness of
+the reference entity (bank m).
+
+
+2.3     Effect of Covered CDSs on the Interbank Network Topology
+
+In this section, we will examine the effect of covered CDSs on the interbank
+network topology. We will assume that the fulfillment of CDS contracts is guar-
+anteed by some well-capitalized regulating agency. The case of naked CDSs will
+be discussed later.
+
+                           lk
+CDS Exposures Let C̄ijmn > 0 denote the promised payment of the CDS
+contract sold by bank j to bank i in the event of default of the reference entity
+                          k                        m
+                                                         P       lk
+m on the reference loan lmn  . We can now define C̃ij = k,n C̄ijmn as the total
+promised payments on CDS contracts sold by bank j to bank i in the event of
+                       m        m            m
+default of m. We let C̃ij  = −C̃ji so that C̃ij > 0 means j has a positive net
+CDS exposure to i. This quantity then allows us to define the net CDS exposure
+matrix on the reference entity m:
+
+                                C m = max(0, C̃ m ).                          (2)
+                        m
+      A positive entry Cij > 0 represents the net CDS exposure of j to i on the
+reference entity m. In the event of m’s default, j will thus have to pay this
+                m
+amount to i. Cij  = 0 means that j has no CDS exposure to i on the reference
+entity m.
+
+
+A Two-Layer Representation for the Interbank Network Note that the
+collection of all CDS exposure matrices {C m }m=1,...,B defines a multiplex net-
+work, i.e. a network where different types of edges may exist between different
+banks. Each particular type of edge represents a net CDS exposure on a partic-
+ular reference entity m. The edge type is thus labeled by m.
+    The interbank system can thus be represented as a two-layer network: The
+first layer represents the network of loan exposures L between the B banks, while
+the second layer represents the multiplex network of CDS exposures between the
+B banks. Such a two-layer representation is similar to that used in Poledna et al.
+(2015). It is represented in Fig. 3. From that figure, we see that a directed edge
+ij of weight Lij on layer 1 represents the net loan exposure of bank j to bank i.
+                                                     m
+On the other hand, a directed edge ij of weight Cij     represents the net amount
+that bank j will have to pay bank i in the event of the default of bank m.
+    Note that the relations between the different layers are highly non-standard.
+The default of a particular bank will not only affect its creditors, but also the
+banks that have sold CDS contracts on that reference bank. It may therefore be
+difficult to measure the impact of the bankruptcy of one bank on the system as it
+depends on the interaction between the layers. If we assume that the fulfillment
+                  Systemic Risk Management in Financial Networks with CDSs                 7
+
+
+
+
+Fig. 3. A two-layer network representing the interbank system. Here B = 7 and the
+interbank system is thus composed of 7 banks. Layer 1 represents net loan exposures
+between those banks. Layer 2 represents net CDS exposures on various reference entities
+(banks).
+
+
+
+of CDS contracts is guaranteed by some well-capitalized regulating agency, then
+in the case of covered CDSs this multi-layer network can be conveniently mapped
+to a single-layer network, representing the effective net exposures 3 of banks to
+one another. This effective net exposure is defined, for any banks i and j, as
+
+                                         X       X        
+                       Leff
+                        ij = max 0, Lij −
+                                             i
+                                            Cjz +   Czi 0 j .                            (3)
+                                                 z              0
+                                                            z
+
+
+
+   This mapping of the two layers into a single exposure layer is illustrated in
+Fig. 4.
+    In Fig. 4, we see that covered CDS contracts have the effect of rewiring the
+network of loan exposures by transferring exposures from one bank to another. In
+this simple example, there are 4 banks and only one CDS exposure on reference
+entity (bank) 2. Thus bank 1 has bought a CDS from bank 3 on the reference
+bank 2. The value of the CDS exposure here is l21 so that bank 1 has insured
+its net loan exposure to bank 2 against the possible default of bank 2. This loan
+exposure l21 is thus effectively transferred to 3. It is important to emphasize that
+in Fig. 4, the buyer of the CDS (bank 1) also owns the reference loan l21 .
+
+
+3
+    Note that we allow here the netting of different asset classes. As a matter of fact there
+    are detailed international agreements on the netting procedure in the case of failure
+    of a counter-party. Typically, for deposits and loans it is customary to calculate the
+    gross exposure instead of the net exposure and derivatives can only be netted by
+    each type of derivative contract.
+8        Leduc, Poledna & Thurner
+
+
+
+
+Fig. 4. Effective Exposure with a ‘Covered’ CDS: the Topology of the Loans Exposure
+Network is ’Rewired’. We assume that the fulfillment of CDS contracts is guaranteed by
+a well-capitalized regulating agency. In this simple example, there are 4 banks (B = 4)
+                                                                                    l21
+and only one CDS exposure on reference entity 2. Since the buyer of the CDS C̄13
+(bank 1) also owns the loan l21 , the CDS contract transfers this loan exposure to the
+seller of the CDS (bank 3).
+
+
+2.4    Effect of Naked CDSs on the Interbank Network Topology
+                                                           lk
+As we saw previously, a covered CDS is a contract C̄ijmi in which the buyer of
+                                                        k
+protection (i.e. bank i) also owns the underlying loan lmi . This CDS contract is
+                                                                              k
+thus a form of insurance that i buys from j against the default of m on loan lmi .
+                                               lk
+On the other hand, a naked CDS contract C̄ijmn , is a contract in which the buyer
+                                                   k
+(i.e. bank i) does not own the underlying loan lmn    . The buyer therefore does not
+buy insurance protection, but rather speculates on the credit worthiness of bank
+m and hopes to profit in the event of m’s default. The effect of such contracts
+on the interbank network topology is more complex4 and the transformation of
+the two-layer representation into an effective exposure network is not sufficient
+to capture it. In Fig. 5, we show the effect of a naked CDS on the network of
+effective exposures. In this case, bank 1 buys a CDS on a loan that it does not
+own (i.e. l34 ). The effect is the creation of a new edge in the network of effective
+exposures. Thus instead of rewiring the network, a naked CDS has the potential
+to create new contagion channels. Note however that in the event of a default
+4
+    The difficulty of studying naked CDSs in interbank systems has been noted in
+    Schuldenzucker et al. (2016). The authors study the problem of clearing a system
+    of interconnected banks when banks can also enter into CDSs contracts. They show
+    how difficult it may be to find a clearing payment vector, which may not even ex-
+    ist. They also show that banning naked CDSs can guarantee existence of a unique
+    clearing vector.
+                Systemic Risk Management in Financial Networks with CDSs               9
+
+of the underlying entity (bank 3), bank 1 will receive a positive payment, which
+will positively affect its equity. This adjustment to bank 1’s equity has to be
+performed ’off network’, as it is not captured by the effective exposure network.
+
+
+
+
+Fig. 5. Effective Exposure with a ‘Naked’ CDS: an Additional Exposure (Edge) is
+Created. We assume that the fulfillment of CDS contracts is guaranteed by a well-
+capitalized regulating agency. In this simple example, there are 4 banks (B = 4) and
+only one CDS exposure on reference entity 3. Since the buyer of the CDS contract
+  l34
+C̄12  (bank 1) does not own the loan l34 , the CDS contract creates a new exposure: the
+seller of the CDS (bank 2) is now exposed to the reference entity (bank 3). The effective
+exposure layer however does not take into account the positive payment to bank 1 in
+the event of the failure of bank 3. Bank 1’s equity must be adjusted ‘off network’.
+
+
+
+
+3     A Regulated CDS Market
+
+3.1   Effect of Covered CDSs on Systemic Risk
+
+As a network property, systemic risk can be quantified by network metrics. One
+such metric is DebtRank (Battiston et al. (2012); Thurner and Poledna (2013);
+Poledna and Thurner (2016)), which is a recursive method to determine the
+systemic relevance of nodes within a financial network. DebtRank has a natural
+interpretation as the fraction of the total economic value in the financial network
+that is potentially lost as a result of the default (or distress) of a bank (or a set
+of banks). Considering the network of effective exposures Leff and the capital
+E = [E1 , ..., EB ] of all banks, the DebtRank Ri (Leff , E) of bank i can be readily
+computed (see Battiston et al. (2012) for details).
+    We study an environment in which only covered CDS contracts are allowed
+and are guaranteed by some well-capitalized regulating agency. If bank i defaults
+10          Leduc, Poledna & Thurner
+
+and cannot honor its obligations, then bank j may lose the value Lij of its net
+                                                                       i
+loan exposure to bank i. However if some bank z has a CDS exposure Cjz    to bank
+j on the reference bank i, then it will pay bank j an amount to compensate the
+loss. If bank z is unable to fully pay this amount because it exceeds its capital,
+then bank z will go bankrupt. The regulating agency will however step in to
+guarantee the CDS payment to bank j. The effective net exposure Leff is thus
+the appropriate quantity to measure the exposure of one institution to another.
+The assumption that there is a well-capitalized regulating agency guaranteeing
+CDS contracts has already been made in the literature. For example, see Duffie
+and Zhu (2011); Cont and Minca (2016) for papers that study the central clearing
+of derivative contracts.
+    We can now naturally define the expected systemic loss as
+                                                    B
+                                                    X
+                             ELsyst (Leff , E) =          Phdef V Rh (Leff , E)           (4)
+                                                    h=1
+
+where Phdef is the exogenous probability of default of bank h and V is the com-
+bined economic value of all banks. Rh (Leff , E) is the DebtRank of bank h, as
+introduced earlier. By exogenous probability of default, we mean that Phdef is the
+probability that bank h fails due to factors other than the default of other banks
+to which it is exposed. This allows us to separate exogenous (or non-network)
+effects from contagion (or network) effects.
+                                                                                  lk
+    To calculate the contribution of a particular CDS contract C̄ijmi to the ex-
+pected systemic loss, we need to adjust layer m by updating the matrix C̃ m as
+follows
+                                            m   0
+                                                   m          lk
+                                          C̃ij = C̃ij + C̄ijmi                            (5)
+and
+                                            m   0
+                                                   m          lk
+                                          C̃ji = C̃ji − C̄ijmi                            (6)
+                                  eff
+and then recalculating L                by using equations (2)-(3). We denote the effective
+                                                                                         lk
+                                                                                          mi
+net exposure matrix in the presence of that specific CDS contract by Leff[+C̄ij ] .
+It is now straightforward to compute the marginal effect of that particular CDS
+contract on the expected systemic loss:
+
+      lk
+       mi                                     lk
+                                               mi     lk
+                                                       mi
+∆[+C̄ij ] ELsyst = ELsyst (Leff[+C̄ij ] , E [+C̄ij ] ) − ELsyst (Leff , E)                 (7)
+                    B              lk                   lk       l k                        
+                                     mi                   mi        mi
+                   X
+                 =    Phdef V [+C̄ij ] · Rh (Leff[+C̄ij ] , E [+C̄ij ] ) − V · Rh (Leff , E)
+                           h=1
+
+                lk
+            [+C̄ijmi ]
+where E                  is the vector of the banks’ equities in the presence of the CDS
+                                         lk
+           lk                      mi
+contract C̄ijmi . Likewise, V [+C̄ij ] is the combined economic value of all banks in
+                                          lk
+the presence of the CDS contract C̄ijmi .
+                Systemic Risk Management in Financial Networks with CDSs                         11
+
+                     lk
+                      mi
+   Note that ∆[+C̄ij ] ELsyst may be either positive or negative. Indeed, a CDS
+contract may decrease systemic risk if it shifts a loan exposure from a bank with
+higher DebtRank to a bank with lower DebtRank. The default of the debtor
+                                                                                       lk
+                                                                                        mi
+bank then has a smaller impact on the system. In such a case, ∆[+C̄ij ] ELsyst
+will be negative.
+
+
+3.2     Using Covered CDSs to Rewire the Interbank Network
+
+The spread that a buyer i of a CDS contract must pay to a seller j on the
+                 k
+reference loan lmi  is a function of the reference entity m’s probability of default.
+We denote it by sm to emphasize the dependence on m. Since a CDS contract
+promises a payment equal to the face value of the loan, the total spread payment
+                   k
+will thus be sm · lmi .
+    While the case for a well-capitalized regulating agency to guarantee the ful-
+fillment of derivative contracts has already been studied in the context of central
+clearing (e.g. Duffie and Zhu (2011), Cont and Minca (2016)), here we employ
+a different approach: a well-capitalized agency regulates the CDS market by
+forbidding naked CDSs and by incentivizing the covered CDS contracts that
+decrease systemic risk and penalizing those that increase it. It can do so by
+adding a systemic insurance surcharge to the spread that is normally paid on
+such a contract. Since a regulator with knowledge of the network topology can
+compute the marginal effect of a CDS contract on systemic risk, she can devise
+this systemic surcharge as follows
+                                   h Z T             lk
+                                                      mi
+                                                                       i
+                     k
+               τij (lmi ) = ζ · max 0,   v(t) · ∆[+C̄ij ] ELsyst (t) dt                         (8)
+                                              0
+
+where
+
+      lk
+       mi
+                         X                  lk
+                                              mi               lk
+                                                                mi          lk
+                                                                             mi
+                                                                                                   
+∆[+C̄ij ] ELsyst (t) =         p̂h (t) V [+C̄ij ] ·Rh (Leff[+C̄ij ] , E [+C̄ij ] )−V ·Rh (Leff , E) .
+                           h
+
+     Here ζ > 0 is some chosen scaling parameter, v(t) is a discount factor and
+p̂h (t) is the density function for the exogenous default probability. T is the CDS
+contract’s maturity.
+     The spread that bank i must pay for a CDS contract sold by bank j on a
+        k
+loan lmi    now depends not only on the reference entity m, but also on the two
+parties i and j in the CDS contract, i.e.
+                                         k                 k
+                                   sij (lmi ) = sm + τij (lmi ).                                (9)
+
+The effect of that systemic surcharge will be that a buyer i of CDS protection
+                                                                      k
+will now choose the seller j with the smallest effective spread sij (lmi ) and thus
+the contract that contributes the least to increasing systemic risk. Without that
+systemic surcharge, the buyer would pay the same spread sm to any seller and
+12      Leduc, Poledna & Thurner
+
+thus would be indifferent as to which seller it buys from. Indeed, the spread of
+a CDS depends solely on the reference entity’s probability of default, not on
+the CDS seller. While the normal spread sm is collected by the CDS seller, the
+                         k
+systemic surcharge τij (lmi ) is collected by the regulating agency and placed in a
+fund that will be used to guarantee the fulfillment of CDS contracts if the seller
+were to become insolvent.
+
+
+4     Simulation Results and Discussion
+4.1   The Agent-Based Model
+We simulate this regulated CDS market using an agent-based model (CRISIS
+macro-financial model). This is an economic simulator that combines a well-
+studied macroeconomic ABM (Poledna and Thurner (2016); Delli Gatti et al.
+(2008); Gatti et al. (2011); Gaffeo et al. (2008)) with an ABM of the interbank
+system. We use a modified version of the ABM in Gatti et al. (2011), which
+we augmented with a multi-layer interbank market. We also follow the same
+simulation procedure as in Poledna and Thurner (2016), but with the addition
+of the CDS market. In Poledna and Thurner (2016), only a loans market was
+considered. This is a closed economic system, i.e. it does not allow for cash in-
+flows or out-flows. For a full description of this agent-based model, the reader is
+referred to Gatti et al. (2011); Gualdi et al. (2015).
+    The model features three types of agents: households, banks, and firms, as
+depicted in Fig. 6. They interact on five markets
+    (i) Firms and banks interact on the credit market.
+    (ii) Banks interact with banks on the interbank market for loans.
+    (iii) Banks interact with banks on the interbank market for CDSs.
+    (iv) Households and firms interact on the job market.
+    (v) Households and firms interact on the consumption goods market.
+
+Households There are H households, which come in two types: firm owners
+and workers. Each of them has a personal account Aj,b (t) at one of the B banks.
+j indexes the worker, b the bank. Household accounts are randomly assigned to
+banks. Workers apply for jobs at the F different firms. If hired, they receive a
+fixed income w per time step, and supply a fixed labor productivity α. Firm
+owners receive their income through dividends from their firm’s profits. At every
+time step, each household spends a fixed percentage c of its current account on
+the goods market. They compare prices of goods from z randomly chosen firms
+and buy the cheapest.
+
+Firms There are F firms producing perfectly substitutable goods. At every
+time step, firms compute an expected demand di (t), and an estimated price
+pi (t) (subscript labels the firm), based on a rule that takes into account both
+excess demand/supply and the deviation of the price pi (t − 1) from the average
+price in the previous time step (Gatti et al. (2011)). Each firm computes the
+                Systemic Risk Management in Financial Networks with CDSs             13
+
+
+                                          loans
+                                                           Banks
+                      Firms
+                                         deposits
+
+                                wages / dividends       deposits
+                       consumption
+
+
+
+                                         Households
+
+
+
+
+Fig. 6. Schematic Overview of the Structure of the Agent-Based Model (ABM). The
+three agent types (banks, firms, and households) and their interactions are shown. Firms
+pay dividends to their owners, and wages (financed through income and loans) to their
+workers. Households consume goods produced by the firms. Households and firms deposit
+money in banks, banks grant loans to the firms. Most importantly, banks extend inter-
+bank loans to each other and they can insure them with CDSs issued by other banks.
+
+
+number of required workers to supply the expected demand. If the wages for
+the respective workforce exceed the firm’s current liquidity, it applies for credit.
+Firms approach n randomly chosen banks and choose the credit with the most
+favorable rate. If this rate exceeds a threshold rate rmax , the firm only asks for
+φ percent of the originally desired loan volume. Based on the outcome of this
+credit request, firms re-evaluate the needed workforce, and hire or fire the needed
+number of workers. Firms sell the goods on the consumption goods market. Firms
+go bankrupt if they have negative liquidity after the goods market closes. Each
+of the bankrupted firm’s creditors (banks) incurs a capital loss in proportion to
+their investment in the company. Firm owners of bankrupted firms are personally
+liable, their account is divided among the creditors pro rata. They immediately
+start a new company, with initially zero equity. Their initial estimates for di (t)
+and pi (t) equal the respective current averages in the population.
+
+
+Banks There are B banks that offer firm loans at rates that take into account
+the individual specificity of banks (modeled by a uniformly distributed random
+variable), and the firms’ creditworthiness. Firms pay a credit risk premium ac-
+cording to their creditworthiness that is modeled by a monotonically increasing
+function of their financial fragility (Gatti et al. (2011)). Banks try to provide re-
+quested firm loans and grant them if they have enough liquid resources. If they
+do not have enough cash, they approach other banks in the interbank market
+to obtain the needed amount. If a bank does not have enough cash and cannot
+14      Leduc, Poledna & Thurner
+
+raise the full amount for the requested firm loan on the IB market it does not
+pay out the loan. Interbank and firms loans have the same duration. Additional
+refinancing costs of banks remain with the firms.
+    At each time step, firms and banks re-pay a fixed percentage of their out-
+standing debt (principal plus interest). If banks have excess-liquidity they offer
+it on the interbank market for a nominal interest rate. The interbank relation
+network is modeled as a weighted, fully-connected network and banks choose the
+interbank offers with the most favorable rate. Interbank rates rim offered by bank
+i to bank m take into account the specificity of bank i, and the creditworthiness
+of bank m.
+    Every time a new loan has been extended from one bank to another, the
+lending bank can insure its loan on the interbank market for CDSs. It can do
+so by asking another bank (other than the one it just lent money to) to act as
+counter-party in a CDS contract. Any other bank will demand the same spread
+sm for offering protection on an underlying loan extended to bank m. This spread
+reflects the creditworthiness of bank m. In an unregulated CDS market, a bank
+i will thus be indifferent as to which other bank j it buys a CDS from. In a
+regulated CDS market, on the other hand, a bank will try to buy a CDS from
+                                                             k
+the bank j associated with the lowest effective spread sij (lmi ) (cf. Section 3.2).
+    If a bank goes bankrupt, the respective creditor bank writes off the respective
+outstanding loans as defaulted credits. It then receives the promised compensa-
+tion payment from the bank that issued CDS protection on the defaulted bank.
+If the issuing bank has not enough equity capital to cover these CDS payments,
+it defaults. The CDS payments are however guaranteed by the regulating agency,
+which will step in to cover whatever portion of the CDS payment the issuing
+bank is not able to make.
+    Following a bank default, an iterative default-event unfolds for all interbank
+creditors and all issuers of CDSs. This may trigger a cascade of bank defaults. For
+simplicity, we assume no recovery for interbank loans. This assumption is rea-
+sonable in practice for short-term liquidity. A cascade of bankruptcies happens
+within one time step. After the last bankruptcy is taken care of the simulation
+is stopped.
+
+4.2   Implementation of the Systemic Surcharge
+In the regulated CDS market that we study, only covered CDSs are allowed. The
+systemic surcharge that is added to all these CDS transactions is implemented as
+follows. The surcharge is calculated according to Eq. (8). Before entering a CDS
+transaction, a bank i can get quotes of the effective spreads for various counter-
+parties from the regulating agency. Bank i chooses to buy a CDS from the bank j
+                                         k
+with the smallest effective spread sij (lmi ). Banks thus have an incentive to enter
+into CDS transactions that either have the effect of reducing systemic risk or
+have the smallest possible effect on increasing it. In the latter case, the regulating
+                                    k
+agency collects the surcharge τij (lmi ), which it stores in a fund. This fund may
+then be used to guarantee the fulfillment of CDS contracts in the event of the
+bankruptcy of the CDS seller.
+                Systemic Risk Management in Financial Networks with CDSs           15
+
+4.3   Results
+
+
+We implement the agent-based model described above for B = 20 banks, F =
+100 firms and H = 1300 households.
+    For purposes of comparison, we study four different scenarios: (i) An inter-
+bank loans market without CDSs; (ii) an interbank loans market without CDSs
+but regulated with a Tobin tax on all loan transactions; (iii) an interbank loans
+market with unregulated, naked CDSs; (iv) an interbank loans market with cov-
+ered CDSs regulated as previously described.
+   Results are averaged over 10, 000 independent, identical simulation runs across
+500 time steps. We set Pidef = 0.01, and ζ = 0.02. In the case of a Tobin tax we
+impose a constant tax rate of 0.2% of the transaction on all interbank rates rim
+on offer.
+
+
+
+
+Fig. 7. Network of Effective Exposures under Different Scenarios. The case of an in-
+terbank system composed of 20 banks without a CDS market (loans only) is shown in
+(a). The case of this interbank system without a CDS market (loans only), but with
+loans penalized by a Tobin tax is shown in (b). The case of this interbank system with
+an unregulated (see Footnote 5), naked CDS market is shown in (c), while the case with
+a regulated, covered CDS market, where systemic risk is managed using the systemic
+surcharge is shown in (d). The systemic importance Ri of a bank is measured by its
+DebtRank and color coded. The contribution of an exposure (edge) to systemic risk is
+also color coded.
+16      Leduc, Poledna & Thurner
+
+    In Fig. 7, we plot the networks representing the effective exposures between
+banks in the four scenarios described above. In Fig. 7 (a), we see the interbank
+network without a CDS market. The exposures are thus just loan exposures.
+We notice that many banks have high systemic importance, due to the absence
+of incentives to form a network with low systemic risk. Systemic importance is
+measured by a bank’s DebtRank Ri , which is color coded. In Fig. 7 (b), we see
+that a Tobin transaction tax fails to decrease the systemic importance of banks.
+Indeed, loans are all taxed equally, which has no effect on controlling the network
+structure. In Fig. 7 (d), on the other hand we see that a regulated, covered CDS
+market, where systemic risk is managed according to the surcharge mechanism
+described earlier, allows for a self-organized restructuring of the interbank system
+in which each bank has considerably lesser systemic importance. In Fig. 7 (c),
+however, we see that an unregulated CDS market allowing for speculation (naked
+CDSs) considerably increases the systemic importance5 of the banks and also
+the density of the network (i.e. it creates more contagion channels).
+    In Fig. 8 (a), we plot the aggregate losses to the interbank system resulting
+from insolvency cascades. These are shown to be considerably decreased when the
+CDS market is regulated as described previously (shown in green). On the other
+hand, the situation becomes much worse when the CDS market is unregulated
+(shown in red) and banks are allowed to speculate by buying ‘naked’ CDSs, i.e.
+CDSs that are not used as insurance on an underlying loan. We see that the
+loss distribution is actually bimodal, i.e. there is a strong probability of very
+high loss, associated with total systemic collapse. Fig. 8 (b) shows the number
+of banks that fail in a cascade. The patterns are similar to those discussed
+for (a) above. Fig. 8 (c) shows the corresponding DebtRanks (i.e. the systemic
+importance) of the 20 banks in each of the three different scenarios. We can
+clearly see that by increasing the number of contagion channels, an unregulated
+CDS market considerably increases the systemic riskiness6 of each bank. On the
+other hand, by properly transferring exposures from one bank to another, the
+proposed systemic surcharge mechanism for CDSs creates an interbank system
+in which each institution is considerably less systemically risky.
+    In Fig. 9, we provide additional network statistics. In Fig. 9(a), we show the
+empirical weighted in-degree distribution of the effective exposure network. We
+can see that a regulated CDS market somewhat shifts the weighted in-degree
+distribution towards lower degrees. An unregulated CDS market, on the other
+hand, appears to shift it towards higher degrees and this was to be expected
+from Fig. 7(c), where we saw that many more exposures (edges) were created in
+the network. The in-degree, however does not give the full picture. Indeed, in the
+effective exposure network, it is rather the presence of cycles that can increase
+the potential size of insolvency cascades by creating long chains of exposures.
+
+5
+   Note that we compute DebtRank using the effective exposure matrix. In the case
+  of naked CDSs, this does not consider positive CDS payments made in the event
+  of the default of the reference entity, as explained in Section 2.4. DebtRank is thus
+  only an approximation in the case of naked CDSs.
+6
+  See previous footnote.
+                          Systemic Risk Management in Financial Networks with CDSs         17
+
+
+                       0.14
+                                              loans only, no CDS
+                                              unregulated naked CDS
+                       0.12                   systemic risk management with CDS
+
+                          0.1
+           frequency
+                       0.08
+
+                       0.06
+
+                       0.04
+
+                       0.02
+
+                           0
+                                0    500         1000           1500          2000
+                                     total losses to banks (L)                       (a)
+
+                          0.7
+
+                          0.6
+
+                          0.5
+              frequency
+
+
+
+
+                          0.4
+
+                          0.3
+
+                          0.2
+
+                          0.1
+
+                           0
+                                0     5          10            15           20
+                                           cascade sizes (C)                         (b)
+
+                           1
+                          0.9
+                          0.8
+                          0.7
+                          0.6
+            Ri
+
+
+
+
+                          0.5
+                          0.4
+                          0.3
+                          0.2
+                          0.1
+                           0
+                                0     5          10            15           20
+                                                    i                                (c)
+
+Fig. 8. Systemic Risk in 3 Different Scenarios. The case of an interbank system com-
+posed of 20 banks without a CDS market is shown in blue. The case of this interbank
+system with a regulated, covered CDS market is shown in green while the case of this
+interbank system with an unregulated, naked CDS market is shown in red. Plot (a)
+shows the histogram of aggregated losses resulting from insolvency cascades in each sce-
+nario. Plot (b) shows the histogram of the number of banks that fail in a cascade in
+each scenario. Plot (c) shows the DebtRanks (i.e. the systemic importance) of the 20
+banks in each scenario.
+18                 Leduc, Poledna & Thurner
+
+Since a CDS market regulated with a systemic insurance surcharge was shown
+to decrease systemic risk, we may expect it to have the effect of cutting cycles
+of exposures. A statistic that can be used to assess the presence of cycles is
+the clustering coefficient. We use the weighted clustering coefficient as defined
+in Barrat et al. (2004) because the interbank relation network is modeled as
+a weighted network. In Fig. 9(b), we see that a regulated CDS market indeed
+decreases the clustering coefficient. This is achieved in part by encouraging CDS
+transactions that ‘cancel’ existing exposures, thus decreasing net exposures. An
+unregulated CDS market, on the other hand, has the effect of increasing the
+clustering coefficient by creating more exposures and thus more cycles in the
+effective exposure network.
+
+
+            0.25                                                                  0.45
+                              loans only, no CDS
+                              unregulated naked CDS                                0.4
+                              systemic risk management with CDS
+             0.2                                                                  0.35
+
+                                                                                   0.3
+frequency
+
+
+
+
+                                                                      frequency
+            0.15
+                                                                                  0.25
+
+                                                                                   0.2
+             0.1
+                                                                                  0.15
+
+            0.05                                                                   0.1
+
+                                                                                  0.05
+
+              0                                                                     0
+                   0      2             4           6             8                 0.07   0.08   0.09   0.1   0.11   0.12   0.13   0.14
+                        weighted in-degree (k)                                                    clustering coefficients
+(a)                                                                   (b)
+
+
+Fig. 9. Network Statistics in 3 Different Scenarios. The case of an interbank system
+composed of 20 banks without a CDS market is shown in blue. The case of this in-
+terbank system with a regulated CDS market is shown in green while the case of this
+interbank system with an unregulated CDS market is shown in red. Plot (a) shows the
+empirical weighted in-degree distribution. Plot (b) shows the empirical distribution of
+the clustering coefficient.
+
+
+
+
+5              Conclusion
+In this article, we showed that covered credit default swaps (CDSs) offer a nat-
+ural way to restructure financial networks, as they can be used to shift loan
+exposures from one institution to another. When properly regulated, they can
+lead to network configurations that are more resilient to insolvency cascades.
+We proposed a taxing mechanism that incentivizes institutions to form CDS
+contracts that decrease systemic risk by reallocating loan exposures in a more
+efficient way. A regulator in possession of network information can impose a sys-
+temic surcharge to the CDS spread. This surcharge penalizes CDS contracts that
+              Systemic Risk Management in Financial Networks with CDSs        19
+
+increase systemic risk, but leaves other CDS contracts unaffected, thereby effec-
+tively rewiring the network of exposures. This systemic surcharge is collected by
+the regulator and can be used to guarantee the fulfillment of CDS contracts in
+the event that the seller were to become insolvent.
+    We also showed that an unregulated CDS market leads to an interbank sys-
+tem with network properties that are totally different from those of a loans
+market without derivatives. Unregulated, these credit derivatives can be indeed
+extremely dangerous as they create additional contagion channels.
+    This work stresses the importance of developing regulations that influence
+the topology of financial networks. Existing regulations such as Tobin taxes or
+capital requirements do not affect the structure of financial networks and thus
+have limited effect on increasing their resilience to insolvency cascades.
+
+
+6   Acknowledments
+We thank anonymous referees for the NetSci-X 2016 Conference, January 11-13,
+2016, Wroclaw, Poland, where this research was presented, as well as participants
+for comments.
+
+
+7   Declarations of Interest
+
+We acknowledge financial support from MULTIPLEX, agreement no. 317532
+(20).
+                             Bibliography
+
+
+Acemoglu, D., Ozdaglar, A., and Tahbaz-Salehi, A. 2015. Systemic risk
+  and stability in financial networks. The american economic review 105, 2,
+  564–608.
+Amini, H., Cont, R., and Minca, A. 2013. Resilience to contagion in financial
+  networks. Mathematical finance.
+Aymanns, C., Georg, C.-P., and Golub, B. 2016. Illiquidity spirals in over-
+  the-counter repo markets.
+Barrat, A., Barthélemy, M., Pastor-Satorras, R., and Vespignani,
+  A. 2004. The architecture of complex weighted networks. Proceedings of the
+  National Academy of Sciences of the United States of America 101, 11, 3747–
+  3752.
+Battiston, S., Puliga, M., Kaushik, R., Tasca, P., and Caldarelli, G.
+  2012. Debtrank: Too central to fail? financial networks, the fed and systemic
+  risk. Scientific reports 2.
+Boss, M., Elsinger, H., Summer, M., and Thurner, S. 2004. Network
+  topology of the interbank market. Quantitative Finance 4, 6, 677–684.
+Burkholz, R., Leduc, M. V., Garas, A., and Schweitzer, F. 2016. Sys-
+  temic risk in multiplex networks with asymmetric coupling and threshold feed-
+  back. Physica D: Nonlinear Phenomena 323, 64–72.
+Cont, R. and Minca, A. 2016. Credit default swaps and systemic risk. Annals
+  of Operations Research.
+Delli Gatti, D., Palestrini, A., Gaffeo, E., Giulioni, G., and Galle-
+  gati, M. 2008. Emergent macroeconomics. Springer.
+Duffie, D. and Zhu, H. 2011. Does a central clearing counterparty reduce
+  counterparty risk? Review of Asset Pricing Studies 1, 1, 74–95.
+Eisenberg, L. and Noe, T. H. 2001. Systemic risk in financial systems.
+  Management Science 47, 2, 236–249.
+Elliott, M., Golub, B., and Jackson, M. O. 2014. Financial networks and
+  contagion. The American economic review 104, 10, 3115–3153.
+Gaffeo, E., Gatti, D. D., Desiderio, S., and Gallegati, M. 2008. Adap-
+  tive microfoundations for emergent macroeconomics. Eastern Economic Jour-
+  nal 34, 4, 441–463.
+Gai, P. and Kapadia, S. 2010. Contagion in financial networks. In Proceedings
+  of the Royal Society of London A: Mathematical, Physical and Engineering
+  Sciences. The Royal Society, rspa20090410.
+Gatti, D. D., Desiderio, S., Gaffeo, E., Cirillo, P., and Gallegati,
+  M. 2011. Macroeconomics from the Bottom-up. Vol. 1. Springer Science &
+  Business Media.
+Gualdi, S., Tarzia, M., Zamponi, F., and Bouchaud, J.-P. 2015. Tipping
+  points in macroeconomic agent-based models. Journal of Economic Dynamics
+  and Control 50, 29–61.
+               Systemic Risk Management in Financial Networks with CDSs        21
+
+Leduc, M. V. and Thurner, S. 2017. Incentivizing resilience in financial
+  networks. Journal of Economic Dynamics and Control 82, 44–66.
+Markose, S. 2012. Systemic risk from global financial derivatives: A network
+  analysis of contagion and its mitigation with super-spreader tax. Number 12-
+  282. International Monetary Fund.
+Poledna, S., Molina-Borboa, J. L., Martı́nez-Jaramillo, S., Van
+  Der Leij, M., and Thurner, S. 2015. The multi-layer network nature
+  of systemic risk and its implications for the costs of financial crises. Journal
+  of Financial Stability 20, 70–81.
+Poledna, S. and Thurner, S. 2016. Elimination of systemic risk in finan-
+  cial networks by means of a systemic risk transaction tax. Quantitative Fi-
+  nance 16, 10, 1599–1613.
+Schuldenzucker, S., Seuken, S., and Battiston, S. 2016. Clearing pay-
+  ments in financial networks with credit default swaps [extended abstract]. In
+  Proceedings of the 17th ACM Conference on Economics and Computation. EC
+  ’16. ACM, Maastricht, The Netherlands, 759–759.
+Thurner, S. and Poledna, S. 2013. Debtrank-transparency: Controlling sys-
+  temic risk in financial networks. Scientific reports 3.
+
